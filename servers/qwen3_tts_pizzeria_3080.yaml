@@ -1,0 +1,13 @@
+# Igual que qwen3_tts_pizzeria.yaml pero para la RTX 3080 (10 GB): la fracción es de la VRAM total, y con 0,19 (1,9 GB)
+# no cabían los 2,14 GB del talker + su KV cache. ~4 GB en total; deja sitio a Whisper y al escritorio (~2 GB).
+# Se elige con TTS_OMNI_DEPLOY=qwen3_tts_pizzeria_3080.yaml en el .env. base_config se reescribe al arrancar (tts_stream.py).
+base_config: qwen3_tts.yaml
+
+stages:
+  - stage_id: 0          # talker (genera los códigos de audio)
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.30
+    max_model_len: 1536
+  - stage_id: 1          # decodificador de códigos → audio
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.10

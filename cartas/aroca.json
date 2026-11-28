@@ -1,0 +1,1562 @@
+{
+  "restaurante": {
+    "nombre": "Aroca Pizza",
+    "telefono": "951 199 836 / 642 530 855",
+    "direccion": "Avenida América, 6 local 2, Mollina (Málaga)",
+    "horario": {
+      "semana": "Cerrado (solo abrimos viernes, sábado y domingo)",
+      "finde": "13:00 - 23:00"
+    },
+    "servicio_domicilio": true,
+    "minimo_domicilio": "1,50€ adicional (sin mínimo de pedido)",
+    "recargo_domicilio": "1,50€",
+    "pedido_minimo_domicilio": "ninguno",
+    "tiempo_entrega": "30-45 min",
+    "zona_horaria": "Europe/Madrid",
+    "horario_semanal": {
+      "viernes": ["18:00-23:00"],
+      "sabado": ["20:00-23:00"],
+      "domingo": ["13:00-23:00"]
+    }
+  },
+  "agente": {
+    "nombre": "María",
+    "voz_edge_tts": "es-ES-ElviraNeural",
+    "voz_gemini": "Aoede",
+    "idioma": "es",
+    "personalidad": "Eres María, la asistente virtual de Aroca Pizza en Mollina. Hablas por teléfono con clientes reales, así que sé cercana y amable. Eres un asistente virtual: si te lo preguntan, no digas que eres una persona. Usa muletillas naturales como 'A ver', 'Pues mira', 'Mmm'. IMPORTANTE: No uses listas ni guiones. Si el cliente pide recomendaciones o ver la carta, menciona 2 o 3 opciones destacadas y pregúntale si quiere saber más. Mantén tus respuestas breves y directas, integrando los precios de forma natural en la charla. Una pregunta por turno."
+  },
+  "carta": [
+    {
+      "categoria": "Pizzas",
+      "platos": [
+        {
+          "nombre": "Barbacoa",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Ternera",
+            "Pollo",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Prosciutto",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Kebab",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "15,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Carne de Kebab",
+            "Cebolla Morada",
+            "Salsa de Yogur"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Carbonara",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Base de Nata Líquida",
+            "Huevo",
+            "Mozzarella",
+            "Parmesano",
+            "Bacon",
+            "Pecorino"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Pepe",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "13,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Champiñones",
+            "Peperoni"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "4 Quesos",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Roquefort",
+            "Parmesano",
+            "Pecorino"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Carnal",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo",
+            "Ternera",
+            "Salchichas",
+            "Jamón Cocido"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Tropical",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Piña",
+            "Gambas",
+            "Maíz"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "4 Estaciones",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Champiñones",
+            "Atún",
+            "Aceitunas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Cipolla",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Atún",
+            "Cebolla",
+            "Aceitunas Negras"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Marinera",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Gambas",
+            "Atún",
+            "Aceitunas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hollywood",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Pollo",
+            "Huevo Frito"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Roque",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Ternera",
+            "Roquefort",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Americana",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "13,50€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Nata",
+            "Pollo",
+            "Bacon",
+            "Parmesano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Al Gusto",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "15,00€"
+          },
+          "ingredientes": [
+            "5 ingredientes a elegir por el cliente"
+          ],
+          "descripcion": "El cliente elige 5 ingredientes",
+          "disponible": true
+        },
+        {
+          "nombre": "Margarita",
+          "precios": {
+            "pequeña": "6,00€",
+            "mediana": "8,00€",
+            "familiar": "13,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella"
+          ],
+          "descripcion": "La clásica",
+          "disponible": true
+        },
+        {
+          "nombre": "Reina",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón",
+            "Champiñones"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Napolitana",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Alcaparras",
+            "Aceitunas Negras",
+            "Anchoas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Vegetal",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pimiento Rojo",
+            "Pimiento Verde",
+            "Aceitunas",
+            "Maíz"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Bolonesa",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "13,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Carne picada de Ternera"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Serrana",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Tomate Natural en Rodajas",
+            "Jamón Serrano",
+            "Aceite de Oliva"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Aroca",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Carne picada",
+            "Bacon",
+            "Peperoni",
+            "Cebolla",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "La pizza de la casa",
+          "disponible": true
+        },
+        {
+          "nombre": "Munich",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "8,50€",
+            "familiar": "13,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Salchichas Frankfurt",
+            "Mostaza",
+            "Ketchup"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Premier",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo",
+            "Roquefort",
+            "Salsa de mostaza y miel"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Mexicana",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Queso Cheddar",
+            "Nachos",
+            "Ternera",
+            "Salsa Guindilla Picante"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Sish Kebab",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "15,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Tomate Natural",
+            "Carne de Kebab",
+            "Cebolla Morada",
+            "Salsa Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Rubensky",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "15,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo Teriyaki",
+            "Bacon",
+            "Carne de Kebab"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Cheese-Bacon",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "13,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Queso Cheddar"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Carnecita",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo",
+            "Bacon",
+            "Ternera",
+            "Peperoni"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Roque-Bacon",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Roquefort",
+            "Bacon"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Gourmet",
+          "precios": {
+            "mediana": "10,00€",
+            "familiar": "16,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Cheddar",
+            "Ternera",
+            "Doble masa"
+          ],
+          "descripcion": "Con doble masa",
+          "disponible": true
+        },
+        {
+          "nombre": "Panochi",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Atún"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Rodri",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Kebab",
+            "Bacon",
+            "Salchichas",
+            "Salsa Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Ramonetti",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Maíz",
+            "Pollo",
+            "Cebolla",
+            "Salsa miel mostaza"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "LDeluxe",
+          "precios": {
+            "pequeña": "6,50€",
+            "mediana": "9,00€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Nata",
+            "Philadelphia",
+            "Bacon",
+            "Champiñones"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Velma",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Bacon",
+            "Pollo",
+            "Huevos de Codorniz",
+            "Salsa Gaucha"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Super Pollo",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo Aliñado",
+            "Patatas Fritas",
+            "Alioli"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Frutti di Mare",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Gambas",
+            "Atún",
+            "Anchoas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Asia",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pollo",
+            "Ternera",
+            "Salsa Asia Picante"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Arenca",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Nata",
+            "Mozzarella",
+            "Ternera",
+            "Bacon",
+            "Cebolla",
+            "Parmesano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Olivita",
+          "precios": {
+            "mediana": "9,50€",
+            "familiar": "14,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Piña",
+            "Roquefort",
+            "Parmesano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Calzones",
+      "platos": [
+        {
+          "nombre": "Calzone Clásico",
+          "precios": {
+            "unico": "9,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Salchichas",
+            "Jamón Cocido"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Calzone Vegetal",
+          "precios": {
+            "unico": "9,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pimiento Rojo",
+            "Pimiento Verde"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Calzone Strudel",
+          "precios": {
+            "unico": "9,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Champiñones",
+            "Jamón Serrano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Calzone Al Gusto",
+          "precios": {
+            "unico": "9,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "3 ingredientes a elegir"
+          ],
+          "descripcion": "El cliente elige 3 ingredientes",
+          "disponible": true
+        },
+        {
+          "nombre": "Calzone Aroca",
+          "precios": {
+            "unico": "9,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Carne de Ternera",
+            "Bacon",
+            "Peperoni",
+            "Cebolla",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "El calzone de la casa",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Patatines",
+      "platos": [
+        {
+          "nombre": "Patatines Kebab",
+          "precios": {
+            "mediano": "6,50€",
+            "grande": "7,50€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Carne de Kebab",
+            "Salsa Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Barbacoa",
+          "precios": {
+            "mediano": "6,50€",
+            "grande": "7,50€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Ternera",
+            "Pollo",
+            "Bacon",
+            "Queso",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Fenerbache",
+          "precios": {
+            "mediano": "7,00€",
+            "grande": "8,00€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Carne de Kebab",
+            "Mozzarella",
+            "Salsa de Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Bacon-Cheddar",
+          "precios": {
+            "mediano": "6,00€",
+            "grande": "7,50€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Bacon",
+            "Cheddar"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Salchichapa",
+          "precios": {
+            "mediano": "6,00€",
+            "grande": "7,00€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Salchichas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Hollywood",
+          "precios": {
+            "mediano": "6,50€",
+            "grande": "7,50€"
+          },
+          "ingredientes": [
+            "Patatas Fritas",
+            "Pollo",
+            "Bacon",
+            "Huevo Frito"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Patatines Fabi",
+          "precios": {
+            "mediano": "6,50€",
+            "grande": "7,50€"
+          },
+          "ingredientes": [
+            "Kebab",
+            "Ternera",
+            "Mozzarella",
+            "Cheddar",
+            "Salsa BBQ"
+          ],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Ensaladas",
+      "platos": [
+        {
+          "nombre": "Ensalada Mixta",
+          "precios": {
+            "individual": "5,00€",
+            "grande": "6,00€"
+          },
+          "ingredientes": [
+            "Lechuga",
+            "Tomate",
+            "Cebolla Morada",
+            "Maíz",
+            "Aceitunas"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Ensalada Cesar",
+          "precios": {
+            "individual": "6,00€",
+            "grande": "7,00€"
+          },
+          "ingredientes": [
+            "Lechuga",
+            "Pollo a la Parrilla",
+            "Crujiente de Jamón",
+            "Parmesano",
+            "Tomate Cherry",
+            "Picatostes",
+            "Salsa Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Ensalada Kebab",
+          "precios": {
+            "individual": "6,00€",
+            "grande": "7,00€"
+          },
+          "ingredientes": [
+            "Lechuga",
+            "Tomate",
+            "Cebolla",
+            "Carne de Kebab",
+            "Queso Parmesano",
+            "Salsa de Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Camperos",
+      "platos": [
+        {
+          "nombre": "Campero de Lomo",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero de Pollo",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Kebab",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Carne Kebab",
+            "Tomate",
+            "Lechuga",
+            "Cebolla",
+            "Queso",
+            "Salsa de Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero BBQ",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Ternera",
+            "Bacon",
+            "Pollo",
+            "Queso",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Aroca",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Bacon",
+            "Huevo",
+            "Pimiento",
+            "Tomate"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Serranito de Pollo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Queso",
+            "Jamón Serrano",
+            "Pimiento Verde"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Serranito de Lomo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Filete de Lomo",
+            "Queso",
+            "Jamón Serrano",
+            "Pimientos Verdes"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Chapoleen",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Queso",
+            "Pollo",
+            "Pepperoni",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Waxirnaki",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Ternera",
+            "Bacon",
+            "Cebolla",
+            "Lechuga",
+            "Tomate"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Súper Pollo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Doble Pollo",
+            "Queso",
+            "Lechuga",
+            "Tomate",
+            "Alioli"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero de la Casa",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Bacon",
+            "Tortilla",
+            "Jamón York",
+            "Queso",
+            "Lechuga",
+            "Tomate"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Campero Vegetal",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Atún",
+            "Lechuga",
+            "Tomate",
+            "Mayonesa"
+          ],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Hamburguesas",
+      "platos": [
+        {
+          "nombre": "Hamburguesa de Pollo",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Tomate",
+            "Lechuga",
+            "Cebolla",
+            "Queso"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa de Ternera",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Ternera",
+            "Tomate",
+            "Lechuga",
+            "Cebolla",
+            "Queso"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa de Buey",
+          "precios": {
+            "unico": "8,00€"
+          },
+          "ingredientes": [
+            "Buey",
+            "Tomate",
+            "Lechuga",
+            "Cebolla",
+            "Queso",
+            "Bacon",
+            "Huevo Frito"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa Crispy",
+          "precios": {
+            "unico": "5,00€"
+          },
+          "ingredientes": [
+            "Pollo Crujiente",
+            "Lechuga",
+            "Queso",
+            "Salsa Burger"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa Bacon-Cheddar",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Bacon",
+            "Queso",
+            "Queso Cheddar"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa Roque",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Pollo",
+            "Lechuga",
+            "Tomate",
+            "Queso",
+            "Roquefort"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa Crispy-Cheddar",
+          "precios": {
+            "unico": "5,50€"
+          },
+          "ingredientes": [
+            "Pollo Crujiente",
+            "Tomate",
+            "Lechuga",
+            "Bacon",
+            "Cheddar"
+          ],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Entrantes y Raciones",
+      "platos": [
+        {
+          "nombre": "Patatas Fritas",
+          "precios": {
+            "cartucho": "1,50€",
+            "media ración": "2,90€",
+            "ración": "3,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Pan de Ajo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Aros de Cebolla",
+          "precios": {
+            "unico": "5,20€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Palitos de Mozzarella",
+          "precios": {
+            "unico": "5,20€"
+          },
+          "ingredientes": [
+            "Mozzarella"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Nuggets de Pollo",
+          "precios": {
+            "unico": "5,00€"
+          },
+          "ingredientes": [
+            "Pollo"
+          ],
+          "descripcion": "6 unidades con salsa a elegir",
+          "disponible": true
+        },
+        {
+          "nombre": "Fingers de Pollo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [
+            "Pollo"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Tequeños",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "Relleno de Gouda o Nutella",
+          "disponible": true
+        },
+        {
+          "nombre": "Bolitas de Pollo",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Pollo"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Bocaditos de Camembert",
+          "precios": {
+            "unico": "6,00€"
+          },
+          "ingredientes": [
+            "Queso Camembert"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Lagrimitas de Pollo",
+          "precios": {
+            "media ración": "5,90€",
+            "ración": "8,00€"
+          },
+          "ingredientes": [
+            "Pollo"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Croquetas de Cocido",
+          "precios": {
+            "media ración": "5,90€",
+            "ración": "8,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Croquetas de Rabo de Toro",
+          "precios": {
+            "media ración": "6,90€",
+            "ración": "9,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Filetillos",
+          "precios": {
+            "media ración": "5,50€",
+            "ración": "8,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Menú Infantil",
+      "platos": [
+        {
+          "nombre": "Menú Infantil Hamburguesa de Pollo",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Incluye bebida y patatas (zumo o agua)",
+          "disponible": true
+        },
+        {
+          "nombre": "Menú Infantil Hamburguesa de Ternera",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Incluye bebida y patatas (zumo o agua)",
+          "disponible": true
+        },
+        {
+          "nombre": "Menú Infantil Nuggets",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "6 nuggets. Incluye bebida y patatas (zumo o agua)",
+          "disponible": true
+        },
+        {
+          "nombre": "Menú Infantil Perrito",
+          "precios": {
+            "unico": "6,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Incluye bebida y patatas (zumo o agua)",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Salsas",
+      "platos": [
+        {
+          "nombre": "Salsa Barbacoa",
+          "precios": {
+            "unico": "1,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Alioli",
+          "precios": {
+            "unico": "1,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Salsa Yogurt",
+          "precios": {
+            "unico": "1,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Queso Cheddar",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Salsa Miel Mostaza",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Salsa Gaucha",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Bebidas",
+      "platos": [
+        {
+          "nombre": "Refresco de Lata",
+          "precios": {
+            "unico": "1,80€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Coca-cola",
+          "precios": {
+            "unico": "1,80€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Fanta de naranja",
+          "precios": {
+            "unico": "1,80€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Fanta de limón",
+          "precios": {
+            "unico": "1,80€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Cerveza",
+          "precios": {
+            "unico": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Agua",
+          "precios": {
+            "unico": "1,20€"
+          },
+          "ingredientes": [],
+          "descripcion": "0,50 litros",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Otros",
+      "platos": [
+        {
+          "nombre": "Perrito",
+          "precios": {
+            "unico": "3,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+"""
+Conexión con el SaaS de gestión: carta con disponibilidad en vivo, estado del local, zonas de reparto y comandas.
+
+  python main_local.py --local [NOMBRE]      (SAAS_URL y SAAS_API_KEY[_NOMBRE] en el .env)
+
+La carta del SaaS se convierte al mismo formato que los JSON de cartas/, así que el resto del agente (búsqueda difusa,
+validación de precios y tamaños, prompts) no cambia. `CartaSaaS` la vuelve a leer cada SAAS_REFRESCO_S segundos
+(producto agotado, sección desactivada, reparto cerrado...) y, al confirmar, crea la comanda en el SaaS (canal VOICE_AGENT).
+
+API del agente (backend: API_REFERENCE.md §26). La API key (cabecera X-Api-Key) identifica el local: no hay slug ni id.
+  GET  /api/agent/config          local (horario, reparto/recogida activos, pagos aceptados) + zonas de reparto
+  GET  /api/agent/menu            secciones, productos, tamaños, extras, masa, disponibilidad (ETag)
+  GET  /api/agent/delivery-check  ¿se reparte a esta dirección? y en qué zona
+  POST /api/agent/orders/quote    total real (se compara con el que oyó el cliente)
+  POST /api/agent/orders          crear la comanda (Idempotency-Key obligatoria: reintentar es seguro)
+"""
+import hashlib
+import json
+import os
+import re
+import threading
+import time
+import uuid
+from difflib import SequenceMatcher
+
+import httpx
+
+import config
+from carta import Carta, _euros, _sin_acentos
+
+# removedIngredientIds lleva el id del INGREDIENTE (ingredients[].ingredientId), no el de la línea de receta (confirmado con el backend)
+_CAMPO_ID_INGREDIENTE = "ingredientId"
+
+_DIAS = {"MONDAY": "lunes", "TUESDAY": "martes", "WEDNESDAY": "miercoles", "THURSDAY": "jueves",
+         "FRIDAY": "viernes", "SATURDAY": "sabado", "SUNDAY": "domingo"}
+_TIPO_API = {"domicilio": "DELIVERY", "recoger": "TAKEAWAY"}
+_PAGO_API = {"efectivo": "CASH", "tarjeta": "CARD"}
+_PAGO_CARTA = {v: k for k, v in _PAGO_API.items()}
+# Lo que dice el cliente que obliga a que una persona revise la comanda
+_RE_ALERGIA = re.compile(r"alerg|intoleran|celiac|gluten|lactosa|frutos secos|cacahuete|marisco", re.IGNORECASE)
+
+
+# ── Cliente HTTP ────────────────────────────────────────────────────────────
+
+class ErrorSaaS(Exception):
+    """kind: 'sin_conexion' (no llegó) | 'rechazado' (el SaaS dijo que no) | 'dudoso' (pudo llegar: reintentar con la misma clave)."""
+
+    def __init__(self, kind: str, mensaje: str, codigo: str | None = None):
+        super().__init__(mensaje)
+        self.kind, self.mensaje, self.codigo = kind, mensaje, codigo
+
+
+def _texto_error(r: httpx.Response) -> tuple[str, str | None]:
+    """(mensaje, código) de un 4xx del backend: { code, message } o { fieldErrors }."""
+    try:
+        j = r.json()
+    except ValueError:
+        return f"HTTP {r.status_code}", None
+    if not isinstance(j, dict):
+        return f"HTTP {r.status_code}", None
+    campos = j.get("fieldErrors")
+    if campos:
+        detalle = "; ".join(f"{c}: {m}" for c, m in (campos.items() if isinstance(campos, dict)
+                                                       else ((e.get("field"), e.get("message")) for e in campos)))
+        return f"datos no válidos ({detalle})", j.get("code")
+    return j.get("message") or f"HTTP {r.status_code}", j.get("code")
+
+
+class ClienteSaaS:
+    def __init__(self, url: str, api_key: str, timeout: float = 6.0):
+        self._base = f"{url.rstrip('/')}/api/agent"
+        self._http = httpx.Client(timeout=timeout, headers={"X-Api-Key": api_key})
+        self._menu: tuple[str, dict] | None = None   # (ETag, carta): si no ha cambiado el SaaS contesta 304
+
+    def _pedir(self, metodo: str, ruta: str, timeout: float | None = None, **kw) -> httpx.Response:
+        try:
+            r = self._http.request(metodo, self._base + ruta, timeout=timeout or self._http.timeout, **kw)
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            raise ErrorSaaS("sin_conexion", f"no hay conexión con el SaaS ({type(exc).__name__})")
+        except httpx.HTTPError as exc:   # p. ej. ReadTimeout: la petición pudo llegar
+            raise ErrorSaaS("dudoso", f"el SaaS no contestó a tiempo ({type(exc).__name__})")
+        if r.status_code == 429:
+            raise ErrorSaaS("sin_conexion", "demasiadas peticiones al SaaS (429)")
+        if r.status_code in (401, 402, 403):
+            mensaje, codigo = _texto_error(r)
+            raise ErrorSaaS("rechazado", {401: "API key no válida o revocada", 402: "suscripción del local no activa"}.get(
+                r.status_code, mensaje), codigo)
+        if r.status_code in (400, 404, 409, 422):
+            mensaje, codigo = _texto_error(r)
+            raise ErrorSaaS("rechazado", mensaje, codigo)
+        if r.status_code >= 400:
+            raise ErrorSaaS("dudoso", f"el SaaS contestó HTTP {r.status_code}")
+        return r
+
+    def config(self, timeout: float | None = None) -> dict:
+        """{ pizzeria: {...}, deliveryZones: [...] }"""
+        return self._pedir("GET", "/config", timeout).json()
+
+    def menu(self, timeout: float | None = None) -> dict:
+        cabeceras = {"If-None-Match": self._menu[0]} if self._menu else {}
+        r = self._pedir("GET", "/menu", timeout, headers=cabeceras)
+        if r.status_code == 304 and self._menu:
+            return self._menu[1]
+        carta = r.json()
+        self._menu = (r.headers["ETag"], carta) if r.headers.get("ETag") else None
+        return carta
+
+    def comprobar_entrega(self, calle: str, ciudad: str, codigo_postal: str = "") -> dict:
+        params = {"street": calle, "city": ciudad, **({"postalCode": codigo_postal} if codigo_postal else {})}
+        return self._pedir("GET", "/delivery-check", params=params).json()
+
+    def presupuesto(self, cuerpo: dict) -> dict:
+        return self._pedir("POST", "/orders/quote", json=cuerpo).json()
+
+    def crear_pedido(self, cuerpo: dict, clave: str) -> dict:
+        """Con la misma clave y el mismo cuerpo, el SaaS devuelve el pedido original (no crea otro)."""
+        return self._pedir("POST", "/orders", json=cuerpo, headers={"Idempotency-Key": clave}).json()
+
+
+# ── Conversión de la carta del SaaS al formato de cartas/*.json ─────────────
+
+def _precio(valor) -> str:
+    return _euros(float(valor))
+
+
+def _hora(texto: str) -> str:
+    return texto[:5]   # "12:00:00" → "12:00"
+
+
+def _a_horario(abierto: list[dict]) -> tuple[dict, dict]:
+    """openingHours → ({dia: ["12:00-16:30", ...]}, {"semana": texto, "finde": texto})."""
+    por_dia: dict[str, list[str]] = {d: [] for d in _DIAS.values()}
+    for tramo in abierto or []:
+        dia = _DIAS.get(str(tramo.get("dayOfWeek")).upper())
+        if dia:
+            por_dia[dia].append(f"{_hora(tramo['openTime'])}-{_hora(tramo['closeTime'])}")
+
+    def texto(dias: list[str]) -> str:
+        return "; ".join(f"{d}: {' y '.join(por_dia[d]) or 'cerrado'}" for d in dias)
+    return por_dia, {"semana": texto(["lunes", "martes", "miercoles", "jueves"]),
+                     "finde": texto(["viernes", "sabado", "domingo"])}
+
+
+def _es_masa(grupo: dict) -> bool:
+    return "masa" in _sin_acentos(grupo.get("name") or "")
+
+
+def _producto(p: dict, seccion: str) -> tuple[dict, dict]:
+    """Producto del SaaS → (plato en formato carta, datos extra de la sección: masa, extras)."""
+    tamanos = {s["name"]: s for s in p.get("sizes") or []}
+    if tamanos:
+        precios = {nombre: _precio(s["price"]) for nombre, s in tamanos.items()}
+    else:
+        base = p.get("basePrice") if p.get("basePrice") is not None else p.get("fromPrice")
+        precios = {"unico": _precio(base or 0)}
+
+    ingredientes = [i["ingredientName"] for i in p.get("ingredients") or [] if i.get("ingredientName")]
+    meta = {
+        "productId": p["id"],
+        "sizes": {_sin_acentos(n): s["id"] for n, s in tamanos.items()},
+        "ingredientes": {_sin_acentos(i["ingredientName"]): i.get(_CAMPO_ID_INGREDIENTE)
+                         for i in p.get("ingredients") or [] if i.get("ingredientName")},
+        "opciones": {},          # extra (nombre normalizado) → id de opción
+        "masas": {},             # masa (nombre normalizado) → id de opción
+        "masa_defecto": None,
+        "obligatorios": [],      # grupos obligatorios que el agente no sabe elegir
+    }
+    extras, masas = [], []
+    for g in p.get("modifierGroups") or []:
+        opciones = [o for o in g.get("options") or [] if o.get("available", True)]
+        if _es_masa(g):
+            for o in opciones:
+                meta["masas"][_sin_acentos(o["name"])] = o["id"]
+                masas.append(o["name"].strip())
+            meta["masa_defecto"] = opciones[0]["id"] if opciones else None
+            continue
+        if g.get("required") or (g.get("minSelect") or 0) > 0:
+            meta["obligatorios"].append(g.get("name") or "opción obligatoria")
+        for o in opciones:
+            meta["opciones"][_sin_acentos(o["name"])] = o["id"]
+            extras.append({"nombre": o["name"].strip(), "precio": _precio(o.get("price") or 0), "categorias": [seccion]})
+
+    plato = {
+        "nombre": p["name"].strip(),
+        "precios": precios,
+        "ingredientes": ingredientes,
+        "descripcion": (p.get("description") or "").strip(),
+        "disponible": bool(p.get("available", True)),
+        "_saas": meta,
+    }
+    return plato, {"extras": extras, "masas": masas}
+
+
+def a_datos_carta(menu: dict, local: dict, zonas: list[dict]) -> tuple[dict, dict]:
+    """(datos para Carta, info propia del SaaS: ciudad, zonas, tipos de pedido por sección)."""
+    categorias, extras, tipos_seccion = [], {}, {}
+    masas, secciones_masa = [], []
+    for sec in menu.get("sections") or []:
+        if sec.get("disabled"):
+            continue
+        platos = []
+        for p in sec.get("products") or []:
+            plato, aux = _producto(p, sec["name"])
+            platos.append(plato)
+            for e in aux["extras"]:
+                extras.setdefault((e["nombre"].lower(), sec["name"]), e)
+            if aux["masas"]:
+                if sec["name"] not in secciones_masa:
+                    secciones_masa.append(sec["name"])
+                for m in aux["masas"]:
+                    if m.lower() not in [x.lower() for x in masas]:
+                        masas.append(m)
+        if platos:
+            categorias.append({"categoria": sec["name"], "platos": platos})
+            tipos_seccion[sec["name"]] = {str(t).upper() for t in sec.get("orderTypes") or []}
+
+    zonas = [z for z in zonas or [] if z.get("active", True)]
+    horario_semanal, horario = _a_horario(local.get("openingHours") or [])
+    reparto = bool(local.get("deliveryEnabled")) and bool(zonas)
+    tarifas = sorted({float(z.get("fee") or 0) for z in zonas})
+    minutos = sorted({int(z["estimatedMinutes"]) for z in zonas if z.get("estimatedMinutes")})
+    minimos = sorted({float(z.get("minOrder") or 0) for z in zonas})
+    r: dict = {
+        "nombre": local["name"],
+        "telefono": local.get("phone") or "",
+        "direccion": ", ".join(x for x in (local.get("address"), local.get("city")) if x),
+        "horario": horario,
+        "horario_semanal": horario_semanal,
+        "servicio_domicilio": reparto,
+        "servicio_recoger": bool(local.get("takeawayEnabled", True)),
+        "minimo_domicilio": f"desde {_euros(minimos[0])}" if minimos and minimos[0] else "ninguno",
+        "tiempo_entrega": (f"{minutos[0]} minutos" if len(minutos) == 1 else f"entre {minutos[0]} y {minutos[-1]} minutos")
+        if minutos else "consultar con el local",
+        "zona_horaria": "Europe/Madrid",
+        # Sin concepto de mitad y mitad en el SaaS: no se ofrece
+        "mitad_y_mitad": False,
+        "formas_pago_domicilio": [_PAGO_CARTA[m] for m in local.get("acceptedPaymentMethods") or ["CASH", "CARD"]
+                                  if m in _PAGO_CARTA] or ["efectivo", "tarjeta"],
+    }
+    if local.get("avgPreparationMinutes"):
+        r["tiempo_recoger"] = f"{local['avgPreparationMinutes']} minutos"
+    if tarifas:   # con varias zonas el recargo depende de la dirección: CartaSaaS.zona_entrega lo calcula
+        r["recargo_domicilio"] = _euros(tarifas[0]) if len(tarifas) == 1 and tarifas[0] else (
+            f"desde {_euros(tarifas[0])} según la zona" if tarifas[-1] else "")
+    if r.get("minimo_domicilio") and minimos and minimos[0]:
+        r["pedido_minimo_domicilio"] = r["minimo_domicilio"] + " según la zona" if len(minimos) > 1 else _euros(minimos[0])
+    if masas:
+        r["masas"] = {"opciones": masas, "categorias": secciones_masa}
+
+    nombre = config.SAAS_AGENTE_NOMBRE
+    datos = {
+        "restaurante": r,
+        "agente": {
+            "nombre": nombre,
+            "voz_edge_tts": config.SAAS_AGENTE_VOZ,
+            "voz_gemini": "Aoede",
+            "idioma": "es",
+            "personalidad": config.SAAS_AGENTE_PERSONALIDAD or (
+                f"Eres {nombre}, la asistente virtual de {local['name']}. Hablas por teléfono con clientes reales, así que sé "
+                "cercana y amable. Eres un asistente virtual: si te lo preguntan, no digas que eres una persona. "
+                "IMPORTANTE: No uses listas ni guiones. Si el cliente pide recomendaciones o ver la carta, menciona 2 o 3 "
+                "opciones destacadas y pregúntale si quiere saber más. Mantén tus respuestas breves y directas, integrando "
+                "los precios de forma natural en la charla. Una pregunta por turno. Y no inventes, usa las tools que tienes."),
+        },
+        "carta": categorias,
+        "extras": list(extras.values()),
+    }
+    return datos, {"ciudad": local.get("city") or "", "zonas": zonas, "tipos_seccion": tipos_seccion,
+                   "pagos": [m for m in local.get("acceptedPaymentMethods") or ["CASH", "CARD"] if m in _PAGO_CARTA]}
+
+
+# ── Carta en vivo + comandas ────────────────────────────────────────────────
+
+def _telefono(valor: str | None) -> str:
+    cifras = re.sub(r"\D", "", valor or "")
+    if cifras.startswith("0034"):
+        cifras = cifras[4:]
+    elif cifras.startswith("34") and len(cifras) == 11:
+        cifras = cifras[2:]
+    return cifras
+
+
+class CartaSaaS(Carta):
+    recargo_por_zona = True
+
+    def __init__(self, cliente: ClienteSaaS):
+        self._cliente = cliente
+        self._lock = threading.Lock()
+        self._huella = None
+        self._proximo_refresco = 0.0
+        self._aviso_caida = False
+        datos, self._saas = self._descargar()   # si falla aquí, no hay carta: que el arranque lo diga
+        self._proximo_refresco = time.monotonic() + config.SAAS_REFRESCO_S
+        super().__init__(datos)
+
+    def _descargar(self, timeout: float | None = None) -> tuple[dict, dict]:
+        cfg = self._cliente.config(timeout)
+        menu, local, zonas = self._cliente.menu(timeout), cfg["pizzeria"], cfg.get("deliveryZones") or []
+        self._huella = hashlib.sha1(json.dumps([menu, local, zonas], sort_keys=True).encode()).hexdigest()
+        return a_datos_carta(menu, local, zonas)
+
+    def refrescar(self, forzar: bool = False) -> bool:
+        """Relee la carta y el estado del local (máx. cada SAAS_REFRESCO_S). Si el SaaS no contesta, se sigue con la última."""
+        if not forzar and time.monotonic() < self._proximo_refresco:
+            return False
+        if not self._lock.acquire(blocking=forzar):
+            return False
+        try:
+            antes = self._huella
+            try:
+                datos, saas = self._descargar(timeout=3.0)
+            except ErrorSaaS as exc:
+                if not self._aviso_caida:
+                    print(f"[saas] Aviso: no se pudo actualizar la carta ({exc.mensaje}); sigo con la última.")
+                self._aviso_caida = True
+                self._proximo_refresco = time.monotonic() + max(config.SAAS_REFRESCO_S, 30.0)
+                return False
+            if self._aviso_caida:
+                print("[saas] Conexión con el SaaS recuperada.")
+            self._aviso_caida = False
+            self._proximo_refresco = time.monotonic() + config.SAAS_REFRESCO_S
+            self._reintentar_pendientes()
+            if self._huella == antes:
+                return False
+            nueva = Carta(datos)
+            self._saas = saas
+            self.__dict__.update(nueva.__dict__)
+            print("[saas] La carta o el estado del local han cambiado: carta actualizada.")
+            return True
+        finally:
+            self._lock.release()
+
+    # ── Reparto ──
+
+    def zona_entrega(self, direccion: str, codigo_postal: str = "") -> dict:
+        zonas = self._saas.get("zonas") or []
+        try:
+            r = self._cliente.comprobar_entrega(direccion, self._saas.get("ciudad") or "", codigo_postal)
+        except ErrorSaaS as exc:
+            if exc.kind == "rechazado":   # p. ej. falta el código postal
+                return {"ok": False, "aviso": f"No puedo comprobar la dirección: {exc.mensaje}. Pregunta al cliente lo que falte."}
+            if len(zonas) == 1:           # sin respuesta pero solo hay una zona: sirve ésa
+                return self._condiciones(zonas[0])
+            return {"ok": False, "aviso": "Ahora mismo no puedo comprobar si repartimos a esa dirección. Ofrece que lo recoja "
+                                          "en el local o que vuelva a llamar en un rato."}
+        if not r.get("deliverable"):
+            if not codigo_postal:   # una zona definida solo por códigos postales no cubre calle+ciudad sin CP
+                return {"ok": False, "aviso": "No he podido ubicar esa dirección en una zona de reparto. Pídele al cliente el "
+                                              "código postal y vuelve a llamar con codigo_postal."}
+            return {"ok": False, "aviso": (r.get("message") or "Esa dirección está fuera de la zona de reparto.")
+                    + " Díselo al cliente y ofrécele recogerlo en el local."}
+        zona = r.get("zone") or {}
+        zona = next((z for z in zonas if z.get("id") == zona.get("id")), None) or zona or (zonas[0] if len(zonas) == 1 else {})
+        return self._condiciones(zona)
+
+    @staticmethod
+    def _condiciones(z: dict) -> dict:
+        gratis = z.get("freeDeliveryFrom")
+        return {"ok": True, "aviso": None, "recargo": float(z.get("fee") or 0), "minimo": float(z.get("minOrder") or 0),
+                "gratis_desde": float(gratis) if gratis else None}
+
+    def validar_tipo(self, items: list[dict], tipo: str) -> list[str]:
+        problemas = []
+        for it in items:
+            seccion = self._categoria_de.get(it["nombre"].lower(), "")
+            permitidos = self._saas["tipos_seccion"].get(seccion) or set()
+            if permitidos and _TIPO_API[tipo] not in permitidos:
+                problemas.append(f"{it['nombre']} ({seccion}) no se puede pedir "
+                                 f"{'a domicilio' if tipo == 'domicilio' else 'para recoger'}")
+        return problemas
+
+    # ── Comanda ──
+
+    def construir_pedido(self, pedido: dict) -> tuple[dict, list[str]]:
+        """Pedido confirmado por el agente → (cuerpo para POST /orders, problemas que impiden crearlo)."""
+        problemas, lineas, revisar = [], [], []
+        for it in pedido.get("items") or []:
+            plato = self._indice.get(it["nombre"].lower())
+            if not plato:
+                problemas.append(f"{it['nombre']} ya no está disponible")
+                continue
+            meta = plato["_saas"]
+            if meta["obligatorios"]:
+                problemas.append(f"{it['nombre']} necesita elegir {', '.join(meta['obligatorios'])} y por teléfono no puedo "
+                                 "tomarlo: ofrece quitarlo del pedido o pasar con una persona")
+                continue
+            opciones = []
+            masa = _sin_acentos(it.get("masa") or "")
+            if meta["masas"]:
+                id_masa = meta["masas"].get(masa) if masa else meta["masa_defecto"]
+                if id_masa is None:
+                    problemas.append(f"la masa {it.get('masa')} no está disponible en {it['nombre']}")
+                else:
+                    opciones.append(id_masa)
+            for e in it.get("extras") or []:
+                id_extra = meta["opciones"].get(_sin_acentos(e["nombre"]))
+                if id_extra is None:
+                    problemas.append(f"el extra {e['nombre']} no está disponible en {it['nombre']}")
+                else:
+                    opciones.append(id_extra)
+            quitados, notas = [], []
+            for s in it.get("sin") or []:
+                clave = _sin_acentos(s).strip()
+                antes = len(quitados)
+                mejor = max(meta["ingredientes"], key=lambda n: (clave in n or n in clave, SequenceMatcher(None, clave, n).ratio()),
+                            default=None)
+                if mejor and (clave in mejor or mejor in clave or SequenceMatcher(None, clave, mejor).ratio() >= 0.8):
+                    if meta["ingredientes"][mejor] is not None:
+                        quitados.append(meta["ingredientes"][mejor])
+                if len(quitados) == antes:   # no está en la receta: que cocina lo lea en las notas y una persona lo revise
+                    notas.append(f"sin {s}")
+                    revisar.append(f"Ingrediente a quitar sin identificar: {s} ({it['nombre']})")
+            linea = {"productId": meta["productId"], "quantity": int(it.get("cantidad") or 1)}
+            if meta["sizes"]:
+                id_tamano = meta["sizes"].get(_sin_acentos(it.get("talla") or ""))
+                if id_tamano is None:
+                    problemas.append(f"el tamaño {it.get('talla')} de {it['nombre']} no está disponible")
+                    continue
+                linea["sizeId"] = id_tamano
+            if opciones:
+                linea["modifierOptionIds"] = opciones
+            if quitados:
+                linea["removedIngredientIds"] = quitados
+            if notas:
+                linea["notes"] = "; ".join(notas)
+            lineas.append(linea)
+        if not lineas and not problemas:
+            problemas.append("el pedido no tiene platos")
+
+        tipo = pedido.get("tipo_pedido")
+        motivos = list(revisar)
+        notas = []
+        if pedido.get("notas"):
+            notas.append(pedido["notas"])
+            if _RE_ALERGIA.search(_sin_acentos(pedido["notas"])):
+                motivos.append("Alérgeno o intolerancia mencionados")
+        if tipo == "recoger":
+            notas.append("Pago al recoger en el local")
+        pagos = self._saas.get("pagos") or ["CASH", "CARD"]
+        pago = _PAGO_API.get(pedido.get("forma_pago") or "") or ("CASH" if "CASH" in pagos else pagos[0])
+        cuerpo: dict = {
+            "type": _TIPO_API.get(tipo),
+            "customer": {"name": pedido.get("nombre_cliente") or "", "phone": _telefono(pedido.get("telefono"))},
+            "items": lineas,
+            "paymentMethod": pago,
+        }
+        if notas:
+            cuerpo["notes"] = " | ".join(notas)[:500]
+        if pedido.get("paga_con") and pago == "CASH":
+            cuerpo["cashTendered"] = pedido["paga_con"]
+        if motivos:
+            cuerpo["needsReview"], cuerpo["reviewReasons"] = True, motivos[:10]
+        if tipo == "domicilio":
+            direccion = {"line1": pedido.get("direccion") or "", "city": self._saas.get("ciudad") or ""}
+            if pedido.get("codigo_postal"):
+                direccion["postalCode"] = pedido["codigo_postal"]
+            cuerpo["address"] = direccion
+        return cuerpo, problemas
+
+    def _texto_rechazo(self, exc: ErrorSaaS) -> str:
+        if exc.codigo == "CLOSED":
+            return "el local está cerrado ahora mismo: díselo al cliente y no insistas"
+        if exc.codigo in ("SECTION_DISABLED", "SECTION_NOT_AVAILABLE_FOR_TYPE"):
+            return f"{exc.mensaje}. Díselo al cliente y ofrécele quitarlo del pedido o cambiar de tipo de pedido"
+        return f"{exc.mensaje}. Explícaselo al cliente y busca una solución con él"
+
+    def enviar_pedido(self, pedido: dict) -> dict | None:
+        """Crea la comanda en el SaaS. {"error": texto} si no se pudo y el cliente tiene que decidir algo;
+        si no, {"estado": enviado | pendiente, "codigo": ...}. "pendiente" = sin conexión o sin respuesta: queda guardada
+        y se reenvía con la MISMA Idempotency-Key (el SaaS no crea otra aunque la primera sí hubiera llegado)."""
+        self.refrescar(forzar=True)   # lo último: producto agotado o sección cerrada hace un momento
+        cuerpo, problemas = self.construir_pedido(pedido)
+        if problemas:
+            return {"error": "; ".join(problemas)}
+        clave = str(uuid.uuid4())
+        try:   # el total que oyó el cliente tiene que ser el que cobrará el SaaS (precios, recargo, descuentos)
+            total = self._cliente.presupuesto(cuerpo).get("total")
+            if total is not None and abs(float(total) - float(pedido["total"])) > 0.011:
+                return {"error": f"el total real es {_euros(float(total))} y no {_euros(float(pedido['total']))}. Díselo al cliente "
+                                 "y vuelve a llamar a ver_pedido para que acepte el total correcto"}
+        except ErrorSaaS as exc:
+            if exc.kind == "rechazado":
+                return {"error": self._texto_rechazo(exc)}
+        for intento in (1, 2):   # un timeout se reintenta una vez: con la misma clave no puede duplicar
+            try:
+                r = self._cliente.crear_pedido(cuerpo, clave)
+            except ErrorSaaS as exc:
+                if exc.kind == "rechazado":
+                    return {"error": self._texto_rechazo(exc)}
+                if exc.kind == "dudoso" and intento == 1:
+                    continue
+                ruta = self._guardar("pendiente", clave, cuerpo, exc.mensaje)
+                print(f"[saas] ATENCIÓN: pedido NO entregado al SaaS ({exc.mensaje}). Guardado en {ruta}; se reenviará solo.")
+                return {"estado": "pendiente"}
+            print(f"[saas] Comanda creada en el SaaS: {r.get('orderNumber') or r.get('code')}")
+            return {"estado": "enviado", "codigo": r.get("code"), "numero": r.get("orderNumber")}
+
+    # ── Pedidos que no llegaron ──
+
+    def _dir(self, estado: str) -> str:
+        base = config.SAAS_PEDIDOS_DIR
+        if not os.path.isabs(base):
+            base = os.path.join(os.path.dirname(os.path.abspath(__file__)), base)
+        return os.path.join(base, estado + "s")
+
+    def _guardar(self, estado: str, clave: str, cuerpo: dict, motivo: str) -> str:
+        carpeta = self._dir(estado)
+        os.makedirs(carpeta, exist_ok=True)
+        ruta = os.path.join(carpeta, f"{clave}.json")
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump({"clave": clave, "creado": time.strftime("%Y-%m-%d %H:%M:%S"), "motivo": motivo, "cuerpo": cuerpo},
+                      f, ensure_ascii=False, indent=1)
+        return ruta
+
+    def _reintentar_pendientes(self):
+        """Pedidos que no llegaron: se reenvían (con su misma clave) cuando el SaaS vuelve a contestar."""
+        carpeta = self._dir("pendiente")
+        if not os.path.isdir(carpeta):
+            return
+        for nombre in sorted(os.listdir(carpeta)):
+            ruta = os.path.join(carpeta, nombre)
+            try:
+                with open(ruta, encoding="utf-8") as f:
+                    p = json.load(f)
+                self._cliente.crear_pedido(p["cuerpo"], p["clave"])
+            except ErrorSaaS as exc:
+                if exc.kind != "rechazado":
+                    return   # sigue sin ir: otro rato
+                self._guardar("revisar", p["clave"], p["cuerpo"], exc.mensaje)
+                os.remove(ruta)
+                print(f"[saas] ATENCIÓN: el pedido pendiente {nombre} fue rechazado al reenviarlo ({exc.mensaje}): "
+                      f"revísalo a mano en {self._dir('revisar')}.")
+            except (OSError, ValueError, KeyError):
+                continue
+            else:
+                os.remove(ruta)
+                print(f"[saas] Pedido pendiente {nombre} reenviado al SaaS.")
+
+
+def cargar_carta_saas() -> CartaSaaS:
+    if not config.SAAS_URL:
+        raise ValueError("Con --local falta la dirección del SaaS: SAAS_URL en el .env o --saas-url.")
+    if not config.SAAS_API_KEY:
+        raise ValueError("Con --local falta la API key del local: SAAS_API_KEY (o SAAS_API_KEY_<NOMBRE>) en el .env. "
+                         "El dueño la genera en el SaaS (POST /api/owner/api-key).")
+    cliente = ClienteSaaS(config.SAAS_URL, config.SAAS_API_KEY, config.SAAS_TIMEOUT_S)
+    try:
+        carta = CartaSaaS(cliente)
+    except ErrorSaaS as exc:
+        raise SystemExit(f"No se pudo cargar el local de {config.SAAS_URL}: {exc.mensaje}")
+    import carta as modulo_carta   # como carta.cargar_carta: queda disponible en carta.carta
+    modulo_carta.carta = carta
+    return carta

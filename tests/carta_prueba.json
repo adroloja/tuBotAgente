@@ -1,0 +1,57 @@
+{
+  "restaurante": {
+    "nombre": "Pizzería Prueba",
+    "telefono": "958 000 000",
+    "direccion": "Calle Mayor 1, Loja",
+    "horario": {"semana": "20:00 - 23:00", "finde": "20:00 - 01:00"},
+    "servicio_domicilio": true,
+    "minimo_domicilio": "sin mínimo",
+    "tiempo_entrega": "30-40 min",
+    "recargo_domicilio": "1,50€",
+    "pedido_minimo_domicilio": "ninguno",
+    "formas_pago_domicilio": ["efectivo", "tarjeta"],
+    "mitad_y_mitad": true,
+    "zona_horaria": "Europe/Madrid",
+    "horario_semanal": {
+      "lunes": ["20:00-23:00"],
+      "martes": ["20:00-23:00"],
+      "miercoles": ["20:00-23:00"],
+      "jueves": ["20:00-23:00"],
+      "viernes": ["20:00-23:00"],
+      "sabado": ["20:00-01:00"],
+      "domingo": ["13:00-16:00", "20:00-23:00"]
+    }
+  },
+  "agente": {
+    "nombre": "Lola",
+    "voz_edge_tts": "es-ES-ElviraNeural",
+    "voz_gemini": "Aoede",
+    "idioma": "es",
+    "personalidad": "Eres Lola, empleada de Pizzería Prueba. Amable y breve."
+  },
+  "extras": [
+    {"nombre": "Extra de queso", "precio": {"pequeña": "1,00€", "mediana": "1,50€", "familiar": "2,00€"}, "categorias": ["Pizzas"]},
+    {"nombre": "Bacon", "precio": "1,20€", "categorias": ["Pizzas"]}
+  ],
+  "carta": [
+    {
+      "categoria": "Pizzas",
+      "platos": [
+        {"nombre": "Margarita", "precios": {"pequeña": "6,00€", "mediana": "9,00€", "familiar": "13,00€"},
+         "ingredientes": ["Tomate", "Mozzarella"], "descripcion": "", "disponible": true},
+        {"nombre": "Barbacoa", "precios": {"pequeña": "6,50€", "mediana": "9,50€", "familiar": "14,50€"},
+         "ingredientes": ["Tomate", "Mozzarella", "Bacon", "Ternera", "Pollo", "Salsa Barbacoa"], "descripcion": "", "disponible": true},
+        {"nombre": "Verduras", "precios": {"pequeña": "6,00€", "mediana": "9,00€", "familiar": "13,00€"},
+         "ingredientes": ["Tomate", "Mozzarella", "Pimiento", "Cebolla", "Champiñón"], "descripcion": "", "disponible": true},
+        {"nombre": "Agotada", "precios": {"pequeña": "5,00€"},
+         "ingredientes": ["Tomate"], "descripcion": "", "disponible": false}
+      ]
+    },
+    {
+      "categoria": "Bebidas",
+      "platos": [
+        {"nombre": "Coca-Cola", "precios": {"unico": "1,80€"}, "ingredientes": [], "descripcion": "", "disponible": true}
+      ]
+    }
+  ]
+}

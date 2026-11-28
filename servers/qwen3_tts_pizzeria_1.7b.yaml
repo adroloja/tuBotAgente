@@ -1,0 +1,14 @@
+# Qwen3-TTS 1.7B (qwen3v = Base para clonar, qwen3vd = VoiceDesign de generar_voz.py) en la RTX 3080 (10 GB) con TTS_GPU=0.
+# Los pesos del talker 1.7B son ~3,5 GB (frente a ~1,2 GB del 0.6B): con el 0,30 del perfil de la 0.6B no cabe.
+# 0,55 + 0,12 de 10 GB ≈ 6,7 GB: deja ~3 GB para el escritorio. Necesita la gráfica sin Ollama (el LLM va en la nube).
+# Se elige con TTS_OMNI_DEPLOY_QWEN3V / TTS_OMNI_DEPLOY_QWEN3VD en el .env. base_config se reescribe al arrancar (tts_stream.py).
+base_config: qwen3_tts.yaml
+
+stages:
+  - stage_id: 0          # talker (genera los códigos de audio)
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.55
+    max_model_len: 1536
+  - stage_id: 1          # decodificador de códigos → audio
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.12

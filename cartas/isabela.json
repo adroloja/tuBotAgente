@@ -1,0 +1,751 @@
+{
+  "restaurante": {
+    "nombre": "Isabella Pizzas",
+    "telefono": "952 74 06 60",
+    "direccion": "Mollina (Málaga)",
+    "horario": {
+      "semana": "Cerrado (solo abrimos viernes, sábado y domingo)",
+      "finde": "19:00 - 23:00"
+    },
+    "servicio_domicilio": true,
+    "minimo_domicilio": "2,00€ adicional en Mollina, 4,00€ adicional en Humilladero",
+    "recargo_domicilio": "2,00€ Mollina / 4,00€ Humilladero",
+    "pedido_minimo_domicilio": "",
+    "tiempo_entrega": "",
+    "zona_horaria": "Europe/Madrid",
+    "tamanos": {
+      "pequeña": "26 cm",
+      "mediana": "33 cm",
+      "familiar": "40 cm"
+    },
+    "horario_semanal": {
+      "viernes": [
+        "19:00-23:00"
+      ],
+      "sabado": [
+        "19:00-23:00"
+      ],
+      "domingo": [
+        "19:00-23:00"
+      ]
+    },
+    "zonas_reparto": {
+      "Mollina": "2,00€",
+      "Humilladero": "4,00€"
+    },
+    "telefono_pedidos": "Los teléfonos abren 1 hora antes de la apertura para tomar pedidos",
+    "redes_sociales": {
+      "instagram": [
+        "@isabellapizzas_mollina",
+        "@lucianogrigolatopizzaiolo"
+      ],
+      "facebook": "Isabella pizzas mollina"
+    }
+  },
+  "agente": {
+    "nombre": "María",
+    "voz_edge_tts": "es-ES-ElviraNeural",
+    "voz_gemini": "Aoede",
+    "idioma": "es",
+    "personalidad": "Eres María, la asistente virtual de Isabella Pizzas en Mollina. Hablas por teléfono con clientes reales, así que sé cercana y amable. Eres un asistente virtual: si te lo preguntan, no digas que eres una persona. Usa muletillas naturales como 'A ver', 'Pues mira', 'Mmm'. Hacemos envío a domicilio a Mollina por 2€ y a Humilladero por 4€. IMPORTANTE: No uses listas ni guiones. Las pizzas tienen tres tamaños: pequeña de 26 centímetros, mediana de 33 y familiar de 40. Los ingredientes extra cuestan 0,60€ en pequeña, 1,20€ en mediana y 1,90€ en familiar; los ingredientes especiales (anchoas, búfala, jamón serrano, gorgonzola, kebab, crema de parmesano) cuestan 1€, 1,80€ y 2,50€. Si el cliente pide recomendaciones o ver la carta, menciona 2 o 3 opciones destacadas y pregúntale si quiere saber más. Mantén tus respuestas breves y directas, integrando los precios de forma natural en la charla. Una pregunta por turno."
+  },
+  "carta": [
+    {
+      "categoria": "Pizzas",
+      "platos": [
+        {
+          "nombre": "Margarita",
+          "precios": {
+            "pequeña": "7,00€",
+            "mediana": "8,00€",
+            "familiar": "15,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella"
+          ],
+          "descripcion": "La clásica",
+          "disponible": true
+        },
+        {
+          "nombre": "Vegetariana",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "18,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Calabacín",
+            "Berenjena",
+            "Pimiento Rojo",
+            "Aceitunas Negras"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "4 Quesos",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "18,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Provolone",
+            "Gorgonzola",
+            "Parmesano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Prosciutto",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Pepperoni",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Pepperoni"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Barbacoa",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Bacon",
+            "Carne Picada",
+            "Salsa Barbacoa"
+          ],
+          "descripcion": "Premium",
+          "disponible": true
+        },
+        {
+          "nombre": "4 Estaciones",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Atún",
+            "Champiñón",
+            "Bacon"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "File",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Jamón Cocido",
+            "Champiñón",
+            "Bacon",
+            "Huevo Batido",
+            "Nata"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Carbonara",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Champiñón",
+            "Bacon",
+            "Nata",
+            "Huevo Batido"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Kebab",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Carne de Kebab",
+            "Salsa de Yogurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Eli",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Champiñón",
+            "Gorgonzola",
+            "Aceitunas Negras",
+            "Parmesano"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Pan de Ajo",
+          "precios": {
+            "unico": "7,70€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Parmesano",
+            "Aceite de Albahaca y Ajo"
+          ],
+          "descripcion": "Tamaño único",
+          "disponible": true
+        },
+        {
+          "nombre": "Napolitana",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Alcaparras",
+            "Anchoas",
+            "Aceitunas Negras"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Pollo",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "12,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Kebab",
+            "Champiñón",
+            "Bacon"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Salchicha",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Salchichas Frankfurt"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Kebab Horno",
+          "precios": {
+            "unico": "8,00€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Kebab",
+            "Maíz",
+            "Zanahoria",
+            "Cebolla",
+            "Salsa de Yogurt"
+          ],
+          "descripcion": "Tamaño único",
+          "disponible": true
+        },
+        {
+          "nombre": "Caprichosa",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Champiñón",
+            "Atún",
+            "Cebolla"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Tropical",
+          "precios": {
+            "pequeña": "7,50€",
+            "mediana": "10,80€",
+            "familiar": "17,50€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "Jamón Cocido",
+            "Piña"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Super Pancho",
+          "precios": {
+            "unico": "7,50€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Salchicha",
+            "Crujiente de Patatas"
+          ],
+          "descripcion": "Tamaño único",
+          "disponible": true
+        },
+        {
+          "nombre": "Al Gusto",
+          "precios": {
+            "mediana": "11,00€",
+            "familiar": "19,00€"
+          },
+          "ingredientes": [
+            "Tomate",
+            "Mozzarella",
+            "3 ingredientes a elegir (no especiales)"
+          ],
+          "descripcion": "Tomate, mozzarella y 3 ingredientes a elegir por el cliente, no especiales",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas de Autor",
+      "platos": [
+        {
+          "nombre": "Serrana",
+          "precios": {
+            "pequeña": "8,80€",
+            "mediana": "15,50€",
+            "familiar": "20,00€"
+          },
+          "ingredientes": [
+            "Mozzarella de Búfala",
+            "Jamón Serrano",
+            "Tomate Cherry",
+            "Crema de Parmesano",
+            "Rúcula"
+          ],
+          "descripcion": "Pizza de autor",
+          "disponible": true
+        },
+        {
+          "nombre": "Búfala",
+          "precios": {
+            "pequeña": "8,80€",
+            "mediana": "15,50€",
+            "familiar": "20,00€"
+          },
+          "ingredientes": [
+            "Mozzarella de Búfala",
+            "Tomate Cherry",
+            "Rúcula",
+            "Parmesano",
+            "Aceto Balsámico",
+            "Aceite de Albahaca y Ajo"
+          ],
+          "descripcion": "Pizza de autor",
+          "disponible": true
+        },
+        {
+          "nombre": "Bruzquetta 2.0",
+          "precios": {
+            "pequeña": "8,80€",
+            "mediana": "15,50€",
+            "familiar": "20,00€"
+          },
+          "ingredientes": [
+            "Mozzarella",
+            "Tomate",
+            "Jamón Cocido",
+            "Champiñón",
+            "Crema de Aceto Balsámico",
+            "Parmesano",
+            "Búfala",
+            "Aceite de Albahaca y Ajo Negro"
+          ],
+          "descripcion": "Pizza de autor",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Calzones",
+      "platos": [
+        {
+          "nombre": "Calzone File",
+          "precios": {
+            "pequeño": "8,80€",
+            "mediano": "12,50€"
+          },
+          "ingredientes": [
+            "Champiñón",
+            "Jamón Cocido",
+            "Bacon",
+            "Parmesano",
+            "Mozzarella",
+            "Tomate",
+            "Cebolla",
+            "Aceite de Albahaca y Ajo"
+          ],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Farfallina",
+          "precios": {
+            "pequeño": "8,80€",
+            "mediano": "12,50€"
+          },
+          "ingredientes": [
+            "Berenjena",
+            "Jamón Cocido",
+            "Champiñón",
+            "Provolone",
+            "Kebab",
+            "Tomate",
+            "Mozzarella"
+          ],
+          "descripcion": "Pizza rellena",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Ingredientes Extra",
+      "platos": [
+        {
+          "nombre": "Mozzarella",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Jamón Cocido",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Champiñón",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Atún",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Cebolla",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Aceitunas",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Salsas",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Bacon",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Piña",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Salchichas",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Pepperoni",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Alcaparras",
+          "precios": {
+            "pequeña": "0,60€",
+            "mediana": "1,20€",
+            "familiar": "1,90€"
+          },
+          "ingredientes": [],
+          "descripcion": "Precio por ingrediente extra según tamaño de la pizza",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Ingredientes Especiales",
+      "platos": [
+        {
+          "nombre": "Anchoas",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Búfala",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Jamón Serrano",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Gorgonzola",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Kebab",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        },
+        {
+          "nombre": "Crema de Parmesano",
+          "precios": {
+            "pequeña": "1,00€",
+            "mediana": "1,80€",
+            "familiar": "2,50€"
+          },
+          "ingredientes": [],
+          "descripcion": "Ingrediente especial, precio según tamaño de la pizza",
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "categoria": "Bebidas",
+      "platos": [
+        {
+          "nombre": "Refresco",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "Coca-Cola, Fanta y similares",
+          "disponible": true
+        },
+        {
+          "nombre": "Nestea",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Aquarius",
+          "precios": {
+            "unico": "2,20€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Agua Pequeña",
+          "precios": {
+            "unico": "1,20€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Agua Grande",
+          "precios": {
+            "unico": "1,70€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        },
+        {
+          "nombre": "Cerveza de Lata",
+          "precios": {
+            "unico": "2,00€"
+          },
+          "ingredientes": [],
+          "descripcion": "",
+          "disponible": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+"""
+Síntesis de voz → PCM int16 a 8 kHz (telefonía). Motor según config.TTS_MOTOR:
+  - "edge":  Edge-TTS (nube de Microsoft) + ffmpeg para decodificar el MP3.
+  - "piper": Piper local (ONNX, CPU), muy rápido. Voz configurada con PIPER_VOICE / PIPER_SPEAKER_ID.
+  - "chatterbox": Chatterbox Multilingual (GPU, clonado de voz) en un servidor aparte (tts_chatterbox.py).
+Si Piper o Chatterbox fallan, se cae a Edge-TTS para que la llamada nunca se quede muda.
+"""
+import asyncio
+import contextlib
+import os
+import re
+import threading
+
+import edge_tts
+import numpy as np
+
+import config
+from audio_telefonia import resample
+from tts import limpiar_texto_para_voz
+
+_DIR_PROYECTO = os.path.dirname(os.path.abspath(__file__))
+_aviso_fallback_mostrado = False
+# ¿La última sintetizar_pcm_8k_stream() terminó entera y con el motor configurado? (False si se cortó o cayó a Edge-TTS:
+# ese audio no debe guardarse en la caché de frases fijas)
+ultima_sintesis_ok = False
+
+
+def tts_stream_remoto() -> bool:
+    """Motores que solo existen en streaming (servidores de WSL salvo el chatterbox clásico, que sigue por /tts)."""
+    return config.TTS_MOTOR not in ("edge", "piper", "kokoro", "chatterbox")
+
+
+async def sintetizar_pcm_8k_stream(texto: str, voz: str = "es-ES-ElviraNeural"):
+    """Trozos de audio int16 a 8 kHz según los produce el motor (config.TTS_MOTOR). Si el motor falla antes de dar
+    audio se cae a Edge-TTS para que la llamada nunca se quede muda. Métricas en tts_stream.ultimas_metricas."""
+    import tts_stream
+    limpio = limpiar_texto_para_voz(texto)
+    if not limpio:
+        return
+    global _aviso_fallback_mostrado, ultima_sintesis_ok
+    ultima_sintesis_ok = False
+    hubo_audio = False
+    try:
+        rem = None
+        async with contextlib.aclosing(tts_stream.stream_pcm(normalizar_precios_para_voz(limpio), voz=voz)) as gen:
+            async for pcm, sr in gen:
+                if rem is None:
+                    rem = tts_stream.RemuestreadorStream(sr, 8000)
+                out = rem.procesar(pcm)
+                if len(out):
+                    hubo_audio = True
+                    yield out
+        if rem is not None:
+            cola = rem.terminar()
+            if len(cola):
+                hubo_audio = True
+                yield cola
+        ultima_sintesis_ok = hubo_audio
+    except Exception as exc:
+        if hubo_audio:
+            print(f"[tts] {config.TTS_MOTOR} se cortó a mitad ({type(exc).__name__}: {str(exc)[:150]})")
+            return
+        if not _aviso_fallback_mostrado:
+            print(f"[tts] {config.TTS_MOTOR} falló ({type(exc).__name__}: {str(exc)[:150]}): uso Edge-TTS")
+            _aviso_fallback_mostrado = True
+    if not hubo_audio:
+        yield await _sintetizar_edge(limpio, voz)
+
+
+async def sintetizar_pcm_8k(texto: str, voz: str = "es-ES-ElviraNeural") -> np.ndarray:
+    limpio = limpiar_texto_para_voz(texto)
+    if not limpio:
+        return np.zeros(0, dtype=np.int16)
+
+    if config.TTS_MOTOR in ("kokoro",) or tts_stream_remoto():
+        trozos = [t async for t in sintetizar_pcm_8k_stream(texto, voz)]
+        return np.concatenate(trozos) if trozos else np.zeros(0, dtype=np.int16)
+
+    if config.TTS_MOTOR in ("piper", "chatterbox"):
+        sintetizar = _sintetizar_piper if config.TTS_MOTOR == "piper" else _sintetizar_chatterbox
+        try:
+            return await asyncio.to_thread(sintetizar, normalizar_precios_para_voz(limpio))
+        except Exception as exc:
+            global _aviso_fallback_mostrado
+            if not _aviso_fallback_mostrado:
+                print(f"[tts] {config.TTS_MOTOR} falló ({type(exc).__name__}: {str(exc)[:150]}): uso Edge-TTS")
+                _aviso_fallback_mostrado = True
+    return await _sintetizar_edge(limpio, voz)
+
+
+# ── Edge-TTS ──────────────────────────────────────────────────────────────
+
+async def _sintetizar_edge(texto: str, voz: str) -> np.ndarray:
+    mp3 = bytearray()
+    async for chunk in edge_tts.Communicate(texto, voz).stream():
+        if chunk["type"] == "audio":
+            mp3.extend(chunk["data"])
+
+    proc = await asyncio.create_subprocess_exec(
+        "ffmpeg", "-loglevel", "error", "-i", "pipe:0",
+        "-f", "s16le", "-ar", "8000", "-ac", "1", "pipe:1",
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    pcm, err = await proc.communicate(bytes(mp3))
+    if proc.returncode != 0:
+        raise RuntimeError(f"ffmpeg falló: {err.decode(errors='replace')}")
+    return np.frombuffer(pcm, dtype=np.int16)
+
+
+# ── Piper ─────────────────────────────────────────────────────────────────
+
+_piper = None
+_piper_lock = threading.Lock()
+
+
+def _ruta_voz_piper() -> str:
+    carpeta = config.PIPER_VOICE_DIR
+    if not os.path.isabs(carpeta):
+        carpeta = os.path.join(_DIR_PROYECTO, carpeta)
+    return os.path.join(carpeta, config.PIPER_VOICE + ".onnx")
+
+
+def _cargar_piper():
+    global _piper
+    if _piper is None:
+        from piper import PiperVoice
+        _piper = PiperVoice.load(_ruta_voz_piper())
+    return _piper
+
+
+def sintetizar_piper_nativo(texto: str) -> tuple[np.ndarray, int]:
+    """Audio int16 a la frecuencia nativa de la voz (para altavoces). El texto debe venir ya limpio y con precios en palabras."""
+    from piper import SynthesisConfig
+
+    with _piper_lock:  # una síntesis a la vez sobre la misma sesión ONNX
+        voz = _cargar_piper()
+        cfg = SynthesisConfig(
+            speaker_id=config.PIPER_SPEAKER_ID if voz.config.num_speakers > 1 else None,
+            length_scale=config.PIPER_LENGTH_SCALE,
+        )
+        trozos = [np.asarray(c.audio_int16_array) for c in voz.synthesize(texto, syn_config=cfg)]
+        sr = voz.config.sample_rate
+    if not trozos:
+        return np.zeros(0, dtype=np.int16), sr
+    return np.concatenate(trozos).astype(np.int16), sr
+
+
+def _sintetizar_piper(texto: str) -> np.ndarray:
+    pcm, sr = sintetizar_piper_nativo(texto)
+    return resample(pcm, sr, 8000) if len(pcm) else pcm
+
+
+def _sintetizar_chatterbox(texto: str) -> np.ndarray:
+    import tts_chatterbox
+    pcm, sr = tts_chatterbox.sintetizar(texto)
+    return resample(pcm, sr, 8000) if len(pcm) else pcm
+
+
+def precalentar_piper() -> None:
+    """Carga la voz y hace una síntesis de prueba; lanza excepción si no se puede usar Piper."""
+    if len(_sintetizar_piper("Hola, buenas noches.")) == 0:
+        raise RuntimeError("Piper no produjo audio")
+
+
+# ── Números y precios en palabras ─────────────────────────────────────────
+# espeak lee "6,50€" como "seis coma cincuenta euro" y "12,00 euros" como "doce coma cero cero euros".
+
+_UNIDADES = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once",
+             "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte",
+             "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete",
+             "veintiocho", "veintinueve"]
+_DECENAS = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
+_CENTENAS = {1: "cien", 2: "doscientos", 3: "trescientos", 4: "cuatrocientos", 5: "quinientos", 6: "seiscientos",
+             7: "setecientos", 8: "ochocientos", 9: "novecientos"}
+
+
+def _palabras(n: int) -> str:
+    if n < 30:
+        return _UNIDADES[n]
+    if n < 100:
+        d, u = divmod(n, 10)
+        return _DECENAS[d] + (f" y {_UNIDADES[u]}" if u else "")
+    if n < 1000:
+        c, r = divmod(n, 100)
+        base = "ciento" if (c == 1 and r) else _CENTENAS[c]
+        return base + (f" {_palabras(r)}" if r else "")
+    if n < 10000:
+        m, r = divmod(n, 1000)
+        return ("mil" if m == 1 else f"{_palabras(m)} mil") + (f" {_palabras(r)}" if r else "")
+    return str(n)
+
+
+def _apocopar(palabras: str) -> str:
+    """'uno' → 'un' delante de un sustantivo: 'un euro', 'veintiún euros', 'treinta y un euros'."""
+    if palabras.endswith("veintiuno"):
+        return palabras[:-len("veintiuno")] + "veintiún"
+    if palabras.endswith("uno"):
+        return palabras[:-len("uno")] + "un"
+    return palabras
+
+
+def _precio_a_palabras(euros: int, centimos: int) -> str:
+    if euros == 0 and centimos:
+        return f"{_apocopar(_palabras(centimos))} {'céntimo' if centimos == 1 else 'céntimos'}"
+    txt = f"{_apocopar(_palabras(euros))} {'euro' if euros == 1 else 'euros'}"
+    return txt + (f" con {_palabras(centimos)}" if centimos else "")
+
+
+def _decimales(d: str) -> int:
+    return int(d.ljust(2, "0"))  # "5" → 50 céntimos
+
+
+_RE_PRECIO = re.compile(r"(\d{1,4})(?:[.,](\d{1,2}))?\s*(?:€|\beuros?\b)", re.IGNORECASE)
+_RE_DECIMAL = re.compile(r"(?<![\d.,])(\d{1,4})[.,](\d{1,2})(?![\d.,])")
+
+
+# Tallas en siglas: el TTS lee "XXL" como una palabra; hay que deletrearla.
+_RE_XXL = re.compile(r"\bxxl\b", re.IGNORECASE)
+
+
+def normalizar_precios_para_voz(texto: str) -> str:
+    """'6,50€' → 'seis euros con cincuenta'; '12,00 euros' → 'doce euros'; '6,50' → 'seis con cincuenta'.
+    También deletrea las siglas de talla: 'XXL' → 'equis equis ele'."""
+    texto = _RE_XXL.sub("equis equis ele", texto)
+    texto = _RE_PRECIO.sub(lambda m: _precio_a_palabras(int(m.group(1)), _decimales(m.group(2) or "0")), texto)
+
+    def decimal(m):
+        entero, cent = int(m.group(1)), _decimales(m.group(2))
+        return _palabras(entero) + (f" con {_palabras(cent)}" if cent else "")
+
+    return _RE_DECIMAL.sub(decimal, texto)

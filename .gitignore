@@ -1,0 +1,58 @@
+# ── Secretos y configuración local ──────────────────────────────
+.env
+conector/pizzeria/ajustes.json
+.claude/settings.local.json
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+tts_env/
+
+# ── IDE / sistema ───────────────────────────────────────────────
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# ── Audio (muestras, grabaciones, voces de referencia) ──────────
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+muestras_tts/
+# Textos que acompañan a cada WAV de voz de referencia
+dulceia.txt
+ia.txt
+maria.txt
+mi_voz*.txt
+pen.txt
+roro.txt
+# Excepción: voz de referencia que usa el bot en producción (--ref laura2)
+!/laura2.wav
+!/laura2.txt
+
+# ── Modelos de TTS (pesados; se descargan en el servidor) ───────
+tts_voces/
+*.onnx
+*.onnx.json
+*.pt
+*.bin
+*.safetensors
+
+# ── Datos generados en ejecución ────────────────────────────────
+llamadas/
+pedidos/
+*.log
+*.sqlite
+servers/*.local.yaml
+bench_tts_resultados.json
+
+# ── Varios que solo ocupan espacio ──────────────────────────────
+pantalla_seleccion.png
+cartas/*_old.json
+uso.txt

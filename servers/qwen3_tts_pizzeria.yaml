@@ -1,0 +1,15 @@
+# Qwen3-TTS en vLLM-Omni con poca VRAM: una llamada a la vez (no 64 en paralelo como el perfil por defecto).
+# El perfil por defecto reserva 0,3 de la GPU por etapa (~9 GB en total): con Whisper y un LLM local en la misma tarjeta
+# se desborda la VRAM, Windows pagina a RAM y el primer audio pasa de ~85 ms a 2-3 s.
+# Uso:  vllm serve Qwen/Qwen3-TTS-12Hz-0.6B-Base --omni --deploy-config servers/qwen3_tts_pizzeria.yaml
+# ruta absoluta: base_config se busca junto a este fichero
+base_config: /home/adria/venv-vllm-omni/lib/python3.12/site-packages/vllm_omni/deploy/qwen3_tts.yaml
+
+stages:
+  - stage_id: 0          # talker (genera los códigos de audio)
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.19
+    max_model_len: 1536
+  - stage_id: 1          # decodificador de códigos → audio
+    max_num_seqs: 2
+    gpu_memory_utilization: 0.10

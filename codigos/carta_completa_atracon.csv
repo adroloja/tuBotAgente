@@ -1,0 +1,721 @@
+﻿Código;Descripción;PVP Local;PVP Dom.;PVP Mesa;PVP Barra;PVP Terr.;PVP Online R;PVP Online D;Grupo;Familia;Ámbito;Origen;Lis. Preparación;Orden;Código Exportación;Calorías
+BAGUS;Baguette al gusto;8,45;8,45;8,45;8,45;8,45;8,45;8,45;Baguettes;Baguettes;;;;;;
+BAGUEX;Baguette al gusto extra;9,45;9,45;9,45;9,45;9,45;9,45;9,45;Baguettes;Baguettes;;;;;;
+BAAN;Baguette Andaluz;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAAT;Baguette Atracón Express;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BABA;Baguette Barbacoa;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Baguettes;Baguettes;;;;;;
+BACA;Baguette Catalán;7,20;7,20;7,20;7,20;7,20;7,20;7,20;Baguettes;Baguettes;;;;;;
+BADIA;Baguette Diabola;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAES;Baguette Española;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAESP;Baguette Especial;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAHAN;Baguette Hannibal;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Baguettes;Baguettes;;;;;;
+BAKE;Baguette Kebat;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BALO;Baguette Lojeño;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BALOPA;Baguette lomo a la parrilla;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BALOC;Baguette lomo completo;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Baguettes;Baguettes;;;;;;
+BAME;Baguette Mediterráneo;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAOL;Baguette OFERTA;5,49;5,49;5,49;5,49;5,49;5,49;5,49;Baguettes;Baguettes;;;;;;
+BAPI;Baguette Picante;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAPOC;Baguette pollo completo;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Baguettes;Baguettes;;;;;;
+BAPOPA;Baguette pollo parrilla;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAPO;Baguette Portugués;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BAROQ;Baguette Roquelón;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BASE;Baguette Serranito;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BASA;Baguette Super Atracón Express;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Baguettes;Baguettes;;;;;;
+BALOM;Baguettes Lomo;6,95;6,95;6,95;6,95;6,95;6,95;6,95;Baguettes;Baguettes;;;;;;
+BAHA;Hambuguebaguet;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Baguettes;Baguettes;;;;;;
+CARNE1;1 kg Carne brasa;18,50;18,50;18,50;18,50;18,50;18,50;18,50;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;CARNE1;0
+CARNE;1/2 kg Carne a la brasa;14,50;14,50;14,50;14,50;14,50;14,50;14,50;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;CARNE;0
+RCS;Carne con Salsa de Almendras;13,45;13,45;13,45;13,45;13,45;13,45;13,45;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;RCS;0
+CARRIJU;Carrillada en su jugo;14,95;14,95;14,95;14,95;14,95;14,95;14,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;CARRIJU;0
+CHUPO;Churrasco de pollo;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;CHUPO;0
+RCOD;Codillo en su jugo;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Carnes;Carnes;LDRVCE;L;N;50;RCOD;0
+RCOA;Codillo salsa setas;14,95;14,95;14,95;14,95;14,95;14,95;14,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;RCOA;0
+MCO;Costillas;19,95;19,95;19,95;19,95;19,95;19,95;19,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;MCO;0
+RLS;Lomo con Salsa Española;13,75;13,75;13,75;13,75;13,75;13,75;13,75;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;RLS;0
+PEP;Pechuga a la plancha;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;PEP;0
+PEEM;Pechuga empanada;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;PEEM;0
+RPS;Pechuga salsa española;14,25;14,25;14,25;14,25;14,25;14,25;14,25;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;RPS;0
+RPSQ;Puntas de solomillo a los cuat;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;RPSQ;0
+SEC;Secreto a la brasa;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;SEC;0
+SOPI;Solomillo a la Pimienta;14,75;14,75;14,75;14,75;14,75;14,75;14,75;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;SOPI;0
+SOLP;Solomillo a la plancha;14,75;14,75;14,75;14,75;14,75;14,75;14,75;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;SOLP;0
+SORO;Solomillo al Roquefort;14,75;14,75;14,75;14,75;14,75;14,75;14,75;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;SORO;0
+SOCH;Solomillo Champiñón;14,75;14,75;14,75;14,75;14,75;14,75;14,75;Carnes;Carnes;LDRVCE;LCJGUDT;N;50;SOCH;0
+SORELLE;Solomillo relleno;14,95;14,95;14,95;14,95;14,95;14,95;14,95;Carnes;Carnes;LDRVCE;LC;N;50;SORELLE;0
+BOL120;BOLSA 1.20;1,20;1,20;1,20;1,20;1,20;1,20;1,20;Chucherias;Chucherias;LDRVCE;L;N;50;BOLCHU;0
+BOL150;BOLSA 1.50;1,50;1,50;1,50;1,50;1,50;1,50;1,50;Chucherias;Chucherias;LDRVCE;L;N;50;BOL150;0
+CHUBOM;BOLSA 1€;1,00;1,00;1,00;1,00;1,00;1,00;1,00;Chucherias;Chucherias;LDRVCE;LCJG;N;50;CHUBOM;0
+CHUBAR;Bot BARCELO;24,50;24,50;24,50;24,50;24,50;24,50;24,50;Chucherias;Chucherias;LDRVCE;LC;N;50;CHUBAR;0
+CHUBEE;Bot BEEFEATER;24,50;24,50;24,50;24,50;24,50;24,50;24,50;Chucherias;Chucherias;LDRVCE;LC;N;50;CHUBEE;0
+CHUDYC;Bot DYC 8;24,50;24,50;24,50;24,50;24,50;24,50;24,50;Chucherias;Chucherias;LDRVCE;L;N;50;CHUDYC;0
+CHJHON;Bot JHONNIE;24,50;24,50;24,50;24,50;24,50;24,50;24,50;Chucherias;Chucherias;LDRVCE;LC;N;50;CHJHON;0
+CAFRI;Cafe Frio;1,30;1,30;1,30;1,30;1,30;1,30;1,30;Chucherias;Chucherias;LDRVCE;LC;N;50;CAFRI;0
+CHUP;Chupitos Varios;3,00;3,00;3,00;3,00;3,00;3,00;3,00;Chucherias;Chucherias;LDRVCE;LWCJGUDTP;N;50;CHUP;0
+CUBNA;Copa;5,50;5,50;5,50;5,50;5,50;5,50;5,50;Chucherias;Chucherias;LDRVCE;LWCJGUDTP;N;50;CUBNA;0
+CUBE;Copa Especial;6,50;6,50;6,50;6,50;6,50;6,50;6,50;Chucherias;Chucherias;LDRVCE;LWCJGUDTP;N;50;CUBE;0
+CHUGOX;Gominolas Fini;1,70;1,70;1,70;1,70;1,70;1,70;1,70;Chucherias;Chucherias;LDRVCE;LCJG;N;50;CHUGOX;0
+MONS;Monster;3,50;2,50;3,50;3,50;3,50;3,50;3,50;Chucherias;Chucherias;LDRVCE;LCJG;N;50;MONS;0
+PASCL;Patatas abuelo jamon perejil;1,95;1,95;1,95;1,95;1,95;1,95;1,95;Chucherias;Chucherias;LDRVCE;L;N;50;PASCL;0
+PASABOR;Patatas campesinas limon pollo;1,95;1,95;1,95;1,95;1,95;1,95;1,95;Chucherias;Chucherias;LDRVCE;L;N;50;PASABOR;0
+PRIN;Pringles;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Chucherias;Chucherias;LDRVCE;L;N;50;PRIN;0
+ENA;Enrollado Duero (A);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENDU;0
+ENB;Enrollado Ebro (B);9,20;9,20;9,20;9,20;9,20;9,20;9,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENEB;0
+ENC;Enrollado Genil (C);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENGE;0
+ENG;Enrollado Guadalquivir (G);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENGU;0
+ENE;Enrollado Guadiana (E);9,70;9,70;9,70;9,70;9,70;9,70;9,70;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENE;0
+ENH;Enrollado Jucar (H);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENJU;0
+ENI;Enrollado Llobregat (I);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENLLO;0
+ENK;Enrollado Miño (K);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENMI;0
+ENM;Enrollado Nalon (M);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENNA;0
+ENR;Enrollado Pisuerga (Ñ);8,70;8,70;8,70;8,70;8,70;8,70;8,70;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENPI;0
+ENOO;Enrollado Segura (O);8,20;8,20;8,20;8,20;8,20;8,20;8,20;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENSE;0
+ENQ;Enrollado Sil (Q);8,70;8,70;8,70;8,70;8,70;8,70;8,70;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENSIL;0
+ENS;Enrollado Tajo (S);8,70;8,70;8,70;8,70;8,70;8,70;8,70;Enrollados;Enrollados;LDRVCE;LCJGUDT;N;50;ENTA;0
+ENRE;Enrollado Turia;8,70;8,70;8,70;8,70;8,70;8,70;8,70;Enrollados;Enrollados;LDRVCE;L;N;50;ENTU;0
+ENX;Enrrollado al gusto;9,70;9,70;9,70;9,70;9,70;9,70;9,70;Enrollados;Enrollados;LDRVCE;LWCJGUDTP;N;50;ENX;0
+HSJO;Hamburguesa Jose;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSJO;0
+HACO;Hamburguesa pollo completa;9,75;9,75;9,75;9,75;9,75;9,75;9,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HACO;0
+HSCO;Hamburguesa secreto complet;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSCO;0
+HSAN;Hamburguesa Angel;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSAN;0
+HA;Hamburguesa Atracón;8,25;8,25;8,25;8,25;8,25;8,25;8,25;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HA;0
+HAAT;Hamburguesa atracon complet;9,95;9,95;9,95;9,95;9,95;9,95;9,95;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HAAT;0
+HATRE;Hamburguesa Atrevida;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;LWCJGU;N;50;HATRE;0
+HACA;Hamburguesa Carmen;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HACA;0
+HC;Hamburguesa Completa;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HC;0
+HCKY;Hamburguesa Crispy Chicken;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HCKY;0
+HACRUN;Hamburguesa Crunchy;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HACRUN;0
+HAIS;Hamburguesa Isabel;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HAIS;0
+HSJE;Hamburguesa Jesus;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSJE;0
+HALA;Hamburguesa Laura;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HALA;0
+HAMA;Hamburguesa María;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HAMA;0
+HSMI;Hamburguesa Miguel;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSMI;0
+HAMI;Hamburguesa Miriam;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HAMI;0
+HANA;Hamburguesa Natalia;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HANA;0
+HSPA;Hamburguesa Paco;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSPA;0
+HARO;Hamburguesa Rocio;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HARO;0
+HSMER;Hamburguesa secreto mermela;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSMER;0
+HS;Hamburguesa Simple;6,25;6,25;6,25;6,25;6,25;6,25;6,25;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HS;0
+HSVI;Hamburguesa Victor;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Hamburguesas;Hamburguesas;LDRVCE;L;N;50;HSVI;0
+HMP;Mac Pollo;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Hamburguesas;Hamburguesas;LDRVCE;LCJGUDT;N;50;HMP;0
+HTARI;Haburguesa Arizona;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTARI;0
+HTC;Hamburgues ternera completa;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTC;0
+HTASMO;Hamburguesa Atracon Smokey;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTASMO;0
+HTBE;Hamburguesa Beicon;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTBE;0
+HTCALI;Hamburguesa California;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTCALI;0
+HTCH;Hamburguesa Chicago;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTCH;0
+HTCL;Hamburguesa Clásica Ternera;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTCL;0
+HTDE;Hamburguesa Detroit;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTDE;0
+HTES;Hamburguesa Española;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTES;0
+HTGO;Hamburguesa Gourmet;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTGO;0
+HTME;Hamburguesa Mejicana;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTME;0
+HTMIS;Hamburguesa Mississippi;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTMIS;0
+HTMON;Hamburguesa Montana;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTMON;0
+HTNO;Hamburguesa Nueva Orleands;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTNO;0
+HTPA;Hamburguesa Parisina;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTPA;0
+HTRO;Hamburguesa Romantica;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTRO;0
+HTSL;Hamburguesa Sierra de Loja;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Hamburguesas;Hamburguesas Ternera;LDRVCE;LWCJGUDTP;N;50;HTSL;0
+HTMER;Hamburguesa ternera mermelac;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Hamburguesas;Hamburguesas Ternera;LDRVCE;L;N;50;HTMER;0
+HTMXQ;Hmaburguesa Muerte X Queso;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Hamburguesas;Hamburguesas Ternera;LDRVCE;LCJGUDT;N;50;HTMXQ;0
+ACEITUNA;aceitunas con picante;3,00;3,00;3,00;3,00;3,00;3,00;3,00;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;ACEITUNA;0
+EC;Ensalada Atracón;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;EC;0
+ECESAR;Ensalada César;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;ECESAR;0
+EA;Ensalada de Aguacates y Gam;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;EA;0
+EM;Ensalada Mixta;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;EM;0
+ETUR;Ensalada Tropical;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Ensaladas;Ensaladas;LDRVCE;LWCJGUDTP;N;50;ETUR;0
+POME;Postre Menu;0,00;0,00;0,00;0,00;0,00;0,00;0,00;Ensaladas;Ensaladas;LDRCVE;LCJGDUT;N;50;POME;0
+HUSE;Huevos con secreto y pimiento;12,50;12,50;12,50;12,50;12,50;12,50;12,50;Raciones y Entrantes;Huevos rotos;LDRVCE;LWCJGUDTP;N;50;HUSE;0
+HUJA;Huevos rotos con jamón;12,50;12,50;12,50;12,50;12,50;12,50;12,50;Raciones y Entrantes;Huevos rotos;LDRVCE;LC;N;50;HUJA;0
+MME;Menu 1 plato;11,00;10,00;11,00;11,00;11,50;11,00;11,00;Raciones y Entrantes;menu;LDRVCE;LCJGUDT;N;50;MME;0
+MEDO;Menu del Dia;14,00;13,00;14,00;14,00;16,00;14,00;14,00;Raciones y Entrantes;menu;LDRVCE;LWCJGUDTP;N;50;MEDO;0
+MESP;Menu especial;16,00;16,00;16,00;16,00;16,00;16,00;16,00;Raciones y Entrantes;menu;LDRVCE;LCJGUDT;N;50;MESP;0
+MELLEVAR;Menu llevar;14,00;13,00;14,00;14,00;16,00;14,00;14,00;Raciones y Entrantes;menu;LDRVCE;LCJGUDT;N;50;MELLEVAR;0
+MENU;MENU llevar domicilio recoger;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Raciones y Entrantes;menu;LDRVCE;LWCJGUDTP;N;50;MENU;0
+MENUJ;Menú pizza;16,00;16,00;16,00;16,00;16,00;16,00;16,00;Raciones y Entrantes;menu;LDRVCE;LWCJGUDTP;N;50;MENUJ;0
+MGUS;Mollete al gusto;9,45;9,45;9,45;9,45;9,45;9,45;9,45;Molletes;Molletes;LDRVCE;LC;N;50;MGUS;0
+MAT;Mollete Atracón;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MAT;0
+MGRA;Mollete Granadino;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MGRA;0
+MHA;Mollete Hambuguer;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MHA;0
+MKE;Mollete Kebat;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MKE;0
+MLO;Mollete Lojeño;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MLO;0
+MOPOPA;Mollete pollo a la parrilla;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MOPOPA;0
+MSE;Mollete Serrano;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Molletes;Molletes;LDRVCE;LCJGUDT;N;50;MSE;0
+PAN;Pan;1,00;1,00;1,00;1,00;1,00;1,00;1,00;Pan;Pan;LDRVCE;LWCJGUDTP;N;50;PAN;0
+CANECA;Canelones de carne;10,45;10,45;10,45;10,45;10,45;10,45;10,45;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;CANECA;0
+REAY;Espaguetis ay gambery;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;REAY;0
+REB;Espaguetis Boloñesa;10,45;10,45;10,45;10,45;10,45;10,45;10,45;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;REB;0
+REC;Espaguetis Carbonara;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;REC;0
+REPO;Espaguetti con pollo gratinado;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Pastas;Pastas;LDRVCE;LCJGUDT;N;50;REPO;0
+PASGRATI;GRATINADO;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Pastas;Pastas;LDRVCE;LC;N;50;PASGRA;0
+PASGRAGO;GRATINADO Y GORRA;4,50;4,50;4,50;4,50;4,50;4,50;4,50;Pastas;Pastas;LDRVCE;LC;N;50;PASGRAGO;0
+RLA;Lasaña;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;RLA;0
+MAFO;Macarrones al forno;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;MAFO;0
+MACB;Macarrones Boloñesa;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;MACB;0
+MACCARB;Macarrones Carbonara;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;MACCARB;0
+PAELLA;Paella;9,00;9,00;9,00;9,00;9,00;9,00;9,00;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;PAELLA;0
+RRB;Raviolis Boloñesa;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;RRB;0
+RRC;Raviolis Carbonara;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;RRC;0
+RI4Q;Risotto 4 quesos;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Pastas;Pastas;LDRVCE;LCJGUDT;N;50;RI4Q;0
+RISO;Risotto Setas y jamón;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Pastas;Pastas;LDRVCE;LWCJGUDTP;N;50;RISO;0
+WG;Wok de gambas;16,95;16,95;16,95;16,95;16,95;16,95;16,95;Pastas;Pastas;LDRVCE;LCJGUDT;N;50;WG;0
+WP;Wok de pollo;14,95;14,95;14,95;14,95;14,95;14,95;14,95;Pastas;Pastas;LDRVCE;LCJGUDT;N;50;WP;0
+WS;Wok de secreto;14,95;14,95;14,95;14,95;14,95;14,95;14,95;Pastas;Pastas;LDRVCE;LCJGUDT;N;50;WS;0
+PBAJO;Bacalao al ajo;16,45;16,45;16,45;16,45;16,45;16,45;16,45;Pescado;Pescado;LDRVCE;LWCJGUDTP;N;50;PBAJO;0
+PBF;Bacalao frito;15,45;15,45;15,45;15,45;15,45;15,45;15,45;Pescado;Pescado;LDRVCE;LWCJGUDTP;N;50;PBF;0
+CALFRI;Calamares Fritos;13,45;13,45;13,45;13,45;13,45;13,45;13,45;Pescado;Pescado;LDRVCE;LWCJGUDTP;N;50;CALFRI;0
+MERRELL;Merluza Rellena;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pescado;Pescado;LDRVCE;LCJGUDT;N;50;MERRELL;0
+PG2;Pizz Gr. Dos Reinos;19,15;19,15;19,15;19,15;19,15;19,15;19,15;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG2;0
+PGAGRI;Pizza Gr Agridulce;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAGRI;0
+PGAM;Pizza Gr Amarga y pica;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAM;0
+PGBRU;Pizza Gr Bruta;20,95;20,95;20,95;20,95;20,95;20,95;20,95;Pizzas;Pizza Grande;LDRVCE;L;N;50;PGBRU;0
+PGCL;Pizza Gr Curato Libra;19,40;19,40;19,40;19,40;19,40;19,40;19,40;Pizzas;Pizza Grande;LDRVCE;LC;N;50;PGCL;0
+PG20;Pizza Gr. 20 Aniversario;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG20;0
+PG4F;Pizza Gr. 4 Formaggi;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG4F;0
+PG4S;Pizza Gr. 4 Sabores;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG4S;0
+PG4E;Pizza Gr. 4 Stagioni;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG4E;0
+PGACDC;Pizza Gr. AC/DC;19,70;19,70;19,70;19,70;19,70;19,70;19,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGACDC;0
+PGAC;Pizza Gr. Acuatica;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAC;0
+PGAH;Pizza Gr. Ahumada;21,50;21,50;21,50;21,50;21,50;21,50;21,50;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAH;0
+PGAP;Pizza Gr. Alcaprosciutto;19,25;19,25;19,25;19,25;19,25;19,25;19,25;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAP;0
+PGAL;Pizza Gr. Alpujarreña;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAL;0
+PGAMS;Pizza Gr. Amsterdam;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAMS;0
+PGAN;Pizza Gr. Andaluza;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAN;0
+PGAT;Pizza Gr. Atracón;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAT;0
+PGATU;Pizza Gr. Atunera;17,85;17,85;17,85;17,85;17,85;17,85;17,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGATU;0
+PGAG;Pizza Gr. Ay Gambery;19,25;19,25;19,25;19,25;19,25;19,25;19,25;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGAG;0
+PGBAC;Pizza Gr. Bacalao;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBAC;0
+PGBA;Pizza Gr. Barbacoa;19,55;19,55;19,55;19,55;19,55;19,55;19,55;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBA;0
+PGBN;Pizza Gr. Bella Napoli;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBN;0
+PGBI;Pizza Gr. Bianca;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBI;0
+PGBO;Pizza Gr. Bolognese;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBO;0
+PGBOM;Pizza Gr. Bombon;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBOM;0
+PGBOU;Pizza Gr. Bourbon;17,70;17,70;17,70;17,70;17,70;17,70;17,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGBOU;0
+PGCABRA;Pizza Gr. Cabra;19,70;19,70;19,70;19,70;19,70;19,70;19,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCABRA;0
+PGCAB;Pizza Gr. Cabresa;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCAB;0
+PGCALI;Pizza Gr. California;19,70;19,70;19,70;19,70;19,70;19,70;19,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCALI;0
+PGCAP;Pizza Gr Caprichosa;21,55;21,55;21,55;21,55;21,55;21,55;21,55;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCAP;0
+PGCA;Pizza Gr. Carbonara;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCA;0
+PGCF;Pizza Gr. Carrera de Fondo;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCF;0
+PGCE;Pizza Gr. Cebolla;15,85;15,85;15,85;15,85;15,85;15,85;15,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCE;0
+PGCB;Pizza Gr. Chets-Burguers;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCB;0
+PGCHI;Pizza Gr. Chicago;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCHI;0
+PGCOR;Pizza Gr. Cordoba;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCOR;0
+PGCOTA;Pizza Gr. Cornetas y tambores;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCOTA;0
+PGCS;Pizza Gr. Crema de setas;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCS;0
+PGCR;Pizza Gr. Croquetin;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LWCJGUDTP;N;50;PGCR;0
+PGCU;Pizza Gr. Curry;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGCU;0
+PGDA;Pizza Gr. Danesa;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGDA;0
+PGDE;Pizza Gr. Deliciossa;21,55;21,55;21,55;21,55;21,55;21,55;21,55;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGDE;0
+PGDI;Pizza Gr. Diábola;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGDI;0
+PGDU;Pizza Gr. Dulce;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGDU;0
+PGEX;Pizza Gr. Express;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGEX;0
+PGFA;Pizza Gr. Fátima;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGFA;0
+PGF;Pizza Gr. Frankurt;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGF;0
+PGFT;Pizza Gr. Frita;17,95;17,95;17,95;17,95;17,95;17,95;17,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGFT;0
+PGFR;Pizza Gr. Frutti di Mare;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGFR;0
+PGGENO;Pizza Gr. Génova;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGGENO;0
+PGGE;Pizza Gr. Genovesa;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGGE;0
+PGGOU;Pizza Gr. Gourmet;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGGOU;0
+PGGR;Pizza Gr. Granadina;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGGR;0
+PGHU;Pizza Gr. Huetor Tajar;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGHU;0
+PGIT;Pizza Gr. Italiana;19,70;19,70;19,70;19,70;19,70;19,70;19,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGIT;0
+PGJA;Pizza Gr. Jaen;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGJA;0
+PGKE;Pizza Gr. Kebab;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGKE;0
+PGLA;Pizza Gr. La Creme;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGLA;0
+PGLI;Pizza Gr. Lianella;19,85;19,85;19,85;19,85;19,85;19,85;19,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGLI;0
+PGLO;Pizza Gr. Lojeña;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGLO;0
+PGMT;Pizza Gr. Maratón;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMT;0
+PGMA;Pizza Gr. Margarita;14,85;14,85;14,85;14,85;14,85;14,85;14,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMA;0
+PGMR;Pizza Gr. Mariachi;18,95;18,95;18,95;18,95;18,95;18,95;18,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMR;0
+PGMAT;Pizza Gr. Matanza;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMAT;0
+PGMM;Pizza Gr. Media Maratón;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMM;0
+PGMET;Pizza Gr. Metalica;19,35;19,35;19,35;19,35;19,35;19,35;19,35;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMET;0
+PGMX;Pizza Gr. Mexicana;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMX;0
+PGMI;Pizza Gr. Milanesa;18,95;18,95;18,95;18,95;18,95;18,95;18,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMI;0
+PGMXC;Pizza Gr. Muerte x carne;19,40;19,40;19,40;19,40;19,40;19,40;19,40;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMXC;0
+PGMXQ;Pizza Gr. Muerte x queso;19,40;19,40;19,40;19,40;19,40;19,40;19,40;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMXQ;0
+PGNA;Pizza Gr. Napolitana;18,95;18,95;18,95;18,95;18,95;18,95;18,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGNA;0
+PGNU;Pizza Gr. Nueva York;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGNU;0
+PGOS;Pizza Gr. Oslo;21,05;21,05;21,05;21,05;21,05;21,05;21,05;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGOS;0
+PGPA;Pizza Gr. Paco;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPA;0
+PGPICA;Pizza Gr. Pica-pica;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPICA;0
+PGPI;Pizza Gr. Pilarina;18,95;18,95;18,95;18,95;18,95;18,95;18,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPI;0
+PGPZ;Pizza Gr. Pizzaiolo;20,90;20,90;20,90;20,90;20,90;20,90;20,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPZ;0
+PGPO;Pizza Gr. Popeye;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPO;0
+PGPR;Pizza Gr. Prosciutto;15,25;15,25;15,25;15,25;15,25;15,25;15,25;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPR;0
+PGPUE;Pizza Gr. Puebla;19,20;19,20;19,20;19,20;19,20;19,20;19,20;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGPUE;0
+PGRA;Pizza Gr. Rasputín;18,95;18,95;18,95;18,95;18,95;18,95;18,95;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRA;0
+PGRAT;Pizza Gr. Ratonera;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRAT;0
+PGRJ;Pizza Gr. Roja;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRJ;0
+PGRM;Pizza Gr. Romana;19,70;19,70;19,70;19,70;19,70;19,70;19,70;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRM;0
+PGRQ;Pizza Gr. Roquechori;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRQ;0
+PGRO;Pizza Gr. Roquefort;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRO;0
+PGRU;Pizza Gr. Rufino;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRU;0
+PGRUG;Pizza Gr. Rugby Loja;19,50;19,50;19,50;19,50;19,50;19,50;19,50;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGRUG;0
+PGSM;Pizza Gr. Sabor Mediterraneo;20,20;20,20;20,20;20,20;20,20;20,20;20,20;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSM;0
+PGSG;Pizza Gr. Salmón y Gambas;22,15;22,15;22,15;22,15;22,15;22,15;22,15;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSG;0
+PG6;Pizza Gr. Seis quesos;19,90;19,90;19,90;19,90;19,90;19,90;19,90;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PG6;0
+PGSERRA;Pizza Gr. Serranita;19,30;19,30;19,30;19,30;19,30;19,30;19,30;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSERRA;0
+PGSI;Pizza Gr. Siciliana;19,30;19,30;19,30;19,30;19,30;19,30;19,30;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSI;0
+PGES;Pizza Gr. Speciale;18,75;18,75;18,75;18,75;18,75;18,75;18,75;Pizzas;Pizza Grande;LDRVCE;LWCJGUDTP;N;50;PGES;0
+PGSUIZ;Pizza Gr. Suiza;19,30;19,30;19,30;19,30;19,30;19,30;19,30;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSUIZ;0
+PGSU;Pizza Gr. Suprema;22,15;22,15;22,15;22,15;22,15;22,15;22,15;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGSU;0
+PGTYM;Pizza Gr. Tierra y mar;21,05;21,05;21,05;21,05;21,05;21,05;21,05;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTYM;0
+PGTO;Pizza Gr. Tonno;17,85;17,85;17,85;17,85;17,85;17,85;17,85;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTO;0
+PGTRA;Pizza Gr. Trabuco;19,30;19,30;19,30;19,30;19,30;19,30;19,30;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTRA;0
+PGTG;Pizza Gr. Triguera;19,30;19,30;19,30;19,30;19,30;19,30;19,30;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTG;0
+PGTR;Pizza Gr. Tropical;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTR;0
+PGTU;Pizza Gr. Turca;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGTU;0
+PGVE;Pizza Gr. Vegetale;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGVE;0
+PGVER;Pizza Gr. Veraniega;18,45;18,45;18,45;18,45;18,45;18,45;18,45;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGVER;0
+PGLN;Pizza Gran Lasaña;18,85;18,85;18,85;18,85;18,85;18,85;18,85;Pizzas;Pizza Grande;LDRVCE;LC;N;50;PGLN;0
+PGMAN;pizza grande Manjar de Granac;19,25;19,25;19,25;19,25;19,25;19,25;19,25;Pizzas;Pizza Grande;LDRVCE;LCJGUDT;N;50;PGMAN;0
+CALX;Calzone;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALX;0
+CALCA;Calzone de Carne;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALCA;0
+CALSA;Calzone de Salmón;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALSA;0
+CALFRU;Calzone Fruto de Mar;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALFRU;0
+CALGR;Calzone Granadino;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALGR;0
+CALP;Calzone Panache Verduras;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALP;0
+CALPR;Calzone prosciuto;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALPR;0
+CALVER;Calzone Verde;15,95;15,95;15,95;15,95;15,95;15,95;15,95;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;CALVER;0
+PMBRU;Pizza Med Bruta;15,45;15,45;15,45;15,45;15,45;15,45;15,45;Pizzas;Pizza Mediana;LDRVCE;L;N;50;PMBRU;0
+PMCL;Pizza Med Cuarto libra;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LC;N;50;PMCL;0
+PMLN;Pizza Med Lasaña;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LC;N;50;PMLN;0
+PMLA;Pizza Med.  La Creme;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMLA;0
+PM20;Pizza Med. 20 Aniversario;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM20;0
+PM4F;Pizza Med. 4 Formaggi;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM4F;0
+PM4S;Pizza Med. 4 Sabores;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM4S;0
+PM4E;Pizza Med. 4 Stagioni;12,90;12,90;12,90;12,90;12,90;12,90;12,90;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM4E;0
+PMACDC;Pizza Med. AC/DC;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMACDC;0
+PMAC;Pizza Med. Acuatica;12,35;12,35;12,35;12,35;12,35;12,35;12,35;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAC;0
+PMAGRI;Pizza Med. Agridulce;12,45;12,45;12,45;12,45;12,45;12,45;12,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAGRI;0
+PMAH;Pizza Med. Ahumada;13,90;13,90;13,90;13,90;13,90;13,90;13,90;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAH;0
+PMAP;Pizza Med. Alcaprosciutto;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAP;0
+PMAL;Pizza Med. Alpujarreña;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAL;0
+PMAM;Pizza Med. Amarga y pica;12,35;12,35;12,35;12,35;12,35;12,35;12,35;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAM;0
+PMAMS;Pizza Med. Amsterdam;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAMS;0
+PMAN;Pizza Med. Andaluza;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAN;0
+PMAT;Pizza Med. Atracón;12,45;12,45;12,45;12,45;12,45;12,45;12,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAT;0
+PMATU;Pizza Med. Atunera;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMATU;0
+PMAG;Pizza Med. Ay Gambery;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMAG;0
+PMBA;Pizza Med. Barbacoa;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBA;0
+PMBN;Pizza Med. Bella Napoli;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBN;0
+PMBI;Pizza Med. Bianca;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBI;0
+PMBO;Pizza Med. Bolognese;12,05;12,05;12,05;12,05;12,05;12,05;12,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBO;0
+PMBOM;Pizza Med. Bombon;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBOM;0
+PMBOU;Pizza Med. Bourbon;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMBOU;0
+PMCABRA;Pizza Med. Cabra;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCABRA;0
+PMCAB;Pizza Med. Cabresa;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCAB;0
+PMCALI;Pizza Med. California;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCALI;0
+PMCAP;Pizza Med. Caprichosa;14,35;14,35;14,35;14,35;14,35;14,35;14,35;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCAP;0
+PMCA;Pizza Med. Carbonara;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCA;0
+PMCF;Pizza Med. Carrera de Fondo;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCF;0
+PMCE;Pizza Med. Cebolla;10,05;10,05;10,05;10,05;10,05;10,05;10,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCE;0
+PMCB;Pizza Med. Chets-Burguers;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCB;0
+PMCHI;Pizza Med. Chicago;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCHI;0
+PMCOR;Pizza Med. Cordoba;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCOR;0
+PMCOTA;Pizza Med. Cornetas y tambores;13,55;13,55;13,55;13,55;13,55;13,55;13,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCOTA;0
+PMCS;Pizza Med. Crema De Setas;12,75;12,75;12,75;12,75;12,75;12,75;12,75;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCS;0
+PMCR;Pizza Med. Croquetín;12,05;12,05;12,05;12,05;12,05;12,05;12,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCR;0
+PMCU;Pizza Med. Curry;12,40;12,40;12,40;12,40;12,40;12,40;12,40;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMCU;0
+PMDA;Pizza Med. Danesa;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMDA;0
+PMDE;Pizza Med. Deliciossa;15,10;15,10;15,10;15,10;15,10;15,10;15,10;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMDE;0
+PMDI;Pizza Med. Diábola;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMDI;0
+PM2;Pizza Med. Dos Reinos;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM2;0
+PMDU;Pizza Med. Dulce;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMDU;0
+PMEX;Pizza Med. Express;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMEX;0
+PMFA;Pizza Med. Fátima;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMFA;0
+PMF;Pizza Med. Frankfurt;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMF;0
+PMFT;Pizza Med. Frita;11,05;11,05;11,05;11,05;11,05;11,05;11,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMFT;0
+PMFR;Pizza Med. Frutos del Mar;13,90;13,90;13,90;13,90;13,90;13,90;13,90;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMFR;0
+PMGENO;Pizza Med. Génova;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMGENO;0
+PMGE;Pizza Med. Genovesa;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMGE;0
+PMGOU;Pizza Med. Gourmet;12,45;12,45;12,45;12,45;12,45;12,45;12,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMGOU;0
+PMGR;Pizza Med. Granadina;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMGR;0
+PMHU;Pizza Med. Huetor Tajar;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMHU;0
+PMIT;Pizza Med. Italiana;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMIT;0
+PMJA;Pizza Med. Jaen;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMJA;0
+PMKE;Pizza Med. Kebab;12,75;12,75;12,75;12,75;12,75;12,75;12,75;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMKE;0
+PMLI;Pizza Med. Lianella;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMLI;0
+PMLO;Pizza Med. Lojeña;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMLO;0
+PMMT;Pizza Med. Maratón;12,75;12,75;12,75;12,75;12,75;12,75;12,75;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMT;0
+PMMA;Pizza Med. Margarita;8,85;8,85;8,85;8,85;8,85;8,85;8,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMA;0
+PMMR;Pizza Med. Mariachi;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMR;0
+PMMAT;Pizza Med. Matanza;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMAT;0
+PMMM;Pizza Med. Media Maratón;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMM;0
+PMMET;Pizza Med. Metalica;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMET;0
+PMMX;Pizza Med. Mexicana;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMX;0
+PMMI;Pizza Med. Milanesa;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMI;0
+PMMXC;Pizza Med. Muerte x Carne;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMXC;0
+PMMXQ;Pizza Med. Muerte x queso;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMXQ;0
+PMNA;Pizza Med. Napolitana;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMNA;0
+PMNU;Pizza Med. Nueva York;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMNU;0
+PMOS;Pizza Med. Oslo;14,55;14,55;14,55;14,55;14,55;14,55;14,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMOS;0
+PMPA;Pizza Med. Paco;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPA;0
+PMPICA;Pizza Med. Pica-pica;12,45;12,45;12,45;12,45;12,45;12,45;12,45;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPICA;0
+PMPI;Pizza Med. Pilarina;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPI;0
+PMPZ;Pizza Med. Pizzaiolo;14,65;14,65;14,65;14,65;14,65;14,65;14,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPZ;0
+PMPO;Pizza Med. Popeye;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPO;0
+PMPR;Pizza Med. Prosciutto;9,60;9,60;9,60;9,60;9,60;9,60;9,60;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPR;0
+PMPUE;Pizza Med. Puebla;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMPUE;0
+PMRA;Pizza Med. Rasputín;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRA;0
+PMRAT;Pizza Med. Ratonera;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRAT;0
+PMRJ;Pizza Med. Roja;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRJ;0
+PMRM;Pizza Med. Romana;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRM;0
+PMRQ;Pizza Med. Roquechori;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRQ;0
+PMRO;Pizza Med. Roquefort;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRO;0
+PMRU;Pizza Med. Rufino;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRU;0
+PMRUG;Pizza Med. Rugby Loja;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMRUG;0
+PMSM;Pizza Med. Sabor Mediterran;13,15;13,15;13,15;13,15;13,15;13,15;13,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSM;0
+PMSG;Pizza Med. Salmone/Gambas;14,85;14,85;14,85;14,85;14,85;14,85;14,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSG;0
+PM6;Pizza Med. Seis quesos;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PM6;0
+PMSERRA;Pizza Med. Serranita;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSERRA;0
+PMSI;Pizza Med. Siciliana;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSI;0
+PMES;Pizza Med. Speciale;13,95;13,95;13,95;13,95;13,95;13,95;13,95;Pizzas;Pizza Mediana;LDRVCE;LWCJGUDTP;N;50;PMES;0
+PMSUI;Pizza Med. Suiza;13,05;13,05;13,05;13,05;13,05;13,05;13,05;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSUI;0
+PMSU;Pizza Med. Suprema;14,55;14,55;14,55;14,55;14,55;14,55;14,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMSU;0
+PMTYM;Pizza Med. Tierra y mar;14,55;14,55;14,55;14,55;14,55;14,55;14,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMTYM;0
+PMTO;Pizza Med. Tonno;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMTO;0
+PMTRA;Pizza Med. Trabuco;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMTRA;0
+PMTG;Pizza Med. Triguera;12,55;12,55;12,55;12,55;12,55;12,55;12,55;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMTG;0
+PMTR;Pizza Med. Tropical;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMTR;0
+PMTU;Pizza Med. Turca;12,35;12,35;12,35;12,35;12,35;12,35;12,35;Pizzas;Pizza Mediana;LDRVE;LCJGUDT;N;50;PMTU;0
+PMVE;Pizza Med. Vegetale;12,15;12,15;12,15;12,15;12,15;12,15;12,15;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMVE;0
+PMVER;pizza Med. Veraniega;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMVER;0
+PMMAN;pizza mediana Manjar de Granada;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Mediana;LDRVCE;LCJGUDT;N;50;PMMAN;0
+CYC;Pizza Mediana- beb-ens;12,90;12,90;12,90;12,90;12,90;12,90;12,90;Pizzas;Pizza Mediana;LDRCWVE;LCWJGDUPT;N;50;CYC;0
+PPCL;Pizza peq Cuarto LIbra;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LC;N;50;PPCL;0
+PPLN;Pizza Peq Lasaña;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LC;N;50;PPLN;0
+PP20;Pizza Peq. 20 Aniversario;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVE;LCJGUDT;N;50;PP20;0
+PP4F;Pizza Peq. 4 Formaggi;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PP4F;0
+PP4S;Pizza Peq. 4 Sabores;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PP4S;0
+PP4E;Pizza Peq. 4 Stagioni;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PP4E;0
+PPACDC;Pizza Peq. AC/DC;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPACDC;0
+PPAC;Pizza Peq. Acuatica;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAC;0
+PPAGRI;Pizza Peq. Agridulce;11,05;11,05;11,05;11,05;11,05;11,05;11,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAGRI;0
+PPAH;Pizza Peq. Ahumada;12,65;12,65;12,65;12,65;12,65;12,65;12,65;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAH;0
+PPAP;Pizza Peq. Alcaprosciutto;10,05;10,05;10,05;10,05;10,05;10,05;10,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAP;0
+PPAL;Pizza Peq. Alpujarreña;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAL;0
+PPAM;Pizza Peq. Amarga y pica;11,05;11,05;11,05;11,05;11,05;11,05;11,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAM;0
+PPAMS;Pizza Peq. Amsterdam;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAMS;0
+PPAN;Pizza Peq. Andaluza;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAN;0
+PPAT;Pizza Peq. Atracón;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAT;0
+PPATU;Pizza Peq. Atunera;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPATU;0
+PPAG;Pizza Peq. Ay Gamberi;12,20;12,20;12,20;12,20;12,20;12,20;12,20;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPAG;0
+PPBA;Pizza Peq. Barbacoa;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBA;0
+PPBN;Pizza Peq. Bella Napoli;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBN;0
+PPBI;Pizza Peq. Bianca;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBI;0
+PPBO;Pizza Peq. Bolognese;10,75;10,75;10,75;10,75;10,75;10,75;10,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBO;0
+PPBOM;Pizza Peq. Bombon;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBOM;0
+PPBOU;Pizza Peq. Bourbon;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPBOU;0
+PPCABRA;Pizza Peq. Cabra;11,65;11,65;11,65;11,65;11,65;11,65;11,65;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCABRA;0
+PPCAB;Pizza Peq. Cabresa;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCAB;0
+PPCALI;Pizza Peq. California;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCALI;0
+PPCAP;Pizza Peq. Caprichosa;11,05;11,05;11,05;11,05;11,05;11,05;11,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCAP;0
+PPCA;Pizza Peq. Carbonara;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCA;0
+PPCF;Pizza Peq. Carrera de Fondo;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCF;0
+PPCE;Pizza Peq. Cebolla;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCE;0
+PPCB;Pizza Peq. Chets-Burgers;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCB;0
+PPCHI;Pizza Peq. Chicago;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCHI;0
+PPCOR;Pizza Peq. Cordoba;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCOR;0
+PPCOTA;Pizza Peq. Cornetas y tambores;12,25;12,25;12,25;12,25;12,25;12,25;12,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCOTA;0
+PPCS;Pizza Peq. Crema de setas;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCS;0
+PPCR;Pizza Peq. Croquetin;10,75;10,75;10,75;10,75;10,75;10,75;10,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCR;0
+PPCU;Pizza Peq. Curry;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPCU;0
+PPDA;Pizza Peq. Danesa;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPDA;0
+PPDE;Pizza Peq. Deliciossa;12,85;12,85;12,85;12,85;12,85;12,85;12,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPDE;0
+PPDI;Pizza Peq. Diábola;10,15;10,15;10,15;10,15;10,15;10,15;10,15;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPDI;0
+PP2;Pizza Peq. Dos Reinos;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PP2;0
+PPDU;Pizza Peq. Dulce;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPDU;0
+PPEX;Pizza Peq. Express;10,45;10,45;10,45;10,45;10,45;10,45;10,45;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPEX;0
+PPFA;Pizza Peq. Fátima;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPFA;0
+PPF;Pizza Peq. Frankfurt;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPF;0
+PPFT;Pizza Peq. Frita;9,75;9,75;9,75;9,75;9,75;9,75;9,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPFT;0
+PPFR;Pizza Peq. Frutti di Mare;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPFR;0
+PPGENO;Pizza Peq. Génova;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPGENO;0
+PPGE;Pizza Peq. Genovesa;10,35;10,35;10,35;10,35;10,35;10,35;10,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPGE;0
+PPGOU;Pizza Peq. Gourmet;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPGOU;0
+PPGR;Pizza Peq. Granadina;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPGR;0
+PPHU;Pizza Peq. Huetor Tajar;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPHU;0
+PPIT;Pizza Peq. Italiana;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPIT;0
+PPJA;Pizza Peq. Jaen;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPJA;0
+PPKE;Pizza Peq. Kebab;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPKE;0
+PPLA;Pizza Peq. La Creme;11,35;11,35;11,35;11,35;11,35;11,35;11,35;Pizzas;Pizza Pequeña;LDRVCE;LWCJGUDTP;N;50;PPLA;0
+PPLI;Pizza Peq. Lianella;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPLI;0
+PPLO;Pizza Peq. Lojeña;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPLO;0
+PPMT;Pizza Peq. Maratón;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMT;0
+PPMA;Pizza Peq. Margarita;8,25;8,25;8,25;8,25;8,25;8,25;8,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMA;0
+PPMR;Pizza Peq. Mariachi;10,25;10,25;10,25;10,25;10,25;10,25;10,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMR;0
+PPMAT;Pizza Peq. Matanza;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMAT;0
+PPMM;Pizza Peq. Media Maratón;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMM;0
+PPMET;Pizza Peq. Metalica;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMET;0
+PPMX;Pizza Peq. Mexicana;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMX;0
+PPMI;Pizza Peq. Milanesa;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMI;0
+PPMXC;Pizza Peq. Muerte x carne;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMXC;0
+PPMXQ;Pizza Peq. Muerte x queso;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMXQ;0
+PPNA;Pizza Peq. Napolitana;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPNA;0
+PPNU;Pizza Peq. Nueva York;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPNU;0
+PPOS;Pizza Peq. Oslo;12,70;12,70;12,70;12,70;12,70;12,70;12,70;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPOS;0
+PPPA;Pizza Peq. Paco;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPA;0
+PPPICA;Pizza Peq. Pica-pica;11,15;11,15;11,15;11,15;11,15;11,15;11,15;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPICA;0
+PPPI;Pizza Peq. Pilarina;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPI;0
+PPPZ;Pizza Peq. Pizzaiolo;13,35;13,35;13,35;13,35;13,35;13,35;13,35;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPZ;0
+PPPO;Pizza Peq. Popeye;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPO;0
+PPPR;Pizza Peq. Prosciutto;8,20;8,20;8,20;8,20;8,20;8,20;8,20;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPR;0
+PPPUE;Pizza Peq. Puebla;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPPUE;0
+PPRA;Pizza Peq. Rasputín;10,05;10,05;10,05;10,05;10,05;10,05;10,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRA;0
+PPRAT;Pizza Peq. Ratonera;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRAT;0
+PPRJ;Pizza Peq. Roja;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRJ;0
+PPRM;Pizza Peq. Romana;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRM;0
+PPRQ;Pizza Peq. Roquechori;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRQ;0
+PPRO;Pizza Peq. Roquefort;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRO;0
+PPRU;Pizza Peq. Rufino;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRU;0
+PPRUG;Pizza Peq. Rugby Loja;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPRUG;0
+PPSM;Pizza Peq. Sabor Mediterran;11,85;11,85;11,85;11,85;11,85;11,85;11,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSM;0
+PPSA;Pizza Peq. Salmone/Gambas;12,70;12,70;12,70;12,70;12,70;12,70;12,70;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSA;0
+PP6;Pizza Peq. Seis quesos;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PP6;0
+PPSERRA;Pizza Peq. Serranita;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSERRA;0
+PPSI;Pizza Peq. Siciliana;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSI;0
+PPSUI;Pizza Peq. Suiza;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSUI;0
+PPSU;Pizza Peq. Suprema;12,70;12,70;12,70;12,70;12,70;12,70;12,70;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPSU;0
+PPTYM;Pizza Peq. Tierra y mar;12,70;12,70;12,70;12,70;12,70;12,70;12,70;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTYM;0
+PPTO;Pizza Peq. Tonno;9,75;9,75;9,75;9,75;9,75;9,75;9,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTO;0
+PPTRA;Pizza Peq. Trabuco;11,55;11,55;11,55;11,55;11,55;11,55;11,55;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTRA;0
+PPTG;Pizza Peq. Triguera;11,25;11,25;11,25;11,25;11,25;11,25;11,25;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTG;0
+PPTR;Pizza Peq. Tropical;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTR;0
+PPTU;Pizza Peq. Turca;11,05;11,05;11,05;11,05;11,05;11,05;11,05;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPTU;0
+PPVE;Pizza Peq. Vegetale;10,85;10,85;10,85;10,85;10,85;10,85;10,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPVE;0
+PPVER;Pizza Peq. Veraniega;9,85;9,85;9,85;9,85;9,85;9,85;9,85;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPVER;0
+PPMAN;pizza pequeña Manjar de Granada;11,75;11,75;11,75;11,75;11,75;11,75;11,75;Pizzas;Pizza Pequeña;LDRVCE;LCJGUDT;N;50;PPMAN;0
+PXRU;Pizz XXL Rufino;30,10;30,10;30,10;30,10;31,10;31,10;31,10;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRU;0
+PX20;Pizza XXL 20 Aniversario;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;DRVC;LCJGUD;N;50;PX20;0
+PX4F;Pizza XXL 4 Fromaggi;30,20;30,20;30,20;30,20;31,20;31,20;31,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PX4F;0
+PX4S;Pizza XXL 4 Sabores;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PX4S;0
+PX4E;Pizza XXL 4 Stagioni;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PX4E;0
+PXACDC;Pizza XXL AC/DC;28,10;28,10;28,10;28,10;29,10;29,10;29,10;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXACDC;0
+PXAC;Pizza XXL Acuatica;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXAC;0
+PXAGRI;Pizza XXL Agridulce;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXAGRI;0
+PXAH;Pizza XXL Ahumada;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXAH;0
+PXAP;Pizza XXL Alcaprosciutto;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXAP;0
+PXAL;Pizza XXL Alpujarreña;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXAL;0
+PXAM;Pizza XXL Amarga y pica;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXAM;0
+PXAMS;Pizza XXL Amsterdam;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXAMS;0
+PXAN;Pizza XXL Andaluza;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXAN;0
+PXAT;Pizza XXL Atracon;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXAT;0
+PXATU;Pizza XXL Atunera;25,70;25,70;25,70;25,70;26,70;26,70;26,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXATU;0
+PXAG;Pizza XXL Ay Gambery;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;LDRVE;LCJGUDT;N;50;PXAG;0
+PXBA;Pizza XXL Barbacoa;30,20;30,20;30,20;30,20;31,20;31,20;31,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXBA;0
+PXBN;Pizza XXL Bella napoli;26,20;26,20;26,20;26,20;27,20;27,20;27,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXBN;0
+PXBI;Pizza XXL Bianca;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXBI;0
+PXBO;Pizza XXL Bolognesa;26,90;26,90;26,90;26,90;27,90;27,90;27,90;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXBO;0
+PXBOM;Pizza XXL Bombon;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXBOM;0
+PXBOU;Pizza XXL Bourbon;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXBOU;0
+PXBRU;Pizza XXL Bruta;31,95;31,95;31,95;31,95;32,95;32,95;32,95;Pizzas;Pizza XXL;LDRVCE;L;N;50;PXBRU;0
+PXCABRA;Pizza XXL Cabra;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXCABRA;0
+PXCAB;Pizza XXL Cabresa;28,90;28,90;28,90;28,90;29,90;29,90;29,90;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCAB;0
+PXCALI;Pizza XXL California;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXCALI;0
+PXCAP;Pizza XXL Caprichosa;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCAP;0
+PXCAR;Pizza XXL Carbonara;27,40;27,40;27,40;27,40;28,40;28,40;28,40;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCAR;0
+PXCF;Pizza XXL Carrera de fondo;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCF;0
+PXCE;Pizza XXL Cebolla;23,70;23,70;23,70;23,70;24,70;24,70;24,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCE;0
+PXCB;Pizza XXL Chets-Burguers;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;DRVC;LCJGUD;N;50;PXCB;0
+PXCHI;Pizza XXL Chicago;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXCHI;0
+PXCOR;Pizza XXL Cordoba;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;DRVC;LCJGUD;N;50;PXCOR;0
+PXCOTA;Pizza XXL Cornetas y tambores;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;DRVC;LCJGUD;N;50;PXCOTA;0
+PXCS;Pizza XXL crema de setas;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCS;0
+PXCR;Pizza XXL Croquetin;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXCR;0
+PXCL;Pizza XXL Cuarto Libra;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LC;N;50;PXCL;0
+PXCU;Pizza XXL Curry;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;DRVC;LCJGUD;N;50;PXCU;0
+PXDA;Pizza XXL Danesa;30,20;30,20;30,20;30,20;31,20;31,20;31,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXDA;0
+PXDE;Pizza XXL Deliciosa;32,70;32,70;32,70;32,70;33,70;33,70;33,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXDE;0
+PXDI;Pizza XXL Diabola;27,70;27,70;27,70;27,70;28,70;28,70;28,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXDI;0
+PX2;Pizza XXL Dos Reinos;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PX2;0
+PXDU;Pizza XXL Dulce;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXDU;0
+PXEX;Pizza XXL Express;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXEX;0
+PXFA;Pizza XXL Fatima;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXFA;0
+PXF;Pizza XXL Frankfurt;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXF;0
+PXFT;Pizza XXL Frita;25,30;25,30;25,30;25,30;26,30;26,30;26,30;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXFT;0
+PXFR;Pizza XXL Frutos de mar;31,70;31,70;31,70;31,70;32,70;32,70;32,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXFR;0
+PXGENO;Pizza XXL Génova;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXGENO;0
+PXGE;Pizza XXL Genovesa;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXGE;0
+PXGOU;Pizza XXL Gourmet;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXGOU;0
+PXGR;Pizza XXL Granadina;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXGR;0
+PXHU;Pizza XXL Huetor Tajar;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXHU;0
+PXIT;Pizza XXL Italiana;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXIT;0
+PXJA;Pizza XXL Jaen;29,20;29,20;29,20;29,20;30,20;30,20;30,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXJA;0
+PXKE;Pizza XXL Kebab;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXKE;0
+PXLA;Pizza XXL La creme;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXLA;0
+PXLN;Pizza XXL Lasaña;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;LDRVCE;LC;N;50;PXLN;0
+PXLI;Pizza XXL Lianella;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXLI;0
+PXLO;Pizza XXL Lojeña;26,90;26,90;26,90;26,90;27,90;27,90;27,90;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXLO;0
+PXMT;Pizza XXL Maraton;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMT;0
+PXMA;Pizza XXL Margarita;23,70;23,70;23,70;23,70;24,70;24,70;24,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMA;0
+PXMR;Pizza XXL Mariachi;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMR;0
+PXMAT;Pizza XXL Matanza;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXMAT;0
+PXMM;Pizza XXL Media Maraton;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMM;0
+PXMET;Pizza XXL Metalica;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXMET;0
+PXMX;Pizza XXL Mexicana;29,60;29,60;29,60;29,60;30,60;30,60;30,60;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMX;0
+PXMI;Pizza XXL Milanesa;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXMI;0
+PXMXC;Pizza XXL Muerte x carne;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXMXC;0
+PXMXQ;Pizza XXL Muerte x queso;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXMXQ;0
+PXNAP;Pizza XXL Napolitana;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXNAP;0
+PXNU;Pizza XXL Nueva York;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXNU;0
+PXOS;Pizza XXL Oslo;31,60;31,60;31,60;31,60;32,60;32,60;32,60;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXOS;0
+PXPA;Pizza XXL Paco;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXPA;0
+PXPICA;Pizza XXL Pica-pica;29,70;29,70;29,70;29,70;30,70;30,70;30,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXPICA;0
+PXPI;Pizza XXL Pilarina;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXPI;0
+PXPZ;Pizza XXL Pizzaiolo;34,70;34,70;34,70;34,70;35,70;35,70;35,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXPZ;0
+PXPO;Pizza XXL Popeye;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXPO;0
+PXPR;Pizza XXL Prosciutto;23,20;23,20;23,20;23,20;24,20;24,20;24,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXPR;0
+PXPU;Pizza XXL Puebla;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXPU;0
+PXRA;Pizza XXL Rasputin;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRA;0
+PXRAT;Pizza XXL Ratonera;30,20;30,20;30,20;30,20;31,20;31,20;31,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXRAT;0
+PXRJ;Pizza XXL Roja;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRJ;0
+PXRM;Pizza XXL Romana;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRM;0
+PXRQ;Pizza XXL Roquechori;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRQ;0
+PXRO;Pizza XXL Roquefort;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRO;0
+PXRUG;Pizza XXL Rugby Loja;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXRUG;0
+PXSM;Pizza XXL Sabor Mediterraneo;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXSM;0
+PXSG;Pizza XXL Salmon y Gambas;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXSG;0
+PX6;Pizza XXL Seis quesos;30,20;30,20;30,20;30,20;31,20;31,20;31,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PX6;0
+PXSERRA;Pizza XXL Serranita;28,70;28,70;28,70;28,70;29,70;29,70;29,70;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXSERRA;0
+PXSI;Pizza XXL Siciliana;26,70;26,70;26,70;26,70;27,70;27,70;27,70;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXSI;0
+PXSUI;Pizza XXL Suiza;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXSUI;0
+PXSU;Pizza XXL Suprema;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXSU;0
+PXTYM;Pizza XXL Tierra y mar;31,20;31,20;31,20;31,20;32,20;32,20;32,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXTYM;0
+PXTO;Pizza XXL Tonno;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXTO;0
+PXTRAB;Pizza XXL Trabuco;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;LDRVCE;LCJGUDT;N;50;PXTRAB;0
+PXTG;Pizza XXL Triguera;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXTG;0
+PXTR;Pizza XXL Tropical;25,90;25,90;25,90;25,90;26,90;26,90;26,90;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXTR;0
+PXTU;Pizza XXL Turca;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXTU;0
+PXVE;Pizza XXL Vegetale;28,20;28,20;28,20;28,20;29,20;29,20;29,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXVE;0
+PXVER;Pizza XXL Veraniega;25,20;25,20;25,20;25,20;26,20;26,20;26,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXVER;0
+PXSP;XXL Especiale;27,20;27,20;27,20;27,20;28,20;28,20;28,20;Pizzas;Pizza XXL;DRV;LCJGUD;N;50;PXSP;0
+DCOU;Coulant de chocolate;7,45;7,45;7,45;7,45;7,45;7,45;7,45;Postres;Postres;LDRVCE;L;N;50;DCOU;0
+DCREPS;Creps rellenos;6,45;6,45;6,45;6,45;6,45;6,45;6,45;Postres;Postres;LDRVCE;LCJGUDT;N;50;DCREPS;0
+DFRUTA;Fruta del tiempo;4,50;4,00;4,50;4,50;5,00;4,50;4,50;Postres;Postres;LDRVCE;LWCJGUDTP;N;50;DFRUTA;0
+DMUS;Mousse de chocolate;4,50;4,50;4,50;4,50;4,50;4,50;4,50;Postres;Postres;LDRVCE;LCJGUDT;N;50;DMUS;0
+DNC;Natillas Caseras;4,00;4,00;4,00;4,00;4,00;4,00;4,00;Postres;Postres;LDRVCE;LCJGUDT;N;50;DNC;0
+DPA;Pannacotta;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;LWCJGUDTP;N;50;DPA;0
+DPC;Profiteroles relleno de nata;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;LWCJGUDTP;N;50;DPC;0
+DTAR;Tarta;4,00;3,00;4,00;4,00;4,00;4,00;4,00;Postres;Postres;LDRVCE;L;N;50;DTAR;0
+DTCH;Tarta de chocolate;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;LWCJGUDTP;N;50;DTCH;0
+DTABU;Tarta de la abuela;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;L;N;50;DTABU;0
+DTQ;Tarta de Queso;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;LCJGUDT;N;50;DTQ;0
+DLOT;Tarta de Queso Lotus;5,95;5,95;5,95;5,95;5,95;5,95;5,95;Postres;Postres;LDRVCE;L;N;50;DLO;0
+DSAN;Tarta San Marcos;4,00;3,00;4,00;4,00;4,00;4,00;4,00;Postres;Postres;LDRVCE;LC;N;50;DSAN;0
+DTIR;Tiramisu;4,95;4,95;4,95;4,95;4,95;4,95;4,95;Postres;Postres;LDRVCE;LC;N;50;DTI;0
+RAP;Alitas de Pollo barbacoa;9,95;9,95;9,95;9,95;9,95;9,95;9,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RAP;0
+RACR;Alitas de pollo crujientes;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;RACR;0
+RAPIC;Alitas de pollo picantes;10,45;10,45;10,45;10,45;10,45;10,45;10,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;RAPIC;0
+RAR;Aros de Cebolla a la Cerveza;6,95;6,95;6,95;6,95;6,95;6,95;6,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RAR;0
+ARCEPI;Aros de cebolla picantes;6,95;6,95;6,95;6,95;6,95;6,95;6,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;ARCEPI;0
+RBM;Barrita mozzarella emborizada;8,95;8,95;8,95;8,95;8,95;8,95;8,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RBM;0
+RCR;Croquetas Caseras;8,95;8,95;8,95;8,95;8,95;8,95;8,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RCR;0
+RFIN;Finger de pollo;9,95;9,95;9,95;9,95;9,95;9,95;9,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RFIN;0
+RLAG;Lagrimitas de pollo smokey;9,95;9,95;9,95;9,95;9,95;9,95;9,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RLAG;0
+NACHOS;Nachos Atracón;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;NACHOS;0
+NABBQ;Nachos BBQ;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NABBQ;0
+NABRU;Nachos Brutos;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NABRU;0
+NACR;Nachos crispy chiken;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGU;N;50;NACR;0
+NAGU;Nachos guacamole;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;NAGU;0
+NAKE;Nachos kebat;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NAKE;0
+NACHI;Nachos pullet chiken;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NACHI;0
+NAPU;Nachos pullet pork;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGU;N;50;NAPU;0
+NRAN;Nachos ranch;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NRAN;0
+NARELL;Nachos rellenos;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;NARELL;0
+NASA;Nachos samurau spicy;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NASA;0
+NTEX;Nachos tex-mex;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;NTEX;0
+NATRI;Nachos Triple Salsa;11,45;11,45;11,45;11,45;11,45;11,45;11,45;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LC;N;50;NATRI;0
+RNUP;NUGGET CON PATATAS;7,95;7,95;7,95;7,95;7,95;7,95;7,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;RNUP;0
+RPBA;Patatas  BBQ;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RPBA;0
+RPB;Patatas Bourbon;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RPB;0
+RPBRA;Patatas bravas;8,75;8,75;8,75;8,75;8,75;8,75;8,75;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LCJGUDT;N;50;RPBRA;0
+RPBRU;Patatas Brutas;14,55;14,55;14,55;14,55;14,55;14,55;14,55;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGU;N;50;RPBRU;0
+RPDI;Patatas Diábola;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RPDI;0
+RPHA;Patatas hannibal chiken;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RPHA;0
+RPH;Patatas Hollywood;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RPH;0
+RPN;Patatas Normales;5,50;5,50;5,50;5,50;5,50;5,50;5,50;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RPN;0
+RPSA;Patatas Samurai spicy;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RPSA;0
+RPG;Patatas Smokey Baconnaise;12,95;12,95;12,95;12,95;12,95;12,95;12,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RPG;0
+PEITAP;Pechugitas con patatas;9,95;9,95;9,95;9,95;9,95;9,95;9,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;PEITAP;0
+POKE;Pollo kentucky;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;POKE;0
+RPRO;Provolone al horno;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RPRO;0
+ROLLITO;Rollitos de primavera;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;ROLLITO;0
+RTAV;Tapitas variadas Atracón;11,95;11,95;11,95;11,95;11,95;11,95;11,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;LWCJGUDTP;N;50;RTAV;0
+RTIR;Tiras de pollo estilo american;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RTIR;0
+RTOR;Torpedos de langostinos;10,95;10,95;10,95;10,95;10,95;10,95;10,95;Raciones y Entrantes;Raciones y Entrantes;LDRVCE;L;N;50;RTOR;0
+BROSE;Brocheta de secreto;15,45;15,45;15,45;15,45;15,45;15,45;15,45;Recomendaciones;Recomendaciones;LDRVCE;L;N;50;BROSE;0
+RENT;Entrecot de vaca madurada;26,45;26,45;26,45;26,45;26,45;26,45;26,45;Recomendaciones;Recomendaciones;LDRVCE;L;N;50;RENT;0
+PAPU;Pata de pulpo;19,45;19,45;19,45;19,45;19,45;19,45;19,45;Recomendaciones;Recomendaciones;LDRVCE;LCJGUDT;N;50;PAPU;0
+PERRE;Pechuga de pollo rellena;15,45;15,45;15,45;15,45;15,45;15,45;15,45;Recomendaciones;Recomendaciones;LDRVCE;LC;N;50;PERRE;0
+LUP;7up;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LUP;0
+1925;1925 Alhambra;3,00;3,00;3,00;3,00;3,00;3,00;3,00;Bebidas;Refrescos Lata;LDRVCE;L;N;50;1925;0
+AGUAG;Agua B. grande;2,80;2,00;2,80;2,80;2,80;2,80;2,50;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;AGUAG;0
+AGUAGAS;Agua con gas;2,80;2,80;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;AGUAGAS;0
+DES;Alhambra;2,80;2,80;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;DES;0
+LBU;Amstel 0,0;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LBU;0
+LACL;Aquarius limon;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LACL;0
+LAC;Aquarius naranja;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LAC;0
+LCC;Coca-Cola;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LCC;0
+LCZ;Coca-cola zero;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LCZ;0
+LCL;Cola Zero Zero;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LCL;0
+RIB;Copa Ribera del Duero;3,00;3,00;3,00;3,00;3,00;3,00;3,00;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;RIB;0
+TERCIO;Cruzcampo;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;TERCIO;0
+LFL;Fanta limon;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LFL;0
+LFN;Fanta Naranja;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LFN;0
+LH;Heineken;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LH;0
+LHSIN;Heineken 0.0;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LHSIN;0
+LNE;Nestea;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LNE;0
+NESM;Nestea Maracuya;2,80;2,00;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;L;N;50;NESM;0
+RIOJA;RIOJA;3,00;3,00;3,00;3,00;3,00;3,00;3,00;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;RIOJA;0
+TERC;tercio o refresco;2,80;2,80;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LC;N;50;TER;0
+TRAD;Tercio Radler;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;TRAD;0
+LTV;Tinto de verano limon;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LTV;0
+LTVS;Tinto de verano sin alcohol;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LCJGUDT;N;50;LTVS;0
+LTVB;Tinto verano blanca;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LCJGUDT;N;50;LTVB;0
+LVS;vino sin alcohol;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;LVS;0
+ZUMM;Zumo de melocotón;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;ZUMM;0
+ZUMP;Zumo de piña;2,80;1,60;2,80;2,80;2,80;2,80;2,80;Bebidas;Refrescos Lata;LDRVCE;LWCJGUDTP;N;50;ZUMP;0
+BLCL;B litro cola zero;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;BLCL;0
+BLCE;Botella Litro Cerveza;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;BLCE;0
+BLCC;Botella Litro Cola;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;BLCC;0
+BLFL;Botella Litro Limón;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;BLFL;0
+BLFN;Botella Litro Naranja;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;BLFN;0
+HIELO;Hielo;2,25;2,25;2,25;2,25;2,25;2,25;2,25;Bebidas;Refrescos Litro;LDRVCE;LWCJGUDTP;N;50;HIELO;0
+ROA;Rosca Atracón;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROA;0
+ROC;Rosca Caliente;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROC;0
+ROL;Rosca Lojeña;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROL;0
+ROLCO;Rosca lomo completa;16,00;16,00;16,00;16,00;16,00;16,00;16,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROLCO;0
+ROPO;Rosca Pollo;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROPO;0
+ROPCO;Rosca pollo completa;16,00;16,00;16,00;16,00;16,00;16,00;16,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROPCO;0
+RORU;Rosca Rústica;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;RORU;0
+ROSERR;Rosca Serranita;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LCJGUDT;N;50;ROSERR;0
+ROTU;Rosca Turca;13,00;13,00;13,00;13,00;13,00;13,00;13,00;Roscas;Roscas;LDRVCE;LWCJGU;N;50;ROTU;0
+QUER;Queso rallado;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;QUER;0
+SALAG;Salsa agridulce;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALAG;0
+SALSAA;Salsa alioli;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;LWCJGUDTP;N;50;SALSAA;0
+SALSAB;Salsa barbacoa;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;LWCJGUDTP;N;50;SALSAB;0
+SALBU;Salsa Bourbon;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALBU;0
+SALCHAM;Salsa Champiñon;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALCHAM;0
+SALHA;Salsa Hannibal;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALHA;0
+SALSAPX;Salsa Pedro Ximenez;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALSAPX;0
+SALPI;salsa picante;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;LWCJGUDTP;N;50;SALPI;0
+SALPIMI;Salsa Pimienta;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALPI;0
+SALRO;Salsa Roquefort;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALRO;0
+SALSAR;Salsa rosa;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;LWCJGUDTP;N;50;SALSAR;0
+SALSA;Salsa Samuray;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALSA;0
+SALSMO;Salsa Smokey;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SALSMO;0
+SALSAY;Salsa yogurt;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Grupo del Sistema;Salsas;LDRVCE;LWCJGUDTP;N;50;SALSAY;0
+SOKE;Sobre kepchup;0,20;0,20;0,20;0,20;0,20;0,20;0,20;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SOKE;0
+SOMA;Sobre mahonesa;0,30;0,30;0,30;0,30;0,30;0,30;0,30;Grupo del Sistema;Salsas;LDRVCE;L;N;50;SOMA;0
+BOLS;Bolsa;0,15;0,15;0,15;0,15;0,15;0,15;0,15;Grupo del Sistema;zenvases;LDRVCE;L;N;50;BOLS;0
+ENVA;Envase llevar;1,00;1,00;1,00;1,00;1,00;1,00;1,00;Grupo del Sistema;zenvases;LDRVCE;LWCJGUDTP;N;50;ENVA;0
+PLUS;Plus Reparto;2,50;2,50;2,50;2,50;2,50;2,50;2,50;Plus Transporte;Plus Tranporte;LDRVCE;LWCJGUDTP;N;50;PLUS;0
+PLFAB;PLUS REPARTO AFUERAS;3,50;3,50;3,50;3,50;3,50;3,50;3,50;Plus Transporte;Plus Tranporte;LDRVCE;LCJGUDT;N;50;PLFAB;0
+PLBRA;Plus reparto Bracana;20,00;20,00;20,00;20,00;20,00;20,00;20,00;Plus Transporte;Plus Tranporte;LDRVCE;L;N;50;PLBRA;0
+PLUSF;Plus reparto La Fabrica;2,80;2,80;2,80;2,80;2,80;2,80;2,80;Plus Transporte;Plus Tranporte;LDRVCE;L;N;50;PLUSF;0
+PLUSLO;Plus reparto Loja;10,00;10,00;10,00;10,00;10,00;10,00;10,00;Plus Transporte;Plus Tranporte;LDRVCE;L;N;50;PLUSLO;0
+PLMO;Plus reparto Moraleda;15,00;15,00;15,00;15,00;15,00;15,00;15,00;Plus Transporte;Plus Tranporte;LDRVCE;LCJGUDT;N;50;PLMO;0
+PLTC;Plus reparto Tocon;15,00;15,00;15,00;15,00;15,00;15,00;15,00;Plus Transporte;Plus Tranporte;LDRVCE;LCJGUDT;N;50;PLTC;0
+PLVVA;Plus reparto Villanueva;4,00;4,00;4,00;4,00;4,00;4,00;4,00;Plus Transporte;Plus Tranporte;LDRVCE;LCJGUDT;N;50;PLVVA;0
