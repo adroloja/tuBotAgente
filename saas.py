@@ -26,7 +26,9 @@ from difflib import SequenceMatcher
 import httpx
 
 import config
-from carta import Carta, _euros, _sin_acentos
+from datetime import datetime, timedelta
+
+from carta import Carta, _euros, _sin_acentos, texto_cuando
 
 # removedIngredientIds lleva el id del INGREDIENTE (ingredients[].ingredientId), no el de la línea de receta (confirmado con el backend)
 _CAMPO_ID_INGREDIENTE = "ingredientId"
@@ -108,6 +110,10 @@ class ClienteSaaS:
     def comprobar_entrega(self, calle: str, ciudad: str, codigo_postal: str = "") -> dict:
         params = {"street": calle, "city": ciudad, **({"postalCode": codigo_postal} if codigo_postal else {})}
         return self._pedir("GET", "/delivery-check", params=params).json()
+
+    def wait_time(self, timeout: float | None = None) -> dict:
+        """Espera real de cocina: { pendingPizzas, readyMinutes, deliveryMinutes|None, totalMinutes|None, estimatedReadyAt }"""
+        return self._pedir("GET", "/wait-time", timeout).json()
 
     def presupuesto(self, cuerpo: dict) -> dict:
         return self._pedir("POST", "/orders/quote", json=cuerpo).json()
@@ -280,8 +286,18 @@ def _telefono(valor: str | None) -> str:
     return cifras
 
 
+_TTL_ESPERA_S = 20   # la cola de cocina cambia despacio: no se pregunta en cada frase
+
+
+def _aprox(minutos) -> int:
+    """Redondeado a 5 minutos (nadie dice 'en 13 minutos')."""
+    return max(5, 5 * round(float(minutos) / 5))
+
+
 class CartaSaaS(Carta):
     recargo_por_zona = True
+    permite_programar = True
+    tiempo_en_vivo = True
 
     def __init__(self, cliente: ClienteSaaS):
         self._cliente = cliente
@@ -289,6 +305,7 @@ class CartaSaaS(Carta):
         self._huella = None
         self._proximo_refresco = 0.0
         self._aviso_caida = False
+        self._espera_cache: tuple[float, dict] | None = None
         datos, self._saas = self._descargar()   # si falla aquí, no hay carta: que el arranque lo diga
         self._proximo_refresco = time.monotonic() + config.SAAS_REFRESCO_S
         super().__init__(datos)
@@ -329,6 +346,109 @@ class CartaSaaS(Carta):
             return True
         finally:
             self._lock.release()
+
+    # ── Tiempo estimado en vivo ──
+
+    def _espera(self) -> dict | None:
+        """Espera real de cocina (cola de pizzas y horno). None si el SaaS no contesta."""
+        if self._espera_cache and time.monotonic() - self._espera_cache[0] < _TTL_ESPERA_S:
+            return self._espera_cache[1]
+        try:
+            espera = self._cliente.wait_time(3.0)
+        except ErrorSaaS:
+            return None
+        self._espera_cache = (time.monotonic(), espera)
+        return espera
+
+    def _t_recoger(self) -> str | None:
+        w = self._espera()
+        if w and w.get("readyMinutes") is not None:
+            return f"unos {_aprox(w['readyMinutes'])} minutos (con la cola de cocina de ahora)"
+        return super()._t_recoger()
+
+    def _t_entrega(self) -> str:
+        w = self._espera()
+        if w and w.get("totalMinutes") is not None:
+            zonas = " según la zona" if len(self._saas.get("zonas") or []) > 1 else ""
+            return f"unos {_aprox(w['totalMinutes'])} minutos{zonas} (cocina y reparto, con la cola de ahora)"
+        return super()._t_entrega()
+
+    def tiempo_estimado(self, tipo: str | None = None) -> str:
+        if self.esta_abierto() is False:
+            return ("El local está cerrado ahora, así que no hay tiempo de espera. Los pedidos programados se preparan "
+                    "para la hora que elija el cliente.")
+        w = self._espera()
+        if not w:
+            return super().tiempo_estimado(tipo)
+        partes = []
+        if tipo in (None, "recoger") and self.recoger_activo and w.get("readyMinutes") is not None:
+            partes.append(f"Para recoger en el local: unos {_aprox(w['readyMinutes'])} minutos.")
+        if tipo in (None, "domicilio") and self.restaurante.get("servicio_domicilio") and w.get("totalMinutes") is not None:
+            partes.append(f"A domicilio: unos {_aprox(w['totalMinutes'])} minutos"
+                          + (" (depende de la zona)" if len(self._saas.get("zonas") or []) > 1 else "") + ".")
+        if w.get("pendingPizzas"):
+            partes.append(f"Ahora hay {w['pendingPizzas']} pizzas en cola.")
+        return " ".join(partes + ["Es una estimación: di 'aproximadamente'."]) if partes else super().tiempo_estimado(tipo)
+
+    # ── Pedidos programados ──
+
+    def _siguiente_apertura(self, desde: datetime) -> datetime | None:
+        """Primera hora de apertura del local después de `desde` (según el horario del SaaS)."""
+        if self._horario is None:
+            return None
+        for d in range(8):
+            dia = desde.date() + timedelta(days=d)
+            for abre, _ in sorted(self._horario[dia.weekday()]):
+                cuando = datetime.combine(dia, abre, tzinfo=desde.tzinfo)
+                if cuando > desde:
+                    return cuando
+        return None
+
+    def validar_programado(self, pedido: dict, cuando: datetime) -> dict:
+        """Pregunta al SaaS (presupuesto) si ese pedido se puede dejar para esa hora."""
+        cuerpo, problemas = self.construir_pedido({
+            **pedido, "programado": cuando.replace(tzinfo=None).isoformat(timespec="seconds"),
+            "nombre_cliente": pedido.get("nombre_cliente") or "Cliente", "telefono": pedido.get("telefono") or "600000000"})
+        if problemas:
+            return {"ok": False, "aviso": "; ".join(problemas)}
+        try:
+            self._cliente.presupuesto(cuerpo)
+        except ErrorSaaS as exc:
+            if exc.kind != "rechazado":
+                return {"ok": True, "aviso": None}   # sin conexión: lo volverá a comprobar al confirmar
+            return {"ok": False, "aviso": self._texto_programado(exc, cuando)}
+        return {"ok": True, "aviso": None}
+
+    def _texto_programado(self, exc: ErrorSaaS, cuando: datetime) -> str:
+        if exc.codigo == "SCHEDULE_OUT_OF_HOURS":
+            texto = "El local está cerrado a esa hora."
+            siguiente = self._siguiente_apertura(cuando)
+            if siguiente:
+                texto += f" Abre {texto_cuando(siguiente, self._ahora())}: propónselo al cliente."
+            return texto
+        if exc.codigo == "SCHEDULE_TOO_SOON":
+            return f"{exc.mensaje}. Díselo al cliente y propón esa hora u otra posterior."
+        if exc.codigo == "SCHEDULE_TOO_FAR":
+            return "Solo se pueden programar pedidos con hasta 7 días de antelación."
+        return self._texto_rechazo(exc)
+
+    def _aviso_tiempo(self, pedido: dict, r: dict) -> str | None:
+        """Frase para que el agente le diga al cliente cuándo estará su pedido (la hora que da el SaaS)."""
+        ahora = self._ahora()
+        if pedido.get("programado"):
+            cuando = datetime.fromisoformat(pedido["programado"]).replace(tzinfo=ahora.tzinfo)
+            return f"Queda programado para {texto_cuando(cuando, ahora)}. Díselo al cliente."
+        domicilio = pedido.get("tipo_pedido") == "domicilio"
+        listo = r.get("estimatedDeliveryAt") if domicilio else None
+        listo = listo or r.get("estimatedReadyAt")
+        try:
+            t = datetime.fromisoformat(listo).replace(tzinfo=ahora.tzinfo)
+        except (TypeError, ValueError):
+            return None
+        minutos = _aprox(max(0.0, (t - ahora).total_seconds() / 60))
+        hora = (ahora + timedelta(minutes=minutos)).strftime("%H:%M")
+        frase = "Se lo llevaremos" if domicilio else "Podrá recogerlo"
+        return f"{frase} en unos {minutos} minutos, hacia las {hora}. Díselo al cliente (aproximadamente)."
 
     # ── Reparto ──
 
@@ -436,6 +556,7 @@ class CartaSaaS(Carta):
                 motivos.append("Alérgeno o intolerancia mencionados")
         if tipo == "recoger":
             notas.append("Pago al recoger en el local")
+        programado = pedido.get("programado")
         pagos = self._saas.get("pagos") or ["CASH", "CARD"]
         pago = _PAGO_API.get(pedido.get("forma_pago") or "") or ("CASH" if "CASH" in pagos else pagos[0])
         cuerpo: dict = {
@@ -444,6 +565,8 @@ class CartaSaaS(Carta):
             "items": lineas,
             "paymentMethod": pago,
         }
+        if programado:
+            cuerpo["scheduledFor"] = programado   # LocalDateTime sin zona, en hora local del local
         if notas:
             cuerpo["notes"] = " | ".join(notas)[:500]
         if pedido.get("paga_con") and pago == "CASH":
@@ -460,6 +583,8 @@ class CartaSaaS(Carta):
     def _texto_rechazo(self, exc: ErrorSaaS) -> str:
         if exc.codigo == "CLOSED":
             return "el local está cerrado ahora mismo: díselo al cliente y no insistas"
+        if exc.codigo and exc.codigo.startswith("SCHEDULE_"):
+            return self._texto_programado(exc, self._ahora())
         if exc.codigo in ("SECTION_DISABLED", "SECTION_NOT_AVAILABLE_FOR_TYPE"):
             return f"{exc.mensaje}. Díselo al cliente y ofrécele quitarlo del pedido o cambiar de tipo de pedido"
         return f"{exc.mensaje}. Explícaselo al cliente y busca una solución con él"
@@ -493,7 +618,8 @@ class CartaSaaS(Carta):
                 print(f"[saas] ATENCIÓN: pedido NO entregado al SaaS ({exc.mensaje}). Guardado en {ruta}; se reenviará solo.")
                 return {"estado": "pendiente"}
             print(f"[saas] Comanda creada en el SaaS: {r.get('orderNumber') or r.get('code')}")
-            return {"estado": "enviado", "codigo": r.get("code"), "numero": r.get("orderNumber")}
+            return {"estado": "enviado", "codigo": r.get("code"), "numero": r.get("orderNumber"),
+                    "aviso_tiempo": self._aviso_tiempo(pedido, r)}
 
     # ── Pedidos que no llegaron ──
 

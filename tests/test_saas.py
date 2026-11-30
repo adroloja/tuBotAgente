@@ -53,6 +53,9 @@ class ClienteFalso:
         self.entrega = {"deliverable": True, "zone": {"id": 1}}
         self.total_real = None   # None = el total del presupuesto coincide con lo que se pida
         self.pedidos, self.fallo_crear, self.caido = [], None, False
+        self.espera = {"pendingPizzas": 3, "readyMinutes": 17, "deliveryMinutes": 20, "totalMinutes": 37}
+        self.error_programado = None   # ErrorSaaS que devuelve el presupuesto si lleva scheduledFor
+        self.sin_wait_time = False
         self.fallos_seguidos = -1   # cuántas veces falla crear_pedido antes de funcionar (-1 = siempre)
 
     def _caida(self):
@@ -72,7 +75,14 @@ class ClienteFalso:
             raise self.entrega
         return self.entrega
 
+    def wait_time(self, timeout=None):
+        if self.sin_wait_time:
+            raise ErrorSaaS("sin_conexion", "no hay conexión")
+        return dict(self.espera)
+
     def presupuesto(self, cuerpo):
+        if cuerpo.get("scheduledFor") and self.error_programado:
+            raise self.error_programado
         return {} if self.total_real is None else {"total": self.total_real}   # sin total: no hay nada que comparar
 
     def crear_pedido(self, cuerpo, clave):
@@ -81,7 +91,9 @@ class ClienteFalso:
             self.fallos_seguidos -= 1   # None/-1 = falla siempre; N = falla N veces y luego funciona
             raise self.fallo_crear
         self.pedidos.append((cuerpo, clave))
-        return {"code": "ABC123", "orderNumber": 42, "total": 11.5}
+        return {"code": "ABC123", "orderNumber": 42, "total": 11.5, "scheduledFor": cuerpo.get("scheduledFor"),
+                "estimatedReadyAt": "2026-10-05T21:20:00", "estimatedDeliveryAt": "2026-10-05T21:40:00"
+                if cuerpo["type"] == "DELIVERY" else None}
 
 
 @pytest.fixture(autouse=True)
@@ -262,7 +274,8 @@ def test_confirmar_crea_la_comanda(cliente, agente_saas):
     assert linea["productId"] == 16 and linea["sizeId"] == 17 and linea["quantity"] == 1
     assert sorted(linea["modifierOptionIds"]) == [21, 31]            # masa fina + extra de queso
     assert linea["removedIngredientIds"] == [7] and "notes" not in linea   # ingredientId, sin duplicar el texto en notas
-    assert agente_saas.pedido_confirmado["saas"] == {"estado": "enviado", "codigo": "ABC123", "numero": 42}
+    assert agente_saas.pedido_confirmado["saas"]["estado"] == "enviado"
+    assert agente_saas.pedido_confirmado["saas"]["codigo"] == "ABC123" and agente_saas.pedido_confirmado["saas"]["numero"] == 42
 
 
 def test_masa_por_defecto_se_manda_siempre(cliente, agente_saas):
@@ -379,3 +392,107 @@ def test_producto_con_grupo_obligatorio_desconocido_no_se_toma(cliente, carta_sa
     _, problemas = carta_saas.construir_pedido({"tipo_pedido": "recoger", "nombre_cliente": "A", "items": [
         {"nombre": "Coca-Cola", "talla": "único", "cantidad": 1}]})
     assert problemas and "Sabor" in problemas[0]
+
+
+# ── Tiempo estimado en vivo ──
+
+def test_tool_tiempo_estimado_con_la_cola_real(agente_saas):
+    assert "tiempo_estimado" in [t["function"]["name"] for t in agente_saas._tools]
+    texto = agente_saas._ejecutar_tool("tiempo_estimado", {})
+    assert "recoger" in texto and "unos 15 minutos" in texto      # 17 → 15 (redondeado a 5)
+    assert "domicilio" in texto and "unos 35 minutos" in texto     # 37 → 35
+    assert "3 pizzas en cola" in texto
+    assert "unos 35" not in agente_saas._ejecutar_tool("tiempo_estimado", {"tipo_pedido": "recoger"})
+
+
+def test_info_local_usa_el_tiempo_en_vivo(carta_saas):
+    info = carta_saas.info_local()
+    assert "unos 15 minutos" in info and "unos 35 minutos" in info
+
+
+def test_sin_wait_time_se_usa_el_tiempo_fijo(cliente, carta_saas):
+    cliente.sin_wait_time = True
+    carta_saas._espera_cache = None
+    assert "20 minutos" in carta_saas.info_local()   # avgPreparationMinutes del local
+
+
+def test_carta_json_no_ofrece_tiempo_ni_programar(carta):
+    nombres = [t["function"]["name"] for t in carta.tools_para_ollama()]
+    assert "tiempo_estimado" not in nombres
+    props = next(t for t in carta.tools_para_ollama() if t["function"]["name"] == "ver_pedido")["function"]["parameters"]["properties"]
+    assert "hora" not in props
+
+
+def test_aviso_de_hora_al_confirmar(cliente, agente_saas):
+    _pedir(agente_saas)
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián"})
+    assert "Podrá recogerlo en unos 20 minutos, hacia las 21:20" in r
+
+
+# ── Pedidos programados ──
+
+def _programar(agente, hora="21:00", dia="mañana", tipo="recoger"):
+    agente._agregar({"nombre": "Barbacoa", "talla": "individual"})
+    decir(agente, "una barbacoa individual", "para recoger", "me llamo Adrián")
+    texto = agente._ejecutar_tool("ver_pedido", {"tipo_pedido": tipo, "hora": hora, "dia": dia})
+    decir(agente, "sí, todo bien")
+    return texto
+
+
+def test_ver_pedido_programado(agente_saas):
+    texto = _programar(agente_saas)
+    assert "PEDIDO PROGRAMADO para mañana a las 21:00" in texto and agente_saas.programado is not None
+
+
+def test_comanda_programada_manda_scheduled_for(cliente, agente_saas):
+    _programar(agente_saas)
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián", "hora": "21:00", "dia": "mañana"})
+    assert r.startswith("Pedido registrado") and "Queda programado para mañana a las 21:00" in r
+    assert cliente.pedidos[0][0]["scheduledFor"] == "2026-10-06T21:00:00"
+    assert agente_saas.pedido_confirmado["programado"] == "2026-10-06T21:00:00"
+
+
+def test_hora_demasiado_pronto(cliente, agente_saas):
+    cliente.error_programado = ErrorSaaS("rechazado", "La hora minima es 21:40", "SCHEDULE_TOO_SOON")
+    texto = _programar(agente_saas, hora="21:10", dia="hoy")
+    assert "21:40" in texto and agente_saas.programado is None and agente_saas._resumen_visto_en is None
+
+
+def test_hora_con_el_local_cerrado_propone_la_siguiente_apertura(cliente, agente_saas):
+    cliente.error_programado = ErrorSaaS("rechazado", "La pizzeria esta cerrada a la hora elegida", "SCHEDULE_OUT_OF_HOURS")
+    texto = _programar(agente_saas, hora="05:00", dia="mañana")
+    assert "cerrado a esa hora" in texto and "mañana a las 12:00" in texto
+
+
+def test_hora_pasada_hoy(agente_saas):
+    texto = _programar(agente_saas, hora="9:00", dia="hoy")   # son las 21:00
+    assert "ya ha pasado" in texto and agente_saas.programado is None
+
+
+def test_confirmar_exige_la_misma_hora_del_resumen(agente_saas):
+    _programar(agente_saas)
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián"})   # se olvida de la hora
+    assert "confirmar_pedido con hora y dia" in r and agente_saas.pedido_confirmado is None
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián", "hora": "22:00", "dia": "mañana"})
+    assert "no coincide" in r and agente_saas.pedido_confirmado is None
+
+
+def test_hora_sin_haber_leido_el_resumen_programado(agente_saas):
+    _pedir(agente_saas)   # resumen leído para ya
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián", "hora": "21:30"})
+    assert "no coincide" in r
+
+
+def test_local_cerrado_solo_admite_pedidos_programados(cliente, carta_saas, monkeypatch):
+    monkeypatch.setattr(carta_saas, "_ahora", lambda: datetime(2026, 10, 5, 5, 0, tzinfo=ZoneInfo("Europe/Madrid")))
+    a = AgenteLocal(carta_saas)
+    assert carta_saas.esta_abierto() is False
+    a._agregar({"nombre": "Barbacoa", "talla": "individual"})
+    decir(a, "una barbacoa", "para recoger", "me llamo Adrián")
+    assert "solo se pueden dejar pedidos programados" in a._ejecutar_tool("ver_pedido", {"tipo_pedido": "recoger"})
+    assert "solo se puede dejar programado" in a._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián"})
+    a._ejecutar_tool("ver_pedido", {"tipo_pedido": "recoger", "hora": "13:00", "dia": "hoy"})
+    decir(a, "sí, todo bien")
+    r = a._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián", "hora": "13:00", "dia": "hoy"})
+    assert r.startswith("Pedido registrado"), r
+    assert cliente.pedidos[0][0]["scheduledFor"] == "2026-10-05T13:00:00"

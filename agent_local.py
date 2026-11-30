@@ -5,15 +5,16 @@ import threading
 import time
 import unicodedata
 from collections.abc import Iterator
+from datetime import date, datetime, time as hora_del_dia, timedelta
 import llm
 from difflib import SequenceMatcher
 from colorama import Fore, Style
-from carta import Carta, _euros, descripcion_item, precio_unitario
+from carta import Carta, _euros, descripcion_item, precio_unitario, texto_cuando
 import config
 
 def _flujo(transferencia: bool, agente: str = "María", local: str = "el local",
            pagos: list[str] | None = None, extras: bool = False, mitades: bool = False,
-           masas: list[str] | None = None) -> str:
+           masas: list[str] | None = None, programar: bool = False, tiempo: bool = False) -> str:
     """Instrucciones de flujo y reglas del agente. `transferencia`: se ofrece pasar_a_persona."""
     pagos = pagos or ["efectivo", "tarjeta"]
     texto = """
@@ -60,6 +61,15 @@ REGLAS DE ORO:
     texto = (texto.replace("@AGENTE@", agente).replace("@LOCAL@", local)
              .replace("@PAGOS@", f"¿Pagas en {' o '.join(pagos)}?")
              .replace("@EXTRAS@", nota_extras).replace("@MITADES@", nota_mitades))
+    if tiempo:
+        texto += ("- Para decir cuánto tarda el pedido o cuándo estará listo usa SIEMPRE tiempo_estimado (tiene la cola real de cocina). "
+                  "Redondea y di \"aproximadamente\". Cuando confirmas el pedido, el sistema te dirá la hora estimada: dísela al cliente.\n")
+    if programar:
+        texto += ("- PEDIDOS PROGRAMADOS: si el cliente quiere el pedido para una hora concreta (\"para las nueve\", \"mañana a mediodía\") "
+                  "o el local está cerrado ahora, se puede dejar programado hasta 7 días. Pregunta día y hora, y pásalos en ver_pedido "
+                  "(hora en formato 24 h HH:MM y dia) y también en confirmar_pedido. Léele en el resumen el día y la hora. El sistema "
+                  "comprueba que la hora es posible; si no, te dirá la primera disponible: díselo y pregúntale si le va bien.\n")
+        texto = texto.replace("indica cuándo abre y no tomes el pedido.", "indica cuándo abre y ofrécele dejar el pedido programado.")
     if transferencia:
         texto += ("- Si el cliente pide hablar con una persona, quiere poner una queja o no consigues entenderle tras varios intentos, "
                   "usa pasar_a_persona.\n")
@@ -114,7 +124,44 @@ _FORMAS_PAGO = {
 _RE_ACUERDO = re.compile(r"\b(?:si|vale|ok|okey|correcto|perfecto|confirm\w*|adelante|de acuerdo|esta bien|todo bien|"
                          r"eso es|venga|dale|claro|exacto|genial|perfecta)\b")
 _TOOLS_LOCAL_CERRADO = {"listar_categorias", "consultar_categoria", "buscar_plato", "buscar_por_ingrediente",
-                        "consultar_extras", "info_local", "pasar_a_persona"}
+                        "consultar_extras", "info_local", "tiempo_estimado", "pasar_a_persona"}
+_DIAS_SEMANA = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+
+
+def _fecha_programada(dia, hora, ahora: datetime) -> tuple[datetime | None, str | None]:
+    """(cuándo, error) a partir de lo que pasa el modelo: hora 'HH:MM' (24 h) y día ('hoy', 'mañana', 'viernes', '2026-12-04')."""
+    h = re.search(r"(\d{1,2})\s*(?:[:h.]\s*(\d{2}))?", str(hora or ""))
+    if not h:
+        return None, "no entiendo la hora: pásala en formato 24 h, HH:MM"
+    hh, mm = int(h.group(1)), int(h.group(2) or 0)
+    if hh > 23 or mm > 59:
+        return None, f"la hora {hora} no es válida: pásala en formato 24 h, HH:MM"
+    d = _sin_acentos(str(dia or "hoy")).strip()
+    cuando_hoy = datetime.combine(ahora.date(), hora_del_dia(hh, mm), tzinfo=ahora.tzinfo)
+    if d in ("", "hoy"):
+        fecha = ahora.date()
+    elif d == "manana":
+        fecha = ahora.date() + timedelta(days=1)
+    elif d == "pasado manana":
+        fecha = ahora.date() + timedelta(days=2)
+    elif d in _DIAS_SEMANA:
+        falta = (_DIAS_SEMANA.index(d) - ahora.weekday()) % 7
+        fecha = ahora.date() + timedelta(days=falta or (7 if cuando_hoy <= ahora else 0))
+    else:
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", d)
+        try:
+            fecha = date(int(m[1]), int(m[2]), int(m[3])) if m else None
+        except ValueError:
+            fecha = None
+        if fecha is None:
+            return None, f"no entiendo el día '{dia}': usa hoy, mañana, un día de la semana o AAAA-MM-DD"
+    cuando = datetime.combine(fecha, hora_del_dia(hh, mm), tzinfo=ahora.tzinfo)
+    if cuando <= ahora:
+        return None, "esa hora ya ha pasado: pregúntale si la quiere para otro momento u otro día"
+    return cuando, None
+
+
+_texto_cuando = texto_cuando
 # Preguntas sobre horario, apertura o tiempos: se adelanta info_local para que el modelo no invente
 _RE_PREGUNTA_LOCAL = re.compile(r"horari|abiert|cerrad|cierr|abre|abris|abren|tard|cuanto tiempo|a que hora|recargo|domicilio")
 
@@ -347,6 +394,8 @@ class AgenteLocal:
         self._ultima_muletilla: str | None = None  # para no decir la misma dos veces seguidas
         # Recargo de envío con el que se leyó el último resumen a domicilio (None si aún no se sabe: depende de la zona)
         self._recargo_resumen: float | None = None
+        # Hora para la que se leyó el último resumen (None = pedido para ya)
+        self.programado: datetime | None = None
 
     def _elegir_muletilla(self, opciones: list[str]) -> str:
         """Al azar, pero nunca la misma que la última que se dijo en la llamada (si hay otra donde elegir)."""
@@ -373,15 +422,19 @@ class AgenteLocal:
             c.como_indice_nombres(),
             "",
             _flujo(self._transferencia, c.agente["nombre"], c.restaurante["nombre"], c.formas_pago_domicilio,
-                   c.tiene_extras(), c.mitad_y_mitad, c.masas),
+                   c.tiene_extras(), c.mitad_y_mitad, c.masas, c.permite_programar, c.tiempo_en_vivo),
             *servicios,
         ])
 
-    def _armar_system(self, cerrado: bool) -> str:
+    def _armar_system(self, cerrado: bool, solo_programado: bool = False) -> str:
         """System prompt del turno: base + aviso de local cerrado. Es igual en todos los turnos de la llamada, así el
         servidor del modelo reutiliza lo ya evaluado (system + historial) y solo procesa lo nuevo."""
         s = self._system_prompt
-        if cerrado:
+        if solo_programado:
+            s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO, pero puedes dejar pedidos PROGRAMADOS para cuando esté abierto. "
+                  "Díselo al cliente al empezar, indica cuándo abrimos (mira info_local) y pregúntale para qué día y hora lo quiere. "
+                  "No se puede pedir para ya: ver_pedido y confirmar_pedido necesitan hora y dia.")
+        elif cerrado:
             s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO. Díselo al cliente con amabilidad, indica cuándo abrimos "
                   "(mira info_local) y NO tomes ningún pedido aunque insista: no tienes herramientas para apuntarlo.")
         return s
@@ -565,9 +618,11 @@ class AgenteLocal:
         self.metricas_turno["prefetch_s"] = time.perf_counter() - t_pre
 
         # Local cerrado: no es una sugerencia al modelo, se le quitan las herramientas para tomar pedidos
-        cerrado = self._carta.esta_abierto() is False
+        sin_abrir = self._carta.esta_abierto() is False
+        solo_programado = sin_abrir and self._carta.permite_programar   # cerrado ahora, pero se puede dejar programado
+        cerrado = sin_abrir and not solo_programado
         tools = self._tools_cerrado if cerrado else self._tools
-        system_turno = self._armar_system(cerrado)
+        system_turno = self._armar_system(cerrado, solo_programado)
 
         hablado = False
         muletilla_dicha = False  # a lo sumo una por turno; no cuenta como respuesta (hablado)
@@ -696,6 +751,7 @@ class AgenteLocal:
             tipo = tipo if tipo in ("domicilio", "recoger") else None
             recargo = None
             self._recargo_resumen = None
+            self.programado = None
             if tipo == "domicilio" and self._carta.recargo_por_zona and self.carrito:
                 direccion = (args.get("direccion") or "").strip()
                 if not direccion:   # sin dirección no hay zona: ni recargo ni total fiables
@@ -705,6 +761,21 @@ class AgenteLocal:
                 if error:
                     return error
                 self._recargo_resumen = recargo
+            cuando = None
+            if self._carta.permite_programar:
+                hora = args.get("hora")
+                if not hora and self._carta.esta_abierto() is False:
+                    return ("El local está cerrado ahora: solo se pueden dejar pedidos programados. Pregúntale al cliente para qué día "
+                            "y hora lo quiere y vuelve a llamar a ver_pedido con hora y dia.")
+                if hora:
+                    ahora = self._carta._ahora()
+                    cuando, error = _fecha_programada(args.get("dia"), hora, ahora)
+                    if not error and self.carrito:
+                        valido = self._carta.validar_programado(self._pedido_para_validar(tipo, args), cuando)
+                        error = None if valido["ok"] else valido["aviso"]
+                    if error:
+                        return "No se puede programar así: " + error
+                    self.programado = cuando
             if self.carrito:
                 self._resumen_visto_en = self._n_mensajes_cliente()
             return self._resumen_carrito(tipo, recargo)
@@ -726,6 +797,12 @@ class AgenteLocal:
         gratis = zona["gratis_desde"] and subtotal >= zona["gratis_desde"]
         return (0.0 if gratis else zona["recargo"]), None
 
+    def _pedido_para_validar(self, tipo: str | None, args: dict) -> dict:
+        """Pedido provisional para preguntar al sistema si se puede programar (aún no se conocen todos los datos)."""
+        return {"tipo_pedido": tipo or "recoger", "nombre_cliente": "", "telefono": self.telefono_cliente,
+                "direccion": args.get("direccion"), "codigo_postal": args.get("codigo_postal"),
+                "items": [dict(i) for i in self.carrito], "forma_pago": None, "notas": ""}
+
     def _resumen_carrito(self, tipo_pedido: str | None = None, recargo: float | None = None) -> str:
         if not self.carrito:
             return "El pedido está vacío."
@@ -733,6 +810,8 @@ class AgenteLocal:
         partes = ["Pedido actual:"] + [f"  {l}" for l in t["lineas"]]
         if t["recargo"]:
             partes.append(f"  Recargo de domicilio: {_euros(t['recargo'])}")
+        if self.programado:
+            partes.append(f"PEDIDO PROGRAMADO para {_texto_cuando(self.programado, self._carta._ahora())}")
         partes.append(f"TOTAL: {_euros(t['total'])}")
         if tipo_pedido is None and self._carta.recargo_domicilio:
             partes.append(f"(Si es a domicilio se suman {_euros(self._carta.recargo_domicilio)} de recargo.)")
@@ -808,13 +887,27 @@ class AgenteLocal:
         if self.pedido_confirmado:   # con el SaaS un segundo intento crearía otra comanda
             return (f"El pedido ya está registrado (total {_euros(self.pedido_confirmado['total'])}). "
                     "No lo vuelvas a confirmar: despídete del cliente.")
-        if self._carta.esta_abierto() is False:
+        if self._carta.esta_abierto() is False and not (self._carta.permite_programar and self.programado):
+            if self._carta.permite_programar:
+                return ("ERROR: pedido NO registrado. El local está cerrado ahora mismo: solo se puede dejar programado. Pregunta al "
+                        "cliente para qué día y hora lo quiere, llama a ver_pedido con hora y dia y espera a que lo acepte.")
             return ("ERROR: pedido NO registrado. El local está cerrado ahora mismo. Díselo al cliente e indícale cuándo abrimos "
                     "(info_local). No insistas con confirmar_pedido.")
 
         errores: list[str] = []
 
         texto_cliente = self._texto_cliente()
+
+        if self._carta.permite_programar:   # la hora tiene que ser la que se le leyó en el resumen
+            if args.get("hora"):
+                cuando, error = _fecha_programada(args.get("dia"), args["hora"], self._carta._ahora())
+                if error:
+                    errores.append(error)
+                elif cuando != self.programado:
+                    errores.append("la hora no coincide con la del resumen: llama a ver_pedido con hora y dia, léeselo y espera a que lo acepte")
+            elif self.programado:
+                errores.append(f"el resumen era para {_texto_cuando(self.programado, self._carta._ahora())}: llama otra vez a "
+                               "confirmar_pedido con hora y dia (o a ver_pedido sin hora si ya no lo quiere programado)")
 
         tipo = args.get("tipo_pedido")
         if tipo not in ("domicilio", "recoger"):
@@ -898,6 +991,7 @@ class AgenteLocal:
             "codigo_postal": codigo_postal if tipo == "domicilio" and codigo_postal else None,
             "forma_pago": forma_pago,
             "paga_con": paga_con,
+            "programado": self.programado.replace(tzinfo=None).isoformat(timespec="seconds") if self.programado else None,
             "items": items,
             "subtotal": round(t["subtotal"], 2),
             "recargo_domicilio": round(t["recargo"], 2),
@@ -912,7 +1006,10 @@ class AgenteLocal:
         if envio:
             pedido["saas"] = {k: v for k, v in envio.items() if k != "error"}
         self.pedido_confirmado = pedido
-        return f"Pedido registrado correctamente. Total: {_euros(t['total'])}."
+        texto = f"Pedido registrado correctamente. Total: {_euros(t['total'])}."
+        if envio and envio.get("aviso_tiempo"):
+            texto += " " + envio["aviso_tiempo"]
+        return texto
 
     def _forzar_respuesta_texto(self) -> str:
         mensajes = [
@@ -1025,6 +1122,7 @@ class AgenteLocal:
         self.historial = []
         self.pedido_confirmado = None
         self._recargo_resumen = None
+        self.programado = None
         self._ultima_muletilla = None
 
 

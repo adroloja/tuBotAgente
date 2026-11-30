@@ -31,6 +31,8 @@ def _a_hora(texto: str) -> time:
 class Carta:
     # El recargo y el mínimo de domicilio dependen de la zona de la dirección (lo activa CartaSaaS)
     recargo_por_zona = False
+    permite_programar = False   # pedidos para una hora concreta (también con el local cerrado ahora)
+    tiempo_en_vivo = False      # tool tiempo_estimado con la cola real de cocina
 
     def __init__(self, origen: "str | dict"):
         """`origen`: ruta de un JSON de carta o el dict ya cargado (carta que viene del SaaS)."""
@@ -54,6 +56,26 @@ class Carta:
     def validar_tipo(self, items: list[dict], tipo: str) -> list[str]:
         """Problemas de pedir estos platos para 'recoger' o 'domicilio' (secciones que solo valen para un tipo)."""
         return []
+
+    def tiempo_estimado(self, tipo: str | None = None) -> str:
+        """Texto con lo que tarda ahora un pedido ('recoger' | 'domicilio' | None = los dos)."""
+        r = self.restaurante
+        partes = []
+        if tipo in (None, "recoger") and r.get("tiempo_recoger"):
+            partes.append(f"Para recoger en el local: {r['tiempo_recoger']}.")
+        if tipo in (None, "domicilio") and r.get("servicio_domicilio"):
+            partes.append(f"A domicilio: {r['tiempo_entrega']}.")
+        return " ".join(partes) or "No hay un tiempo definido: no des ninguna cifra."
+
+    def validar_programado(self, pedido: dict, cuando: datetime) -> dict:
+        """¿Se puede dejar este pedido para esa hora? {ok, aviso}. Solo si permite_programar."""
+        return {"ok": False, "aviso": "Este local no admite pedidos programados."}
+
+    def _t_recoger(self) -> str | None:
+        return self.restaurante.get("tiempo_recoger")
+
+    def _t_entrega(self) -> str:
+        return self.restaurante["tiempo_entrega"]
 
     def enviar_pedido(self, pedido: dict) -> dict | None:
         """Entrega el pedido confirmado a un sistema externo. None = no hay (se queda en el PDF y el email)."""
@@ -556,7 +578,7 @@ class Carta:
             lineas.append("El local está CERRADO ahora" + (f". Abre {prox}." if prox else "."))
 
         if r.get("servicio_domicilio"):
-            dom = f"Domicilio: tiempo estimado {r['tiempo_entrega']}"
+            dom = f"Domicilio: tiempo estimado {self._t_entrega()}"
             if self.recargo_domicilio:
                 dom += f", recargo de {_euros(self.recargo_domicilio)}"
             if r.get("pedido_minimo_domicilio"):
@@ -564,8 +586,8 @@ class Carta:
             lineas.append(dom + ".")
         else:
             lineas.append("No hay servicio a domicilio.")
-        if r.get("tiempo_recoger"):
-            lineas.append(f"Recoger en el local: tiempo estimado {r['tiempo_recoger']}.")
+        if self._t_recoger():
+            lineas.append(f"Recoger en el local: tiempo estimado {self._t_recoger()}.")
         else:
             lineas.append("Recoger en el local: no hay un tiempo definido, no des ninguna cifra.")
         return "\n".join(lineas)
@@ -756,6 +778,7 @@ class Carta:
                             "direccion": {"type": "string", "description": "A domicilio: la dirección que ha dicho el cliente. El recargo y el "
                                                                            "pedido mínimo dependen de la zona, así que pásala siempre."},
                             "codigo_postal": {"type": "string", "description": "Solo si el cliente lo ha dicho o la herramienta lo pide"},
+                            **self._props_programado(),
                         },
                         "required": [],
                     },
@@ -782,6 +805,7 @@ class Carta:
                             "paga_con": {"type": "number", "description": "Solo si paga en efectivo: importe del billete con el que pagará, para llevar cambio."},
                             "codigo_postal": {"type": "string", "description": "Solo si el cliente lo ha dicho o la herramienta lo pide."},
                             "telefono": {"type": "string", "description": "Solo si la herramienta pide el teléfono: el que dicte el cliente."},
+                            **self._props_programado(),
                         },
                         "required": ["tipo_pedido", "nombre_cliente"],
                     },
@@ -801,6 +825,18 @@ class Carta:
                     },
                 },
             })
+        if self.tiempo_en_vivo:
+            tools.append({
+                "type": "function",
+                "function": {
+                    "name": "tiempo_estimado",
+                    "description": "Cuánto tarda AHORA un pedido (con la cola real de cocina): para recoger y a domicilio. "
+                                   "Úsala siempre que vayas a decir cuánto tarda o cuándo estará listo. No inventes tiempos.",
+                    "parameters": {"type": "object", "properties": {
+                        "tipo_pedido": {"type": "string", "enum": ["domicilio", "recoger"],
+                                        "description": "Opcional: si ya se sabe, solo ese tipo"}}, "required": []},
+                },
+            })
         if transferencia:
             tools.append({
                 "type": "function",
@@ -816,6 +852,16 @@ class Carta:
                 },
             })
         return tools
+
+    def _props_programado(self) -> dict:
+        if not self.permite_programar:
+            return {}
+        return {
+            "hora": {"type": "string", "description": "Solo si el cliente quiere el pedido para una hora concreta (no para ya): "
+                                                      "hora en formato 24 h HH:MM, ej: 21:30. En confirmar_pedido, la misma que en ver_pedido."},
+            "dia": {"type": "string", "description": "Con hora: hoy, mañana, pasado mañana, un día de la semana (viernes) o una fecha "
+                                                     "AAAA-MM-DD. Si no se dice, hoy."},
+        }
 
     def tools_para_gemini(self) -> list[dict]:
         """Formato Gemini API (usado por agent_live.py)."""
@@ -908,6 +954,9 @@ class Carta:
             return self.consultar_extras(args.get("categoria", ""))
         elif nombre_tool == "info_local":
             return self.info_local()
+        elif nombre_tool == "tiempo_estimado":
+            tipo = args.get("tipo_pedido")
+            return self.tiempo_estimado(tipo if tipo in ("domicilio", "recoger") else None)
         else:
             return f"Tool desconocida: {nombre_tool}"
 
@@ -980,6 +1029,14 @@ def descripcion_item(item: dict) -> str:
     if item.get("sin"):
         texto += ", sin: " + ", ".join(item["sin"])
     return texto
+
+
+def texto_cuando(cuando: datetime, ahora: datetime) -> str:
+    """'hoy a las 21:30', 'mañana a las 13:00', 'el viernes 4 a las 21:00' (para decirlo en voz alta)."""
+    delta = (cuando.date() - ahora.date()).days
+    dia = ("hoy" if delta == 0 else "mañana" if delta == 1
+           else f"el {['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'][cuando.weekday()]} {cuando.day}")
+    return f"{dia} a las {cuando.strftime('%H:%M')}"
 
 
 def _precio_a_float(precio_str: str) -> float:

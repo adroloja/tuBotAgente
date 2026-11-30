@@ -20,6 +20,16 @@ def _eur(importe: float) -> str:
     return f"{importe:.2f}".replace(".", ",") + "€"
 
 
+def _texto_programado(datos: dict) -> str:
+    """'martes 01/12/2026 a las 21:00' (el pedido es para esa hora, no para ya)."""
+    try:
+        d = datetime.fromisoformat(datos["programado"])
+    except (KeyError, TypeError, ValueError):
+        return str(datos.get("programado"))
+    dia = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"][d.weekday()]
+    return f"{dia} {d.strftime('%d/%m/%Y')} a las {d.strftime('%H:%M')}"
+
+
 def _texto_pago(datos: dict) -> str:
     pago = (datos.get("forma_pago") or "—").capitalize()
     if datos.get("paga_con"):
@@ -85,6 +95,11 @@ def generar_pdf_pedido(datos: dict, nombre_restaurante: str) -> str:
 
     pdf.cell(50, 7, "Tipo:")
     pdf.cell(0, 7, _t(tipo), new_x="LMARGIN", new_y="NEXT")
+    if datos.get("programado"):
+        pdf.set_font(fuente, "B", 11)
+        pdf.cell(50, 7, "PROGRAMADO PARA:")
+        pdf.cell(0, 7, _t(_texto_programado(datos)), new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font(fuente, "", 11)
     pdf.cell(50, 7, "Cliente:")
     pdf.cell(0, 7, _t(cliente), new_x="LMARGIN", new_y="NEXT")
     if datos.get("telefono"):
@@ -178,6 +193,8 @@ def enviar_email_pedido(ruta_pdf: str, datos: dict, nombre_restaurante: str):
     tipo = datos.get("tipo_pedido", "—")
 
     asunto = f"Nuevo pedido {nombre_restaurante} — {cliente} ({tipo}) — {ahora}"
+    if datos.get("programado"):
+        asunto = f"PROGRAMADO {_texto_programado(datos)} — " + asunto
 
     items = datos.get("items", [])
     cuerpo_items = "\n".join(
@@ -195,6 +212,8 @@ def enviar_email_pedido(ruta_pdf: str, datos: dict, nombre_restaurante: str):
     if datos.get("telefono"):
         cuerpo += f"Teléfono: {datos['telefono']}\n"
     cuerpo += f"Tipo: {tipo}\n"
+    if datos.get("programado"):
+        cuerpo += f"PROGRAMADO PARA: {_texto_programado(datos)}\n"
     if datos.get("tipo_pedido") == "domicilio":
         cuerpo += f"Dirección: {datos.get('direccion', '—')}\n"
         cuerpo += f"Pago: {_texto_pago(datos)}\n"

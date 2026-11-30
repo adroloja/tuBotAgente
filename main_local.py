@@ -24,6 +24,8 @@ def _imprimir_resumen(datos: dict, nombre_restaurante: str):
     print(f"{'=' * 50}{Style.RESET_ALL}")
     print(f"  Cliente:    {datos.get('nombre_cliente', '—')}")
     print(f"  Tipo:       {datos.get('tipo_pedido', '—')}")
+    if datos.get("programado"):
+        print(f"  PROGRAMADO: {datos['programado'].replace('T', ' ')}")
     if datos.get("tipo_pedido") == "domicilio":
         print(f"  Dirección:  {datos.get('direccion', '—')}")
         pago = (datos.get("forma_pago") or "—") + (f" (paga con {datos['paga_con']:.2f}€)" if datos.get("paga_con") else "")
