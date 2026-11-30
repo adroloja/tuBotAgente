@@ -446,3 +446,12 @@ def test_misma_pizza_con_distinta_masa_son_lineas_distintas(agente):
     agente._agregar({"nombre": "Margarita", "talla": "mediana", "masa": "fina"})
     agente._agregar({"nombre": "Margarita", "talla": "mediana"})
     assert [(i["masa"], i["cantidad"]) for i in agente.carrito] == [(None, 2), ("fina", 1)]
+
+
+def test_tipo_recoger_con_solo_local(agente):
+    decir(agente, "una margarita", "me llamo Adrián", "local")
+    agente._agregar({"nombre": "Margarita", "talla": "mediana"})
+    agente._ejecutar_tool("ver_pedido", {"tipo_pedido": "recoger"})
+    decir(agente, "sí")
+    res = agente._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián"})
+    assert res.startswith("Pedido registrado")

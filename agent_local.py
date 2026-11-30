@@ -111,8 +111,8 @@ def _sin_acentos(texto: str) -> str:
 
 # Lo que tiene que haber dicho el cliente para que el modelo pueda marcar cada tipo de pedido.
 # "para llevar" en España es recoger en el local, no domicilio.
-_RE_RECOGER = re.compile(r"recog|recojo|paso a por|paso por|voy a por|voy a buscar|en el local|para llevar|lo busco")
-_RE_DOMICILIO = re.compile(r"domicilio|a casa|en casa|envi|traer|traig|repart|direccion|calle|avenida|plaza|vivo")
+_RE_RECOGER = re.compile(r"recog|recojo|paso a por|paso por|voy a por|voy a buscar|en el local|\blocal\b|\btienda\b|para llevar|lo busco")
+_RE_DOMICILIO = re.compile(r"domicilio|a casa|en casa|\bcasa\b|envi|traer|traig|repart|direccion|calle|avenida|plaza|vivo")
 # Solo palabras que de verdad cambian el pedido o frenan la confirmación ("no" suelto se mira aparte, al inicio de frase)
 _RE_CORRECCION = re.compile(r"\b(?:pero|quit\w+|cambi\w+|anad\w+|ponme|mejor|espera\w*|un momento|aguanta|falta\w*|"
                            r"tambien|ademas|equivoc\w*)\b")
