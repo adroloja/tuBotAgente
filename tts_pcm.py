@@ -220,10 +220,67 @@ _RE_DECIMAL = re.compile(r"(?<![\d.,])(\d{1,4})[.,](\d{1,2})(?![\d.,])")
 _RE_XXL = re.compile(r"\bxxl\b", re.IGNORECASE)
 
 
+# Horas: '19:00' → 'siete de la tarde'. El TTS las leía "diecinueve cero cero" o directamente mal.
+_RE_HORA = re.compile(r"(?<![\d:.,])((?:(?:a|de|desde|hasta|hacia|sobre)\s+)?las?\s+|(?:a|de|desde|hasta)\s+)?"
+                      r"([01]?\d|2[0-3]):([0-5]\d)(?![\d:])(?:\s*(?:horas|hs?)\b\.?)?", re.IGNORECASE)
+
+
+def _franja(h: int, m: int) -> str:
+    """Parte del día para desambiguar las 12 horas: 7 de la tarde, 7 de la mañana..."""
+    if h == 0:
+        return "de la noche"
+    if h < 6:
+        return "de la madrugada"
+    if h < 12:
+        return "de la mañana"
+    if h == 12:
+        return "del mediodía"
+    return "de la tarde" if h < 21 else "de la noche"
+
+
+def hora_a_palabras(h: int, m: int, prefijo: str | None = None) -> str:
+    """(19, 30, 'a las') → 'a las siete y media de la tarde'; (13, 0, 'las') → 'la una de la tarde'.
+    Con 'menos' cuando faltan 15 minutos o menos: 19:45 → 'las ocho menos cuarto de la tarde'."""
+    h_dicha, franja_h = h, h
+    if m >= 45:                      # 'menos cuarto' se dice respecto a la hora siguiente
+        h_dicha = franja_h = (h + 1) % 24
+    h12 = h_dicha % 12 or 12
+    palabra = "una" if h12 == 1 else _palabras(h12)
+    if m == 0:
+        minutos = ""
+    elif m == 15:
+        minutos = " y cuarto"
+    elif m == 30:
+        minutos = " y media"
+    elif m == 45:
+        minutos = " menos cuarto"
+    elif m == 50:
+        minutos = " menos diez"
+    elif m == 55:
+        minutos = " menos cinco"
+    else:
+        minutos = f" y {_palabras(m)}"
+    if m == 0 and h12 == 12 and h in (0, 12):
+        franja = "de la noche" if h == 0 else "del mediodía"
+    else:
+        franja = _franja(franja_h, m)
+    cuerpo = f"{palabra}{minutos} {franja}"
+    if prefijo is None:
+        return cuerpo
+    prep = prefijo.lower().split()[0]
+    prep = "" if prep in ("la", "las") else prep + " "     # 'a las', 'de las', 'hasta las'... (o solo 'las')
+    return f"{prep}{'la' if h12 == 1 else 'las'} {cuerpo}"
+
+
+def _hora_en_voz(m: re.Match) -> str:
+    return hora_a_palabras(int(m.group(2)), int(m.group(3)), m.group(1).strip() if m.group(1) else None)
+
+
 def normalizar_precios_para_voz(texto: str) -> str:
     """'6,50€' → 'seis euros con cincuenta'; '12,00 euros' → 'doce euros'; '6,50' → 'seis con cincuenta'.
-    También deletrea las siglas de talla: 'XXL' → 'equis equis ele'."""
+    '19:30' → 'siete y media de la tarde'. También deletrea las siglas de talla: 'XXL' → 'equis equis ele'."""
     texto = _RE_XXL.sub("equis equis ele", texto)
+    texto = _RE_HORA.sub(_hora_en_voz, texto)
     texto = _RE_PRECIO.sub(lambda m: _precio_a_palabras(int(m.group(1)), _decimales(m.group(2) or "0")), texto)
 
     def decimal(m):

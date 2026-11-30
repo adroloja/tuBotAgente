@@ -97,7 +97,8 @@ async def hablar(texto: str, voz: str = "es-ES-ElviraNeural"):
         ruta_tmp = tmp.name
 
     try:
-        comunicar = edge_tts.Communicate(texto_limpio, voz)
+        import tts_pcm
+        comunicar = edge_tts.Communicate(tts_pcm.normalizar_precios_para_voz(texto_limpio), voz)
         await comunicar.save(ruta_tmp)
         await _reproducir(ruta_tmp)
     finally:
