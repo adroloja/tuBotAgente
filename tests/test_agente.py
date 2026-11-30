@@ -418,7 +418,7 @@ def test_saludo_fijo_no_llama_al_modelo(agente, monkeypatch):
     saludo = agente.saludo_inicial()
     assert saludo in agente.saludos_fijos() and saludo.startswith("Buenas noches")   # el agente de prueba vive a las 21:00
     assert "asistente virtual" in saludo and agente.historial == [{"role": "assistant", "content": saludo}]
-    assert len(set(agente.saludos_fijos())) == 3
+    assert len(set(agente.saludos_fijos()[:3])) == 3   # + 3 de local cerrado (si la carta tiene horario)
 
 
 def test_agregar_plato_dicho_sin_seccion(tmp_path):

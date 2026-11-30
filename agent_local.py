@@ -432,10 +432,10 @@ class AgenteLocal:
         s = self._system_prompt
         if solo_programado:
             s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO, pero puedes dejar pedidos PROGRAMADOS para cuando esté abierto. "
-                  "Díselo al cliente al empezar, indica cuándo abrimos (mira info_local) y pregúntale para qué día y hora lo quiere. "
+                  "El saludo ya se lo ha dicho: no lo repitas. Si quiere pedir, pregúntale para qué día y hora lo quiere (cuándo abrimos: mira info_local). "
                   "No se puede pedir para ya: ver_pedido y confirmar_pedido necesitan hora y dia.")
         elif cerrado:
-            s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO. Díselo al cliente con amabilidad, indica cuándo abrimos "
+            s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO y el saludo ya se lo ha dicho (no lo repitas salvo que intente pedir). Puedes informar de la carta, precios y horarios; si no necesita nada más, despídete con amabilidad e invítale a llamar cuando abramos. "
                   "(mira info_local) y NO tomes ningún pedido aunque insista: no tienes herramientas para apuntarlo.")
         return s
 
@@ -1026,7 +1026,14 @@ class AgenteLocal:
             return "Perdona, ¿me lo repites?"
 
     def saludo_inicial(self) -> str:
-        fallback = self._saludo_plantilla(_saludo_horario(self._carta._ahora()))
+        ahora = self._carta._ahora()
+        fallback = self._saludo_plantilla(_saludo_horario(ahora))
+        if self._carta.esta_abierto(ahora) is False:
+            # Cerrado: el saludo ya lo dice (frase fija, sin modelo) para no dejar empezar un pedido que no se puede tomar
+            self.metricas_saludo_s = 0.0
+            saludo = self._con_aviso(self._saludo_cerrado(_saludo_horario(ahora), ahora))
+            self.historial.append({"role": "assistant", "content": saludo})
+            return saludo
         if config.SALUDO_FIJO:   # sin pasar por el modelo: contesta al instante y su audio puede estar ya sintetizado
             self.metricas_saludo_s = 0.0
             saludo = self._con_aviso(fallback)
@@ -1058,9 +1065,26 @@ class AgenteLocal:
         return (f"{saludo_hora}, {self._carta.restaurante['nombre']}, le atiende {self._carta.agente['nombre']}, "
                 "su asistente virtual. ¿En qué puedo ayudarle?")
 
+    def _saludo_cerrado(self, saludo_hora: str, ahora) -> str:
+        """Saludo con el local cerrado: lo dice de entrada, con la próxima apertura y qué se puede hacer."""
+        c = self._carta
+        prox = c._proxima_apertura(ahora) if c._horario else None
+        cabecera = f"{saludo_hora}, {c.restaurante['nombre']}, le atiende {c.agente['nombre']}, su asistente virtual."
+        if c.permite_programar:
+            return (f"{cabecera} En este momento estamos cerrados y no puedo preparar pedidos para ahora"
+                    + (f", pero abrimos {prox}" if prox else ", pero")
+                    + " y puedo dejarle un pedido programado para cuando nos venga bien. ¿Quiere que le tome uno?")
+        return (f"{cabecera} En este momento estamos cerrados y no puedo tomar pedidos" + (f"; abrimos {prox}" if prox else "")
+                + ". Si lo desea, le informo de la carta y los horarios. ¿Necesita algo?")
+
     def saludos_fijos(self) -> list[str]:
-        """Los saludos que puede decir saludo_inicial con SALUDO_FIJO (uno por franja horaria), para sintetizarlos antes."""
-        return [self._con_aviso(self._saludo_plantilla(s)) for s in _SALUDOS_HORARIO]
+        """Los saludos que puede decir saludo_inicial con SALUDO_FIJO (uno por franja horaria), para sintetizarlos antes.
+        Con horario conocido añade también los de local cerrado (con la próxima apertura de ahora)."""
+        frases = [self._con_aviso(self._saludo_plantilla(s)) for s in _SALUDOS_HORARIO]
+        if self._carta._horario:
+            ahora = self._carta._ahora()
+            frases += [self._con_aviso(self._saludo_cerrado(s, ahora)) for s in _SALUDOS_HORARIO]
+        return frases
 
     @staticmethod
     def _con_asistente(saludo: str) -> str:

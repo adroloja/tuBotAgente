@@ -496,3 +496,29 @@ def test_local_cerrado_solo_admite_pedidos_programados(cliente, carta_saas, monk
     r = a._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián", "hora": "13:00", "dia": "hoy"})
     assert r.startswith("Pedido registrado"), r
     assert cliente.pedidos[0][0]["scheduledFor"] == "2026-10-05T13:00:00"
+
+
+# ── Saludo con el local cerrado ──
+
+def _cerrado(carta_saas, monkeypatch):
+    monkeypatch.setattr(carta_saas, "_ahora", lambda: datetime(2026, 10, 5, 5, 0, tzinfo=ZoneInfo("Europe/Madrid")))
+
+
+def test_saludo_cerrado_ofrece_programar(carta_saas, monkeypatch):
+    _cerrado(carta_saas, monkeypatch)
+    a = AgenteLocal(carta_saas)
+    saludo = a.saludo_inicial()
+    assert "cerrados" in saludo and "programado" in saludo and "asistente virtual" in saludo
+    assert "abrimos hoy a las 12:00" in saludo
+    assert a.historial[-1]["content"] == saludo
+    assert any("cerrados" in f for f in a.saludos_fijos())
+
+
+def test_saludo_abierto_sigue_igual(agente_saas):
+    assert "cerrados" not in agente_saas.saludo_inicial()
+
+
+def test_saludo_cerrado_con_carta_json_solo_informa(carta, monkeypatch):
+    monkeypatch.setattr(carta, "esta_abierto", lambda ahora=None: False)
+    saludo = AgenteLocal(carta).saludo_inicial()
+    assert "cerrados" in saludo and "no puedo tomar pedidos" in saludo and "programado" not in saludo
