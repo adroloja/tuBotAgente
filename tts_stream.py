@@ -11,6 +11,8 @@ Motores (config.TTS_MOTOR / --tts):
   cosyvoice2  CosyVoice2-0.5B (WSL, GPU), streaming nativo. Sin español oficial: se prueba por si acaso
   xtts        XTTS-v2 (WSL, GPU), streaming nativo, clona voz. Licencia CPML: solo no comercial
   pocket      Kyutai Pocket TTS (WSL, 100M), streaming nativo, pensado para CPU
+  cartesia    Cartesia Sonic (nube, de pago) con la voz clonada CARTESIA_VOICE_ID. Normalmente como respaldo
+              (TTS_RESPALDO=cartesia, ver nube.py), no como motor principal
 
 Los de WSL son servidores HTTP (servers/tts_server.py, un entorno por motor) con un único protocolo:
   POST /tts/stream  {"text": "...", "lang": "es"}  → PCM int16 mono en chunked; cabecera X-Sample-Rate
@@ -207,6 +209,9 @@ async def stream_pcm(texto: str, motor: str | None = None, voz: str | None = Non
         origen = _stream_kokoro(texto)
     elif motor in REMOTOS:
         origen = _stream_remoto(texto, motor)
+    elif motor == "cartesia":
+        import nube
+        origen = nube.stream_cartesia(texto, _cliente())
     else:
         raise ValueError(f"motor de TTS desconocido: {motor}")
     # Los motores que clonan (sobre todo Qwen3-TTS 0.6B) a veces no emiten el fin de audio y siguen generando

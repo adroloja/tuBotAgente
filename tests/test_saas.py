@@ -522,3 +522,60 @@ def test_saludo_cerrado_con_carta_json_solo_informa(carta, monkeypatch):
     monkeypatch.setattr(carta, "esta_abierto", lambda ahora=None: False)
     saludo = AgenteLocal(carta).saludo_inicial()
     assert "cerrados" in saludo and "no puedo tomar pedidos" in saludo and "programado" not in saludo
+
+
+# ── Quitar y añadir ingredientes ──
+
+def _quitables(cliente, carta_saas, cebolla=True, bacon=False):
+    """La Barbacoa con la cebolla quitable y el bacon no (el backend ya distingue optional)."""
+    ings = cliente.menu_["sections"][0]["products"][0]["ingredients"]
+    ings[0]["optional"], ings[1]["optional"] = cebolla, bacon
+    carta_saas.refrescar(forzar=True)
+
+
+def test_no_deja_quitar_un_ingrediente_fijo(cliente, carta_saas):
+    _quitables(cliente, carta_saas)
+    item, error = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "sin": ["bacon"]})
+    assert item is None and "no se puede pedir sin bacon" in error and "Cebolla" in error
+    item, error = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "sin": ["cebolla"]})
+    assert error is None and item["sin"] == ["cebolla"]
+
+
+def test_si_el_backend_no_distingue_quitables_se_puede_quitar_todo(carta_saas):
+    item, error = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "sin": ["bacon"]})
+    assert error is None
+
+
+def test_quitable_que_pasa_a_fijo_antes_de_confirmar(cliente, carta_saas):
+    _quitables(cliente, carta_saas, bacon=True)
+    item, _ = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "sin": ["bacon"]})
+    _quitables(cliente, carta_saas, bacon=False)
+    _, problemas = carta_saas.construir_pedido({"tipo_pedido": "recoger", "nombre_cliente": "A", "items": [item]})
+    assert any("sin bacon" in p for p in problemas)
+
+
+def test_extra_agotado_no_se_anade(carta_saas):
+    item, error = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "extras": ["extra de bacon"]})
+    assert item is None
+
+
+def test_extras_por_producto_y_no_por_seccion(cliente, carta_saas):
+    pizzas = cliente.menu_["sections"][0]["products"]
+    pizzas[1] = {"id": 17, "name": "Margarita", "available": True, "basePrice": 8.0, "ingredients": [], "sizes": [],
+                 "modifierGroups": [{"id": 3, "name": "Extras", "minSelect": 0, "maxSelect": 3, "required": False,
+                                     "options": [{"id": 25, "name": "Extra de queso", "price": 2.0, "available": True},
+                                                 {"id": 26, "name": "Extra de piña", "price": 1.0, "available": True}]}]}
+    carta_saas.refrescar(forzar=True)
+    item, error = carta_saas.resolver_item({"nombre": "Barbacoa", "talla": "individual", "extras": ["extra de piña"]})
+    assert item is None and "Extras de Barbacoa: Extra de queso" in error   # la piña es de la Margarita
+    item, error = carta_saas.resolver_item({"nombre": "Margarita", "extras": ["extra de queso"]})
+    assert error is None and item["extras"][0]["precio"] == saas._precio(2.0)   # el de la Margarita, no el de la Barbacoa
+
+
+def test_el_saas_rechaza_un_ingrediente_que_ya_no_se_puede_quitar(cliente, agente_saas):
+    cliente.total_real = 9.5
+    _pedir(agente_saas, sin=["bacon"])
+    cliente.fallo_crear = ErrorSaaS("rechazado", "No se puede quitar bacon de 'Barbacoa'", "INGREDIENT_NOT_REMOVABLE")
+    r = agente_saas._registrar_pedido({"tipo_pedido": "recoger", "nombre_cliente": "Adrián"})
+    assert r.startswith("ERROR: pedido NO registrado") and "No se puede quitar bacon" in r and "sin ese cambio" in r
+    assert agente_saas.pedido_confirmado is None

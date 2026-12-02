@@ -190,11 +190,21 @@ def resumen() -> str:
         tts += f" ({config.PIPER_VOICE}, hablante {config.PIPER_SPEAKER_ID})"
     elif tts == "kokoro":
         tts += f" ({config.KOKORO_VOICE})"
+    elif tts == "cartesia":
+        tts += f" (nube, voz {config.CARTESIA_VOICE_ID[:8]}...)"
     elif tts not in ("edge", "chatterbox"):
         ref = config.TTS_REF_WAV
         tts += f" (WSL, voz clonada de {os.path.relpath(ref, _DIR) if os.path.isabs(ref) else ref})"
     stt = config.STT_MOTOR + " (" + describir_stt() + ")"
-    return f"  STT: {stt}\n  LLM: {llm.descripcion()}\n  TTS: {tts}"
+    texto = f"  STT: {stt}\n  LLM: {llm.descripcion()}\n  TTS: {tts}"
+    import nube
+    respaldo = [n for n, si in (("STT Deepgram", nube.stt_disponible() and config.STT_MOTOR != "deepgram"),
+                                ("TTS Cartesia", nube.tts_disponible() and config.TTS_MOTOR != "cartesia")) if si]
+    if respaldo:
+        limite = config.RESPALDO_MAX_LLAMADAS_LOCALES
+        cuando = f"y desde la llamada {limite + 1}.ª a la vez" if limite else "sin límite de llamadas locales"
+        texto += f"\n  Respaldo en la nube: {' + '.join(respaldo)} (si el local falla o tarda, {cuando})"
+    return texto
 
 
 def precalentar(imprimir=print):
@@ -239,7 +249,7 @@ def precalentar(imprimir=print):
     # El TTS va ANTES que el LLM: vLLM-Omni necesita su trozo de VRAM libre al arrancar, mientras que Ollama
     # se adapta a lo que quede (reparte entre las dos gráficas o baja capas a CPU). Al revés, el TTS da OOM.
     # También con el LLM en la nube: el modelo local puede seguir en VRAM por OLLAMA_KEEP_ALIVE de otra ejecución.
-    if config.TTS_MOTOR not in ("edge", "piper", "kokoro"):
+    if config.TTS_MOTOR not in ("edge", "piper", "kokoro", "cartesia"):
         _descargar_ollama_local(imprimir)
 
     if config.TTS_MOTOR != "edge":
@@ -284,6 +294,8 @@ def describir_stt() -> str:
         return f"{config.PARAKEET_MODEL}, {config.PARAKEET_QUANT or 'fp32'}, {donde}"
     if m == "qwen3asr":
         return f"{config.QWEN3ASR_MODEL}, {config.QWEN3ASR_URL}"
+    if m == "deepgram":
+        return f"{config.DEEPGRAM_MODEL}, nube"
     return f"{config.WHISPER_MODEL}, {config.WHISPER_DEVICE}"
 
 
@@ -412,7 +424,7 @@ def mantener_caliente(imprimir=print):
                     imprimir(f"[keepalive] el LLM tardó {t:.1f}s (estaba frío); ya está caliente")
             except Exception as exc:
                 imprimir(f"[keepalive] LLM sin respuesta ({type(exc).__name__}: {str(exc)[:100]})")
-            if config.TTS_MOTOR != "edge":
+            if config.TTS_MOTOR not in ("edge", "cartesia"):   # los de la nube no se enfrían (y se pagan por carácter)
                 import tts_stream
                 try:
                     loop.run_until_complete(tts_stream.ping(config.TTS_MOTOR))

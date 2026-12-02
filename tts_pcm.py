@@ -30,41 +30,83 @@ def tts_stream_remoto() -> bool:
     return config.TTS_MOTOR not in ("edge", "piper", "kokoro", "chatterbox")
 
 
-async def sintetizar_pcm_8k_stream(texto: str, voz: str = "es-ES-ElviraNeural"):
-    """Trozos de audio int16 a 8 kHz según los produce el motor (config.TTS_MOTOR). Si el motor falla antes de dar
-    audio se cae a Edge-TTS para que la llamada nunca se quede muda. Métricas en tts_stream.ultimas_metricas."""
+class SinAudioATiempo(Exception):
+    """El motor local no dio el primer audio en TTS_RESPALDO_ESPERA_S (servidor saturado)."""
+
+
+async def _trozos_8k(texto: str, motor: str, voz: str, espera_s: float):
+    """PCM a 8 kHz de un motor. Con espera_s > 0, si el primer trozo no llega a tiempo se corta y lanza SinAudioATiempo."""
     import tts_stream
+    rem = None
+    async with contextlib.aclosing(tts_stream.stream_pcm(texto, motor=motor, voz=voz)) as gen:
+        it = gen.__aiter__()
+        while True:
+            try:
+                if rem is None and espera_s > 0:
+                    async with asyncio.timeout(espera_s):   # mismo task: el generador se cierra limpio al vencer
+                        pcm, sr = await it.__anext__()
+                else:
+                    pcm, sr = await it.__anext__()
+            except StopAsyncIteration:
+                break
+            except TimeoutError:
+                raise SinAudioATiempo(f"{motor} sin audio tras {espera_s:.1f}s") from None
+            if rem is None:
+                rem = tts_stream.RemuestreadorStream(sr, 8000)
+            out = rem.procesar(pcm)
+            if len(out):
+                yield out
+    if rem is not None:
+        cola = rem.terminar()
+        if len(cola):
+            yield cola
+
+
+async def sintetizar_pcm_8k_stream(texto: str, voz: str = "es-ES-ElviraNeural"):
+    """Trozos de audio int16 a 8 kHz según los produce el motor (config.TTS_MOTOR). Si el motor falla o, con
+    TTS_RESPALDO=cartesia, tarda más de TTS_RESPALDO_ESPERA_S en dar audio, pasa a Cartesia (misma voz clonada) el
+    resto de la llamada; si eso tampoco da audio, Edge-TTS, para que la llamada nunca se quede muda.
+    Métricas en tts_stream.ultimas_metricas."""
+    import nube
     limpio = limpiar_texto_para_voz(texto)
     if not limpio:
         return
     global _aviso_fallback_mostrado, ultima_sintesis_ok
     ultima_sintesis_ok = False
     hubo_audio = False
-    try:
-        rem = None
-        async with contextlib.aclosing(tts_stream.stream_pcm(normalizar_precios_para_voz(limpio), voz=voz)) as gen:
-            async for pcm, sr in gen:
-                if rem is None:
-                    rem = tts_stream.RemuestreadorStream(sr, 8000)
-                out = rem.procesar(pcm)
-                if len(out):
+    llamada = nube.llamada_actual()
+    respaldo = nube.tts_disponible()
+    motor = "cartesia" if (llamada and llamada.tts_nube and respaldo) else config.TTS_MOTOR
+    motores = [motor] + (["cartesia"] if respaldo and motor != "cartesia" else [])
+    normalizado = normalizar_precios_para_voz(limpio)
+    for i, m in enumerate(motores):
+        hay_siguiente = i + 1 < len(motores)
+        try:
+            espera = config.TTS_RESPALDO_ESPERA_S if hay_siguiente else 0.0
+            async with contextlib.aclosing(_trozos_8k(normalizado, m, voz, espera)) as trozos:
+                async for out in trozos:
                     hubo_audio = True
                     yield out
-        if rem is not None:
-            cola = rem.terminar()
-            if len(cola):
-                hubo_audio = True
-                yield cola
-        ultima_sintesis_ok = hubo_audio
-    except Exception as exc:
-        if hubo_audio:
-            print(f"[tts] {config.TTS_MOTOR} se cortó a mitad ({type(exc).__name__}: {str(exc)[:150]})")
-            return
-        if not _aviso_fallback_mostrado:
-            print(f"[tts] {config.TTS_MOTOR} falló ({type(exc).__name__}: {str(exc)[:150]}): uso Edge-TTS")
+            if hubo_audio:
+                # Solo se cachea (frases fijas) el audio del motor configurado, no el de un respaldo
+                ultima_sintesis_ok = m == config.TTS_MOTOR
+                return
+            motivo = f"{m} no devolvió audio"
+        except SinAudioATiempo as exc:
+            motivo = str(exc)
+        except Exception as exc:
+            if hubo_audio:
+                print(f"[tts] {m} se cortó a mitad ({type(exc).__name__}: {str(exc)[:150]})")
+                return
+            motivo = f"{m} falló ({type(exc).__name__}: {str(exc)[:150]})"
+        if hay_siguiente:
+            print(f"[tts] {motivo}: paso a Cartesia" + (" el resto de la llamada" if llamada else ""))
+            if llamada:
+                llamada.pasar_a_nube("tts", motivo)
+        elif not _aviso_fallback_mostrado:
+            print(f"[tts] {motivo}: uso Edge-TTS")
             _aviso_fallback_mostrado = True
-    if not hubo_audio:
-        yield await _sintetizar_edge(limpio, voz)
+    yield await _sintetizar_edge(limpio, voz)
 
 
 async def sintetizar_pcm_8k(texto: str, voz: str = "es-ES-ElviraNeural") -> np.ndarray:

@@ -18,6 +18,7 @@ import numpy as np
 from colorama import Fore, Style
 
 import config
+import nube
 import stt
 import vad
 from agent_local import AgenteLocal, es_despedida
@@ -279,6 +280,16 @@ async def atender_llamada_local(ws, carta, colgar, transferir=None) -> None:
     colgar: corutina(call_control_id, account_sid) que cuelga la llamada.
     transferir: corutina(call_control_id, account_sid) -> bool que pasa la llamada a una persona (None = sin transferencia).
     """
+    # Si los motores locales ya están llenos, esta llamada va a la nube (nube.py). Las tareas e hilos que se crean
+    # dentro heredan el estado (ContextVar), así STT y TTS saben de qué llamada son.
+    llamada_nube = nube.empezar_llamada()
+    try:
+        await _atender_llamada_local(ws, carta, colgar, transferir, llamada_nube)
+    finally:
+        nube.terminar_llamada(llamada_nube)
+
+
+async def _atender_llamada_local(ws, carta, colgar, transferir, llamada_nube: nube.EstadoLlamada) -> None:
     await asyncio.to_thread(carta.refrescar)   # carta del SaaS al día al descolgar (red: fuera del bucle de audio)
     agente = AgenteLocal(carta, transferencia=transferir is not None)
     registro = RegistroLlamada()
@@ -303,7 +314,8 @@ async def atender_llamada_local(ws, carta, colgar, transferir=None) -> None:
             t0 = time.time()
             texto = await asyncio.to_thread(stt.transcribir, audio_16k, hotwords, platos)
             r = {"texto": texto, "audio_16k": audio_16k, "proceso_s": time.time() - t0}
-            if config.STT_MOTOR in ("nemotron", "qwen3asr"):   # motores en servidor aparte: GPU vs red
+            # motores en servidor aparte: GPU vs red (no si este turno lo transcribió Deepgram)
+            if config.STT_MOTOR in ("nemotron", "qwen3asr") and llamada_nube.stt_usado == config.STT_MOTOR:
                 import stt_nemotron
                 m = stt_nemotron.ultimas_metricas if config.STT_MOTOR == "nemotron" else stt.ultimas_metricas
                 r["gpu_s"], r["red_s"] = m.get("proceso_s"), m.get("red_s")
@@ -465,6 +477,10 @@ async def atender_llamada_local(ws, carta, colgar, transferir=None) -> None:
         print(f"[voip-local +{time.time() - t_inicio:5.1f}s] {texto}")
         registro.evento(texto)
 
+    if llamada_nube.stt_nube or llamada_nube.tts_nube:
+        en_nube = " y ".join(n for n, si in (("STT (Deepgram)", llamada_nube.stt_nube), ("TTS (Cartesia)", llamada_nube.tts_nube)) if si)
+        log(f"RESPALDO EN LA NUBE: {en_nube} para toda la llamada ({'; '.join(llamada_nube.motivos)})")
+
     async def recibir():
         async for raw in ws.iter_text():
             msg = json.loads(raw)
@@ -606,7 +622,7 @@ async def atender_llamada_local(ws, carta, colgar, transferir=None) -> None:
                 t["stt_rtf"] = r["proceso_s"] / t["stt_audio_s"]
                 if "gpu_s" in r:
                     t["stt_gpu_s"], t["stt_red_s"] = r["gpu_s"], r["red_s"]
-                log(f"STT {r['proceso_s']:.2f}s para {t['stt_audio_s']:.1f}s de audio ({config.STT_MOTOR})"
+                log(f"STT {r['proceso_s']:.2f}s para {t['stt_audio_s']:.1f}s de audio ({llamada_nube.stt_usado or config.STT_MOTOR})"
                     + (f"; anticipado: solo {t['stt_s']:.2f}s de espera" if anticipado else ""))
             except Exception as exc:
                 print(f"{Fore.RED}[voip-local] Error de transcripción: {exc}{Style.RESET_ALL}")
@@ -677,6 +693,8 @@ async def atender_llamada_local(ws, carta, colgar, transferir=None) -> None:
         if estado["agente_termino"] and estado["call_control_id"]:
             await colgar(estado["call_control_id"], estado["account_sid"])
 
+    if llamada_nube.motivos:
+        registro.datos["respaldo_nube"] = llamada_nube.resumen()
     ruta_registro = registro.guardar(resultado, datos)
     if ruta_registro:
         print(f"[voip-local] Registro de la llamada: {ruta_registro}")

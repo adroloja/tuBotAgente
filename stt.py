@@ -1,3 +1,4 @@
+import concurrent.futures
 import re
 import time
 from difflib import SequenceMatcher
@@ -104,9 +105,49 @@ def escuchar(initial_prompt: str = "") -> str | None:
     return texto
 
 
+_pool_local = None   # hilos para esperar al STT local con plazo (respaldo en la nube)
+
+
 def transcribir(audio: np.ndarray, initial_prompt: str = "", platos: list[str] | None = None) -> str | None:
     """Transcribe audio float32 mono a 16 kHz (en [-1, 1]) con el motor de config.STT_MOTOR.
-    Con `platos`, corrige nombres mal oídos."""
+    Con `platos`, corrige nombres mal oídos. Con STT_RESPALDO=deepgram, si el motor local falla o tarda más de
+    STT_RESPALDO_ESPERA_S (o la llamada ya va por la nube), transcribe Deepgram."""
+    import nube
+    llamada = nube.llamada_actual()
+    if config.STT_MOTOR == "deepgram" or (llamada and llamada.stt_nube and nube.stt_disponible()):
+        return _transcribir_nube(audio, platos, llamada)
+    if not nube.stt_disponible():
+        return _transcribir_local(audio, initial_prompt, platos, llamada)
+
+    global _pool_local
+    if _pool_local is None:
+        _pool_local = concurrent.futures.ThreadPoolExecutor(8, thread_name_prefix="stt-local")
+    futuro = _pool_local.submit(_transcribir_local, audio, initial_prompt, platos, llamada)
+    try:
+        return futuro.result(timeout=config.STT_RESPALDO_ESPERA_S or None)
+    except concurrent.futures.TimeoutError:   # el hilo local sigue hasta acabar; lo que dé se ignora
+        motivo = f"{config.STT_MOTOR} tarda más de {config.STT_RESPALDO_ESPERA_S:.1f}s"
+    except Exception as exc:
+        motivo = f"{config.STT_MOTOR} falló ({type(exc).__name__}: {str(exc)[:120]})"
+    print(f"[stt] {motivo}: paso a Deepgram" + (" el resto de la llamada" if llamada else ""))
+    if llamada:
+        llamada.pasar_a_nube("stt", motivo)
+    return _transcribir_nube(audio, platos, llamada)
+
+
+def _transcribir_nube(audio: np.ndarray, platos: list[str] | None, llamada) -> str | None:
+    import nube
+    if llamada:
+        llamada.stt_usado = "deepgram"
+    texto = nube.transcribir_deepgram(audio, contexto_asr or platos)
+    if not texto or _es_alucinacion(texto):
+        return None
+    return corregir_platos(texto, platos or [])
+
+
+def _transcribir_local(audio: np.ndarray, initial_prompt: str, platos: list[str] | None, llamada=None) -> str | None:
+    if llamada:
+        llamada.stt_usado = config.STT_MOTOR
     if config.STT_MOTOR == "nemotron":
         import stt_nemotron
         texto = stt_nemotron.transcribir(audio)

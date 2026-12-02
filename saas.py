@@ -166,7 +166,11 @@ def _producto(p: dict, seccion: str) -> tuple[dict, dict]:
         "sizes": {_sin_acentos(n): s["id"] for n, s in tamanos.items()},
         "ingredientes": {_sin_acentos(i["ingredientName"]): i.get(_CAMPO_ID_INGREDIENTE)
                          for i in p.get("ingredients") or [] if i.get("ingredientName")},
+        # ingredientes de la receta que el local no deja quitar (optional=false en el SaaS)
+        "fijos": {_sin_acentos(i["ingredientName"]) for i in p.get("ingredients") or []
+                  if i.get("ingredientName") and i.get("optional") is False},
         "opciones": {},          # extra (nombre normalizado) → id de opción
+        "precio_opciones": {},   # extra (nombre normalizado) → precio en este producto
         "masas": {},             # masa (nombre normalizado) → id de opción
         "masa_defecto": None,
         "obligatorios": [],      # grupos obligatorios que el agente no sabe elegir
@@ -184,6 +188,7 @@ def _producto(p: dict, seccion: str) -> tuple[dict, dict]:
             meta["obligatorios"].append(g.get("name") or "opción obligatoria")
         for o in opciones:
             meta["opciones"][_sin_acentos(o["name"])] = o["id"]
+            meta["precio_opciones"][_sin_acentos(o["name"])] = _precio(o.get("price") or 0)
             extras.append({"nombre": o["name"].strip(), "precio": _precio(o.get("price") or 0), "categorias": [seccion]})
 
     plato = {
@@ -192,21 +197,38 @@ def _producto(p: dict, seccion: str) -> tuple[dict, dict]:
         "ingredientes": ingredientes,
         "descripcion": (p.get("description") or "").strip(),
         "disponible": bool(p.get("available", True)),
+        "_extras": [e["nombre"] for e in extras],   # extras disponibles en ESTE producto
         "_saas": meta,
     }
     return plato, {"extras": extras, "masas": masas}
+
+
+def _de_la_receta(meta: dict, texto: str) -> str | None:
+    """Ingrediente de la receta (nombre normalizado) al que se refiere el cliente ("sin cebolla"), o None."""
+    clave = _sin_acentos(texto).strip()
+    mejor = max(meta["ingredientes"], key=lambda n: (clave in n or n in clave, SequenceMatcher(None, clave, n).ratio()),
+                default=None)
+    if mejor and (clave in mejor or mejor in clave or SequenceMatcher(None, clave, mejor).ratio() >= 0.8):
+        return mejor
+    return None
 
 
 def a_datos_carta(menu: dict, local: dict, zonas: list[dict]) -> tuple[dict, dict]:
     """(datos para Carta, info propia del SaaS: ciudad, zonas, tipos de pedido por sección)."""
     categorias, extras, tipos_seccion = [], {}, {}
     masas, secciones_masa = [], []
+    # Si ningún ingrediente de la carta se puede quitar, el backend aún no distingue quitables (optional=false en todos):
+    # se deja quitar cualquiera de la receta, como antes
+    distingue_quitables = any(i.get("optional") for sec in menu.get("sections") or []
+                              for p in sec.get("products") or [] for i in p.get("ingredients") or [])
     for sec in menu.get("sections") or []:
         if sec.get("disabled"):
             continue
         platos = []
         for p in sec.get("products") or []:
             plato, aux = _producto(p, sec["name"])
+            if not distingue_quitables:
+                plato["_saas"]["fijos"] = set()
             platos.append(plato)
             for e in aux["extras"]:
                 extras.setdefault((e["nombre"].lower(), sec["name"]), e)
@@ -491,6 +513,29 @@ class CartaSaaS(Carta):
 
     # ── Comanda ──
 
+    def resolver_item(self, item: dict) -> tuple[dict | None, str | None]:
+        """Como en la carta, pero los extras y los "sin" se comprueban contra ESTE producto, no contra su sección."""
+        resuelto, error = super().resolver_item(item)
+        if error:
+            return resuelto, error
+        plato = self._indice[resuelto["nombre"].lower()]
+        meta = plato["_saas"]
+        for e in resuelto["extras"]:
+            clave = _sin_acentos(e["nombre"])
+            if clave not in meta["opciones"]:
+                propios = ", ".join(f"{n} ({meta['precio_opciones'][_sin_acentos(n)]})" for n in plato["_extras"])
+                return None, (f"A {plato['nombre']} no se le puede añadir {e['nombre']} (o ahora no queda). "
+                              + (f"Extras de {plato['nombre']}: {propios}." if propios
+                                 else f"{plato['nombre']} no admite extras."))
+            e["precio"] = meta["precio_opciones"][clave]
+        for s in resuelto["sin"]:
+            if _de_la_receta(meta, s) in meta["fijos"]:
+                quitables = [i for i in plato["ingredientes"] if _sin_acentos(i) not in meta["fijos"]]
+                return None, (f"{plato['nombre']} no se puede pedir sin {s}: el local no lo quita. "
+                              + (f"Se le puede quitar: {', '.join(quitables)}." if quitables
+                                 else "No se le puede quitar ningún ingrediente."))
+        return resuelto, None
+
     def construir_pedido(self, pedido: dict) -> tuple[dict, list[str]]:
         """Pedido confirmado por el agente → (cuerpo para POST /orders, problemas que impiden crearlo)."""
         problemas, lineas, revisar = [], [], []
@@ -520,13 +565,13 @@ class CartaSaaS(Carta):
                     opciones.append(id_extra)
             quitados, notas = [], []
             for s in it.get("sin") or []:
-                clave = _sin_acentos(s).strip()
                 antes = len(quitados)
-                mejor = max(meta["ingredientes"], key=lambda n: (clave in n or n in clave, SequenceMatcher(None, clave, n).ratio()),
-                            default=None)
-                if mejor and (clave in mejor or mejor in clave or SequenceMatcher(None, clave, mejor).ratio() >= 0.8):
-                    if meta["ingredientes"][mejor] is not None:
-                        quitados.append(meta["ingredientes"][mejor])
+                mejor = _de_la_receta(meta, s)
+                if mejor in meta["fijos"]:   # la carta ha cambiado desde que se añadió
+                    problemas.append(f"{it['nombre']} ya no se puede pedir sin {s}")
+                    continue
+                if mejor and meta["ingredientes"][mejor] is not None:
+                    quitados.append(meta["ingredientes"][mejor])
                 if len(quitados) == antes:   # no está en la receta: que cocina lo lea en las notas y una persona lo revise
                     notas.append(f"sin {s}")
                     revisar.append(f"Ingrediente a quitar sin identificar: {s} ({it['nombre']})")
@@ -587,6 +632,10 @@ class CartaSaaS(Carta):
             return self._texto_programado(exc, self._ahora())
         if exc.codigo in ("SECTION_DISABLED", "SECTION_NOT_AVAILABLE_FOR_TYPE"):
             return f"{exc.mensaje}. Díselo al cliente y ofrécele quitarlo del pedido o cambiar de tipo de pedido"
+        if exc.codigo in ("OPTION_NOT_AVAILABLE", "INGREDIENT_NOT_REMOVABLE", "INGREDIENT_NOT_IN_RECIPE"):
+            self.refrescar(forzar=True)   # la carta ha cambiado: que lo siguiente se valide con la nueva
+            return (f"{exc.mensaje}. Díselo al cliente, ofrécele pedirlo sin ese cambio (quita el plato y vuelve a "
+                    "añadirlo) o quitarlo del pedido")
         return f"{exc.mensaje}. Explícaselo al cliente y busca una solución con él"
 
     def enviar_pedido(self, pedido: dict) -> dict | None:

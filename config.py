@@ -103,7 +103,7 @@ SILENCE_DURATION: float = float(_get("SILENCE_DURATION", "2.2"))
 MAX_RECORD_SECONDS: int = int(_get("MAX_RECORD_SECONDS", "30"))
 # "whisper" (faster-whisper, en este proceso) | "nemotron" (servidor aparte en WSL/Linux: servers/nemotron_server.py)
 # | "parakeet" (Parakeet TDT 0.6B v3 con onnx-asr, en este proceso) | "qwen3asr" (servidor aparte: servers/qwen3asr_server.py)
-MOTORES_STT = ("whisper", "nemotron", "parakeet", "qwen3asr")
+MOTORES_STT = ("whisper", "nemotron", "parakeet", "qwen3asr", "deepgram")
 STT_MOTOR: str = _get("STT_MOTOR", "whisper").strip().lower()
 NEMOTRON_URL: str = _get("NEMOTRON_URL", "http://localhost:8201")
 NEMOTRON_LANG: str = _get("NEMOTRON_LANG", "es-ES")
@@ -172,7 +172,7 @@ CHATTERBOX_LANG: str = _get("CHATTERBOX_LANG", "es")
 
 # Motores de TTS seleccionables con --tts (los que no son edge/piper/kokoro corren en WSL, ver tts_stream.py)
 MOTORES_TTS: tuple = ("edge", "piper", "kokoro", "chatterbox", "qwen3", "qwen3l", "cosyvoice3", "cosyvoice2", "xtts", "pocket",
-                       "qwen3v", "qwen3vs", "cosyvoice3v", "cosyvoice2v")
+                       "qwen3v", "qwen3vs", "cosyvoice3v", "cosyvoice2v", "cartesia")
 # Kokoro (ONNX, local): ef_dora/em_alex/em_santa son las voces en español
 KOKORO_VOICE: str = _get("KOKORO_VOICE", "ef_dora")
 KOKORO_DIR: str = _get("KOKORO_DIR", "tts_voces/kokoro")
@@ -196,6 +196,31 @@ TTS_VENVS_DIR: str = _get("TTS_VENVS_DIR", "~")
 TTS_OMNI_DEPLOY: str = _get("TTS_OMNI_DEPLOY", "qwen3_tts_pizzeria.yaml")
 # Gráfica para el servidor de TTS, con la numeración de nvidia-smi (orden PCI). Vacío = la que elija CUDA (la más potente).
 TTS_GPU: str = _get("TTS_GPU", "").strip()
+
+# === RESPALDO EN LA NUBE (nube.py): STT con Deepgram y TTS con Cartesia (misma voz clonada) ===
+# Entra cuando el servidor local no da abasto. Por llamada: si ya hay RESPALDO_MAX_LLAMADAS_LOCALES llamadas con los
+# motores locales, la nueva va entera a la nube (0 = sin límite). Por turno: si el motor local falla o tarda más de
+# *_RESPALDO_ESPERA_S, esa frase va a la nube y el resto de la llamada también (para no alternar de motor).
+# Vacío = sin respaldo (como antes: el TTS cae a Edge-TTS).
+STT_RESPALDO: str = _get("STT_RESPALDO", "").strip().lower()          # "" | "deepgram"
+TTS_RESPALDO: str = _get("TTS_RESPALDO", "").strip().lower()          # "" | "cartesia"
+RESPALDO_MAX_LLAMADAS_LOCALES: int = int(_get("RESPALDO_MAX_LLAMADAS_LOCALES", "0"))
+STT_RESPALDO_ESPERA_S: float = float(_get("STT_RESPALDO_ESPERA_S", "3.0"))   # 0 = esperar siempre al local
+TTS_RESPALDO_ESPERA_S: float = float(_get("TTS_RESPALDO_ESPERA_S", "2.0"))   # hasta el primer audio; 0 = esperar siempre
+DEEPGRAM_API_KEY: str = _get("DEEPGRAM_API_KEY", "").strip()
+DEEPGRAM_URL: str = _get("DEEPGRAM_URL", "https://api.deepgram.com").strip().rstrip("/")
+DEEPGRAM_MODEL: str = _get("DEEPGRAM_MODEL", "nova-3")
+DEEPGRAM_LANG: str = _get("DEEPGRAM_LANG", "es")
+# Nombres de las pizzas como "keyterms" (Nova-3) para que los reconozca mejor
+DEEPGRAM_KEYTERMS: bool = _get("DEEPGRAM_KEYTERMS", "true").strip().lower() in ("1", "true", "yes", "on", "si", "sí")
+CARTESIA_API_KEY: str = _get("CARTESIA_API_KEY", "").strip()
+# Id de la voz clonada en Cartesia: se crea con  py nube.py clonar  (sube TTS_REF_WAV)
+CARTESIA_VOICE_ID: str = _get("CARTESIA_VOICE_ID", "").strip()
+CARTESIA_URL: str = _get("CARTESIA_URL", "https://api.cartesia.ai").strip().rstrip("/")
+CARTESIA_MODEL: str = _get("CARTESIA_MODEL", "sonic-3.6")
+CARTESIA_VERSION: str = _get("CARTESIA_VERSION", "2026-08-14")
+CARTESIA_LANG: str = _get("CARTESIA_LANG", "es")
+CARTESIA_SAMPLE_RATE: int = int(_get("CARTESIA_SAMPLE_RATE", "24000"))
 
 # === REGISTRO DE LLAMADAS ===
 # Un JSON por llamada (transcripción, herramientas, tiempos, resultado). Contiene datos personales: solo local.
@@ -302,6 +327,20 @@ def validar_modo_local():
         raise ValueError(f"STT_MOTOR debe ser uno de {', '.join(MOTORES_STT)}, no '{STT_MOTOR}'")
     if TTS_MOTOR not in MOTORES_TTS:
         raise ValueError(f"TTS_MOTOR debe ser uno de {', '.join(MOTORES_TTS)}, no '{TTS_MOTOR}'")
+    validar_nube()
+
+
+def validar_nube():
+    if STT_RESPALDO not in ("", "deepgram"):
+        raise ValueError(f"STT_RESPALDO debe ser 'deepgram' o vacío, no '{STT_RESPALDO}'")
+    if TTS_RESPALDO not in ("", "cartesia"):
+        raise ValueError(f"TTS_RESPALDO debe ser 'cartesia' o vacío, no '{TTS_RESPALDO}'")
+    if (STT_RESPALDO == "deepgram" or STT_MOTOR == "deepgram") and not DEEPGRAM_API_KEY:
+        raise ValueError("Deepgram necesita DEEPGRAM_API_KEY en .env")
+    if TTS_RESPALDO == "cartesia" or TTS_MOTOR == "cartesia":
+        faltan = [n for n, v in (("CARTESIA_API_KEY", CARTESIA_API_KEY), ("CARTESIA_VOICE_ID", CARTESIA_VOICE_ID)) if not v]
+        if faltan:
+            raise ValueError(f"Cartesia necesita {', '.join(faltan)} en .env (la voz se crea con: py nube.py clonar)")
 
 
 def validar_modo_voip(motor: str = "gemini"):
