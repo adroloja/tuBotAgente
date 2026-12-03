@@ -266,6 +266,8 @@ SAAS_TIMEOUT_S: float = float(_get("SAAS_TIMEOUT_S", "6"))
 SAAS_REFRESCO_S: float = float(_get("SAAS_REFRESCO_S", "10"))
 # Pedidos que no pudieron entregarse (sin conexión) o de los que no se sabe si llegaron: pedidos/saas/{pendientes,dudosos}
 SAAS_PEDIDOS_DIR: str = _get("SAAS_PEDIDOS_DIR", "pedidos/saas")
+# Reservas de mesa: antelación mínima (min) si el SaaS no manda la suya (reservationMinAdvanceMinutes, la configura el dueño)
+RESERVA_ANTELACION_MIN: int = int(_get("RESERVA_ANTELACION_MIN", "30"))
 # El SaaS no guarda cómo se llama el agente ni su voz
 SAAS_AGENTE_NOMBRE: str = _get("SAAS_AGENTE_NOMBRE", "María")
 SAAS_AGENTE_VOZ: str = _get("SAAS_AGENTE_VOZ", "es-ES-ElviraNeural")
@@ -343,15 +345,16 @@ def validar_nube():
             raise ValueError(f"Cartesia necesita {', '.join(faltan)} en .env (la voz se crea con: py nube.py clonar)")
 
 
-def validar_modo_voip(motor: str = "gemini"):
+def validar_modo_voip(motor: str = "gemini", relay: bool = False):
+    """relay: Telnyx llega por el backend del SaaS; aquí solo hace falta la API key para colgar/transferir."""
     missing = []
     if motor == "gemini" and not GEMINI_API_KEY:
         missing.append("GEMINI_API_KEY")
     if not TELNYX_API_KEY:
         missing.append("TELNYX_API_KEY")
-    if not TELNYX_PUBLIC_KEY:
+    if not relay and not TELNYX_PUBLIC_KEY:
         missing.append("TELNYX_PUBLIC_KEY")
-    if not SERVER_PUBLIC_URL:
+    if not relay and not SERVER_PUBLIC_URL:
         missing.append("SERVER_PUBLIC_URL")
     if missing:
         raise ValueError(f"Variables requeridas para modo VoIP no definidas: {', '.join(missing)}")

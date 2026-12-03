@@ -254,8 +254,13 @@ async def ws_conector(ws: WebSocket):
     global _conexion_actual
     host = ws.client.host if ws.client else None
     token = (ws.headers.get("authorization") or "").removeprefix("Bearer ").strip()
-    if not _cola or not _ip_permitida(host) or token != config.CONECTOR_TOKEN:
-        print(f"[conector] conexión rechazada desde {host}")
+    motivo = ("conector desactivado (falta CONECTOR_TOKEN en el .env o el servidor se arrancó con --local)" if not _cola
+              else f"IP fuera de CONECTOR_REDES ({config.CONECTOR_REDES})" if not _ip_permitida(host)
+              else "sin token (¿falta 'token' en ajustes.json?)" if not token
+              else "token distinto al CONECTOR_TOKEN del servidor" if token != config.CONECTOR_TOKEN
+              else None)
+    if motivo:
+        print(f"[conector] conexión rechazada desde {host}: {motivo}")
         await ws.close(code=1008)
         return
     await ws.accept()

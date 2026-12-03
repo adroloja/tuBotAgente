@@ -18,6 +18,7 @@ import config
 
 from audio_telefonia import ulaw_encode, ulaw_decode, resample  # noqa: E402
 from conector import servidor as conector_tpv  # noqa: E402
+import relay_voip  # noqa: E402
 
 
 # ── FastAPI app ─────────────────────────────────────────────────────────────
@@ -218,12 +219,15 @@ async def _colgar_llamada(call_control_id: str, account_sid: str | None = None) 
     return await _probar_telnyx("Colgar", intentos)
 
 
-async def _transferir_llamada(call_control_id: str, account_sid: str | None = None) -> bool:
-    """Pasa la llamada a config.TRANSFER_NUMBER. SIN VERIFICAR con una llamada real: se prueban dos vías y se registra el resultado."""
+async def _transferir_llamada(call_control_id: str, account_sid: str | None = None,
+                              url_texml: str | None = None) -> bool:
+    """Pasa la llamada a config.TRANSFER_NUMBER. SIN VERIFICAR con una llamada real: se prueban dos vías y se registra el resultado.
+    url_texml: TeXML con el <Dial> (por defecto nuestro /transfer; con el relay, el del backend)."""
     intentos = []
-    if account_sid:  # redirige la llamada a un TeXML nuevo (nuestro /transfer), que hace un <Dial>
+    if account_sid:  # redirige la llamada a un TeXML nuevo, que hace un <Dial>
+        url = url_texml or f"{config.SERVER_PUBLIC_URL.rstrip('/')}/transfer"
         intentos.append(("TeXML", f"https://api.telnyx.com/v2/texml/Accounts/{account_sid}/Calls/{call_control_id}",
-                         {"Url": f"{config.SERVER_PUBLIC_URL.rstrip('/')}/transfer", "Method": "POST"}))
+                         {"Url": url, "Method": "POST"}))
     intentos.append(("Call Control", f"https://api.telnyx.com/v2/calls/{call_control_id}/actions/transfer",
                      {"to": config.TRANSFER_NUMBER}))
     return await _probar_telnyx("Transferir", intentos)
@@ -234,6 +238,8 @@ def main():
     parser.add_argument("--carta", default=None, help="Ruta al fichero JSON de carta")
     parser.add_argument("--motor", choices=["local", "gemini"], default=None,
                         help="local = STT+LLM+TTS propios | gemini = Gemini Live (por defecto VOIP_MOTOR del .env)")
+    parser.add_argument("--voip-directo", action="store_true",
+                        help="con --local: Telnyx llama a este servidor (ngrok, SERVER_PUBLIC_URL) en vez de pasar por el SaaS")
     arranque.anadir_argumentos(parser)
     args = parser.parse_args()
 
@@ -246,8 +252,10 @@ def main():
     if config.SAAS_ACTIVO and _motor != "local":
         raise ValueError("--local (SaaS) solo funciona con el motor local; Gemini Live no usa esta carta.")
     _carta = arranque.abrir_carta(ruta)
+    # Con el SaaS, Telnyx llega por el backend (relay_voip.py): no hace falta ngrok ni servidor público
+    relay = config.SAAS_ACTIVO and not args.voip_directo
 
-    config.validar_modo_voip(_motor)
+    config.validar_modo_voip(_motor, relay=relay)
 
     if _motor == "local":
         arranque.aplicar(args)
@@ -256,8 +264,11 @@ def main():
     print(f"Motor: {_motor}")
     if _motor == "local":
         print(arranque.resumen())
-    print(f"Escuchando en {config.SERVER_HOST}:{config.SERVER_PORT}")
-    print(f"URL pública: {config.SERVER_PUBLIC_URL}")
+    if relay:
+        print(f"Llamadas: a través del SaaS ({relay_voip.url_ws('/api/agent/voip/ws')}), sin ngrok")
+    else:
+        print(f"Escuchando en {config.SERVER_HOST}:{config.SERVER_PORT}")
+        print(f"URL pública: {config.SERVER_PUBLIC_URL}")
     if config.SAAS_ACTIVO:   # las comandas van al SaaS; el conector de PizzaGest se basa en una carta JSON
         print(f"Carta y comandas: SaaS {config.SAAS_URL}{' · local ' + config.SAAS_LOCAL if config.SAAS_LOCAL else ''} (conector PizzaGest desactivado)")
     else:
@@ -279,7 +290,22 @@ def main():
     elif args.tts:
         print("Aviso: --tts solo se aplica al motor local; con Gemini la voz es la de Gemini.")
 
+    if relay:
+        try:
+            asyncio.run(relay_voip.ejecutar(_atender_relay, log=lambda t: print(f"[relay] {t}")))
+        except KeyboardInterrupt:
+            pass
+        return
+
     uvicorn.run(app, host=config.SERVER_HOST, port=config.SERVER_PORT)
+
+
+async def _atender_relay(ws, call_id: str):
+    """Una llamada que llega por el backend: igual que /media-stream, pero transferir redirige al TeXML del backend."""
+    async def transferir(call_control_id, account_sid=None):
+        return await _transferir_llamada(call_control_id, account_sid, relay_voip.url_transferencia(call_id))
+
+    await atender_llamada_local(ws, _carta, _colgar_llamada, transferir if config.TRANSFER_NUMBER else None)
 
 
 if __name__ == "__main__":

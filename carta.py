@@ -33,6 +33,8 @@ class Carta:
     recargo_por_zona = False
     permite_programar = False   # pedidos para una hora concreta (también con el local cerrado ahora)
     tiempo_en_vivo = False      # tool tiempo_estimado con la cola real de cocina
+    permite_reservar = False    # reservas de mesa (CartaSaaS: consultar_mesa, reservar_mesa, reservas_de, cancelar_reserva)
+    antelacion_reserva = 0      # minutos mínimos de antelación de una reserva
 
     def __init__(self, origen: "str | dict"):
         """`origen`: ruta de un JSON de carta o el dict ya cargado (carta que viene del SaaS)."""
@@ -851,6 +853,8 @@ class Carta:
                     },
                 },
             })
+        if self.permite_reservar:
+            tools.extend(_TOOLS_RESERVA)
         return tools
 
     def _props_programado(self) -> dict:
@@ -960,6 +964,52 @@ class Carta:
         else:
             return f"Tool desconocida: {nombre_tool}"
 
+
+_DIA_HORA_RESERVA = {
+    "dia": {"type": "string", "description": "hoy, mañana, pasado mañana, un día de la semana (viernes) o una fecha AAAA-MM-DD"},
+    "hora": {"type": "string", "description": "Hora en formato 24 h HH:MM, ej: 21:30"},
+    "personas": {"type": "integer", "description": "Número de personas"},
+}
+_TOOLS_RESERVA = [
+    {"type": "function", "function": {
+        "name": "consultar_mesa",
+        "description": "Comprueba si hay mesa libre para reservar (tiene en cuenta las mesas ocupadas ahora y las ya reservadas). "
+                       "Con hora: si hay mesa a esa hora y, si no, las horas libres más cercanas. Sin hora: las horas libres del día. "
+                       "Úsala SIEMPRE antes de decir que hay mesa.",
+        "parameters": {"type": "object", "properties": {
+            "personas": _DIA_HORA_RESERVA["personas"], "dia": _DIA_HORA_RESERVA["dia"],
+            "hora": {"type": "string", "description": "Opcional: hora en formato 24 h HH:MM"}},
+            "required": ["personas", "dia"]}}},
+    {"type": "function", "function": {
+        "name": "reservar_mesa",
+        "description": "Guarda la reserva de mesa. Solo después de consultar_mesa con estos mismos datos (que dijo que HAY MESA) "
+                       "y de que el cliente haya dicho que sí.",
+        "parameters": {"type": "object", "properties": {
+            **_DIA_HORA_RESERVA,
+            "nombre_cliente": {"type": "string"},
+            "notas": {"type": "string", "description": "Opcional: trona, terraza, cumpleaños, alergias..."}},
+            "required": ["personas", "dia", "hora", "nombre_cliente"]}}},
+    {"type": "function", "function": {
+        "name": "mis_reservas",
+        "description": "Reservas futuras del cliente que llama (por su teléfono). Úsala si quiere consultar, cambiar o anular su reserva.",
+        "parameters": {"type": "object", "properties": {}, "required": []}}},
+    {"type": "function", "function": {
+        "name": "cancelar_reserva",
+        "description": "Anula una reserva del cliente. Solo después de mis_reservas y de que el cliente confirme cuál anula.",
+        "parameters": {"type": "object", "properties": {
+            "codigo": {"type": "string", "description": "Código de la reserva, tal como lo devolvió mis_reservas"}},
+            "required": ["codigo"]}}},
+    {"type": "function", "function": {
+        "name": "cambiar_reserva",
+        "description": "Cambia el día, la hora o las personas de una reserva del cliente (conserva su mesa si sigue libre). Solo después "
+                       "de mis_reservas y de que el cliente confirme el cambio. Si la nueva hora no es posible, la reserva sigue igual.",
+        "parameters": {"type": "object", "properties": {
+            "codigo": {"type": "string", "description": "Código de la reserva, tal como lo devolvió mis_reservas"},
+            "dia": {"type": "string", "description": "Nuevo día (con hora): hoy, mañana, viernes, AAAA-MM-DD. Si no cambia, el de la reserva"},
+            "hora": {"type": "string", "description": "Nueva hora HH:MM (24 h). Omitir si no cambia"},
+            "personas": {"type": "integer", "description": "Nuevo número de personas. Omitir si no cambia"}},
+            "required": ["codigo"]}}},
+]
 
 _PALABRAS_VACIAS_EXTRA = {"extra", "de", "con", "doble", "un", "una", "el", "la"}
 

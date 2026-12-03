@@ -4,6 +4,7 @@ import random
 import threading
 import time
 import unicodedata
+import uuid
 from collections.abc import Iterator
 from datetime import date, datetime, time as hora_del_dia, timedelta
 import llm
@@ -14,8 +15,10 @@ import config
 
 def _flujo(transferencia: bool, agente: str = "María", local: str = "el local",
            pagos: list[str] | None = None, extras: bool = False, mitades: bool = False,
-           masas: list[str] | None = None, programar: bool = False, tiempo: bool = False) -> str:
-    """Instrucciones de flujo y reglas del agente. `transferencia`: se ofrece pasar_a_persona."""
+           masas: list[str] | None = None, programar: bool = False, tiempo: bool = False,
+           reservas: int | None = None) -> str:
+    """Instrucciones de flujo y reglas del agente. `transferencia`: se ofrece pasar_a_persona.
+    `reservas`: antelación mínima en minutos si el local admite reservas de mesa (None = no se reserva)."""
     pagos = pagos or ["efectivo", "tarjeta"]
     texto = """
 FLUJO DE TRABAJO:
@@ -70,6 +73,15 @@ REGLAS DE ORO:
                   "(hora en formato 24 h HH:MM y dia) y también en confirmar_pedido. Léele en el resumen el día y la hora. El sistema "
                   "comprueba que la hora es posible; si no, te dirá la primera disponible: díselo y pregúntale si le va bien.\n")
         texto = texto.replace("indica cuándo abre y no tomes el pedido.", "indica cuándo abre y ofrécele dejar el pedido programado.")
+    if reservas is not None:
+        texto += ("- RESERVAS DE MESA: si quiere reservar, pregunta cuántas personas, qué día y a qué hora, y llama a consultar_mesa. "
+                  "Si hay mesa, pídele el nombre si no lo sabes, repítele día, hora y personas y pregúntale si te confirma la reserva; "
+                  "solo cuando diga que sí, llama a reservar_mesa con los mismos datos. Si no hay mesa, ofrécele las horas libres que "
+                  "devuelva la herramienta. NUNCA digas que hay mesa sin consultar_mesa."
+                  + (f" Hay que reservar con al menos {reservas} minutos de antelación." if reservas else "")
+                  + " Una reserva NO es un pedido: no pidas platos ni si es para recoger.\n"
+                  "- Para consultar, cambiar o anular su reserva usa mis_reservas. Para anular, dile qué reserva anulas y, cuando "
+                  "diga que sí, llama a cancelar_reserva. Para cambiar día, hora o personas usa cambiar_reserva cuando confirme el cambio (no la anules ni hagas otra).\n")
     if transferencia:
         texto += ("- Si el cliente pide hablar con una persona, quiere poner una queja o no consigues entenderle tras varios intentos, "
                   "usa pasar_a_persona.\n")
@@ -124,7 +136,8 @@ _FORMAS_PAGO = {
 _RE_ACUERDO = re.compile(r"\b(?:si|vale|ok|okey|correcto|perfecto|confirm\w*|adelante|de acuerdo|esta bien|todo bien|"
                          r"eso es|venga|dale|claro|exacto|genial|perfecta)\b")
 _TOOLS_LOCAL_CERRADO = {"listar_categorias", "consultar_categoria", "buscar_plato", "buscar_por_ingrediente",
-                        "consultar_extras", "info_local", "tiempo_estimado", "pasar_a_persona"}
+                        "consultar_extras", "info_local", "tiempo_estimado", "pasar_a_persona",
+                        "consultar_mesa", "reservar_mesa", "mis_reservas", "cancelar_reserva", "cambiar_reserva"}   # reservar sí, aunque esté cerrado
 _DIAS_SEMANA = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 
 
@@ -136,8 +149,20 @@ def _fecha_programada(dia, hora, ahora: datetime) -> tuple[datetime | None, str 
     hh, mm = int(h.group(1)), int(h.group(2) or 0)
     if hh > 23 or mm > 59:
         return None, f"la hora {hora} no es válida: pásala en formato 24 h, HH:MM"
+    fecha, error = _fecha_dia(dia, ahora, hora_del_dia(hh, mm))
+    if error:
+        return None, error
+    cuando = datetime.combine(fecha, hora_del_dia(hh, mm), tzinfo=ahora.tzinfo)
+    if cuando <= ahora:
+        return None, "esa hora ya ha pasado: pregúntale si la quiere para otro momento u otro día"
+    return cuando, None
+
+
+def _fecha_dia(dia, ahora: datetime, hora: hora_del_dia | None = None) -> tuple[date | None, str | None]:
+    """Fecha de 'hoy', 'mañana', 'viernes', '2026-12-04'... Un día de la semana que es hoy cuenta como hoy, salvo que
+    la hora ya haya pasado (entonces es el de la semana que viene)."""
     d = _sin_acentos(str(dia or "hoy")).strip()
-    cuando_hoy = datetime.combine(ahora.date(), hora_del_dia(hh, mm), tzinfo=ahora.tzinfo)
+    cuando_hoy = datetime.combine(ahora.date(), hora or hora_del_dia(23, 59), tzinfo=ahora.tzinfo)
     if d in ("", "hoy"):
         fecha = ahora.date()
     elif d == "manana":
@@ -155,10 +180,9 @@ def _fecha_programada(dia, hora, ahora: datetime) -> tuple[datetime | None, str 
             fecha = None
         if fecha is None:
             return None, f"no entiendo el día '{dia}': usa hoy, mañana, un día de la semana o AAAA-MM-DD"
-    cuando = datetime.combine(fecha, hora_del_dia(hh, mm), tzinfo=ahora.tzinfo)
-    if cuando <= ahora:
-        return None, "esa hora ya ha pasado: pregúntale si la quiere para otro momento u otro día"
-    return cuando, None
+    if fecha < ahora.date():
+        return None, "ese día ya ha pasado: pregúntale para qué día lo quiere"
+    return fecha, None
 
 
 _texto_cuando = texto_cuando
@@ -396,6 +420,16 @@ class AgenteLocal:
         self._recargo_resumen: float | None = None
         # Hora para la que se leyó el último resumen (None = pedido para ya)
         self.programado: datetime | None = None
+        self._reiniciar_reservas()
+
+    def _reiniciar_reservas(self):
+        # Mesa que consultar_mesa dijo libre: {cuando, personas, turno (nº de mensajes del cliente), clave}
+        self._mesa_ofrecida: dict | None = None
+        # Reservas del teléfono que devolvió mis_reservas (código en mayúsculas → reserva) y en qué turno
+        self._reservas_cliente: dict[str, dict] = {}
+        self._reservas_vistas_en: int | None = None
+        self.reservas_hechas: list[dict] = []     # reservas guardadas en esta llamada
+        self.reservas_anuladas: list[str] = []    # códigos anulados en esta llamada
 
     def _elegir_muletilla(self, opciones: list[str]) -> str:
         """Al azar, pero nunca la misma que la última que se dijo en la llamada (si hay otra donde elegir)."""
@@ -422,7 +456,8 @@ class AgenteLocal:
             c.como_indice_nombres(),
             "",
             _flujo(self._transferencia, c.agente["nombre"], c.restaurante["nombre"], c.formas_pago_domicilio,
-                   c.tiene_extras(), c.mitad_y_mitad, c.masas, c.permite_programar, c.tiempo_en_vivo),
+                   c.tiene_extras(), c.mitad_y_mitad, c.masas, c.permite_programar, c.tiempo_en_vivo,
+                   c.antelacion_reserva if c.permite_reservar else None),
             *servicios,
         ])
 
@@ -437,6 +472,8 @@ class AgenteLocal:
         elif cerrado:
             s += ("\n\nIMPORTANTE: EL LOCAL ESTÁ CERRADO AHORA MISMO y el saludo ya se lo ha dicho (no lo repitas salvo que intente pedir). Puedes informar de la carta, precios y horarios; si no necesita nada más, despídete con amabilidad e invítale a llamar cuando abramos. "
                   "(mira info_local) y NO tomes ningún pedido aunque insista: no tienes herramientas para apuntarlo.")
+            if self._carta.permite_reservar:
+                s += " Lo que sí puedes es reservar mesa para cuando esté abierto (consultar_mesa y reservar_mesa)."
         return s
 
     def _mensajes(self, system: str, datos_pre: str | None) -> list[dict]:
@@ -781,7 +818,138 @@ class AgenteLocal:
             return self._resumen_carrito(tipo, recargo)
         if nombre == "pasar_a_persona":
             return self._pedir_transferencia(args.get("motivo") or "")
+        if nombre in ("consultar_mesa", "reservar_mesa", "mis_reservas", "cancelar_reserva", "cambiar_reserva"):
+            if not self._carta.permite_reservar:
+                return "Este local no admite reservas de mesa ahora mismo. Díselo al cliente."
+            return getattr(self, "_" + nombre)(args)
         return self._carta.ejecutar_tool(nombre, args)
+
+    # ── Reservas de mesa ──
+
+    def _aceptado_desde(self, turno: int) -> bool:
+        """¿Ha dicho el cliente que sí después del turno `turno` (sin corregirse después)?"""
+        clientes = [m.get("content") or "" for m in self.historial if m.get("role") == "user"][turno:]
+        return any(_es_aceptacion(t) and not any(_es_rechazo(x) for x in clientes[i + 1:]) for i, t in enumerate(clientes))
+
+    @staticmethod
+    def _personas(args: dict) -> tuple[int | None, str | None]:
+        try:
+            n = int(args.get("personas") or 0)
+        except (TypeError, ValueError):
+            n = 0
+        return (n, None) if n >= 1 else (None, "Falta cuántas personas sois: pregúntaselo al cliente.")
+
+    def _consultar_mesa(self, args: dict) -> str:
+        personas, error = self._personas(args)
+        if error:
+            return error
+        ahora = self._carta._ahora()
+        if args.get("hora"):
+            cuando, error = _fecha_programada(args.get("dia"), args["hora"], ahora)
+            if error:
+                return "No se puede reservar así: " + error
+            libre, texto = self._carta.consultar_mesa(cuando.date(), personas, cuando.timetz().replace(tzinfo=None))
+            self._mesa_ofrecida = None
+            if libre:
+                self._mesa_ofrecida = {"cuando": cuando, "personas": personas, "turno": self._n_mensajes_cliente(),
+                                       "clave": f"reserva-{uuid.uuid4()}"}
+            return texto
+        fecha, error = _fecha_dia(args.get("dia"), ahora)
+        if error:
+            return "No se puede reservar así: " + error
+        return self._carta.consultar_mesa(fecha, personas, None)[1]
+
+    def _reservar_mesa(self, args: dict) -> str:
+        personas, error = self._personas(args)
+        if error:
+            return error
+        cuando, error = _fecha_programada(args.get("dia"), args.get("hora"), self._carta._ahora())
+        if error:
+            return "No se puede reservar así: " + error
+        o = self._mesa_ofrecida
+        if not o or o["cuando"] != cuando or o["personas"] != personas:
+            return ("Antes de reservar llama a consultar_mesa con estas personas, día y hora, díselo al cliente y espera a que "
+                    "diga que sí.")
+        nombre = str(args.get("nombre_cliente") or "").strip()
+        if not nombre:
+            return "Falta el nombre: pregúntaselo al cliente antes de reservar."
+        telefono = self.telefono_cliente or str(args.get("telefono") or "").strip()
+        if not telefono:
+            return "Falta un teléfono de contacto: pregúntaselo al cliente."
+        if not self._aceptado_desde(o["turno"]):
+            return ("Todavía no ha confirmado: dile el día, la hora y las personas, pregúntale si te confirma la reserva y "
+                    "llama a reservar_mesa solo cuando diga que sí.")
+        reserva, texto = self._carta.reservar_mesa(nombre, telefono, cuando, personas, str(args.get("notas") or "").strip(),
+                                                   o["clave"])
+        if reserva:
+            self.reservas_hechas.append(reserva)
+            self._mesa_ofrecida = None
+        return texto
+
+    def _mis_reservas(self, args: dict) -> str:
+        if not self.telefono_cliente:
+            return ("No veo el número desde el que llama, así que no puedo buscar sus reservas. Ofrécele pasar con una persona "
+                    "o, si tiene el código de reserva, que la consulte en la web.")
+        lista, texto = self._carta.reservas_de(self.telefono_cliente)
+        self._reservas_cliente = {str(x.get("code") or "").upper(): x for x in lista if x.get("code")}
+        self._reservas_vistas_en = self._n_mensajes_cliente()
+        if len(lista) == 1:
+            texto += "\nSi quiere anularla, confírmalo con él antes de llamar a cancelar_reserva."
+        return texto
+
+    def _reserva_del_cliente(self, args: dict) -> tuple[str | None, str | None]:
+        """(código de una reserva que devolvió mis_reservas, error)."""
+        codigo = str(args.get("codigo") or "").strip().upper()
+        if self._reservas_vistas_en is None:
+            return None, "Primero llama a mis_reservas para ver sus reservas."
+        if not codigo and len(self._reservas_cliente) == 1:
+            codigo = next(iter(self._reservas_cliente))
+        if codigo not in self._reservas_cliente:
+            return None, ("Ese código no es de ninguna reserva de este teléfono. Usa uno de los que devolvió mis_reservas."
+                          if self._reservas_cliente else "Este teléfono no tiene reservas.")
+        return codigo, None
+
+    def _cambiar_reserva(self, args: dict) -> str:
+        codigo, error = self._reserva_del_cliente(args)
+        if error:
+            return error
+        actual = datetime.fromisoformat(self._reservas_cliente[codigo]["reservedAt"])
+        ahora = self._carta._ahora()
+        cuando = None
+        if args.get("hora") or args.get("dia"):
+            dia = args.get("dia") or actual.date().isoformat()
+            cuando, error = _fecha_programada(dia, args.get("hora") or actual.strftime("%H:%M"), ahora)
+            if error:
+                return "No se puede cambiar así: " + error
+        personas = None
+        if args.get("personas"):
+            personas, error = self._personas(args)
+            if error:
+                return error
+        if not cuando and not personas:
+            return "Indica qué cambia: dia y hora nuevos, o personas."
+        if not self._aceptado_desde(self._reservas_vistas_en):
+            return ("Todavía no ha confirmado: dile cómo queda la reserva (día, hora y personas) y llama a cambiar_reserva "
+                    "solo cuando diga que sí.")
+        cambio, texto = self._carta.cambiar_reserva(codigo, cuando, personas)
+        if cambio:
+            self.reservas_hechas.append({**cambio, "cambio": True})
+            self._reservas_cliente[codigo] = {**self._reservas_cliente[codigo],
+                                              "reservedAt": cambio["cuando"], "partySize": cambio["personas"]}
+        return texto
+
+    def _cancelar_reserva(self, args: dict) -> str:
+        codigo, error = self._reserva_del_cliente(args)
+        if error:
+            return error
+        if not self._aceptado_desde(self._reservas_vistas_en):
+            return ("Todavía no ha confirmado: dile qué reserva vas a anular (día, hora y personas) y llama a cancelar_reserva "
+                    "solo cuando diga que sí.")
+        ok, texto = self._carta.cancelar_reserva(codigo)
+        if ok:
+            self._reservas_cliente.pop(codigo, None)
+            self.reservas_anuladas.append(codigo)
+        return texto
 
     # ── Pedido guardado en el servidor (el modelo no lo lleva de memoria) ──
 
@@ -1148,6 +1316,7 @@ class AgenteLocal:
         self._recargo_resumen = None
         self.programado = None
         self._ultima_muletilla = None
+        self._reiniciar_reservas()
 
 
 def _extraer_json_de_texto(texto: str) -> dict | None:

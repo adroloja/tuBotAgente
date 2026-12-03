@@ -13,6 +13,9 @@ API del agente (backend: API_REFERENCE.md §26). La API key (cabecera X-Api-Key)
   GET  /api/agent/delivery-check  ¿se reparte a esta dirección? y en qué zona
   POST /api/agent/orders/quote    total real (se compara con el que oyó el cliente)
   POST /api/agent/orders          crear la comanda (Idempotency-Key obligatoria: reintentar es seguro)
+  GET  /api/agent/reservations/availability   horas con mesa libre (mesas ocupadas ahora + reservas) y, con time, esa hora
+  POST /api/agent/reservations    reservar mesa (Idempotency-Key); GET ?phone= sus reservas; PUT /{code} cambiarla;
+                                  POST /{code}/cancel anularla (§26.9 y §32.6)
 """
 import hashlib
 import json
@@ -26,7 +29,7 @@ from difflib import SequenceMatcher
 import httpx
 
 import config
-from datetime import datetime, timedelta
+from datetime import date, datetime, time as dtime, timedelta
 
 from carta import Carta, _euros, _sin_acentos, texto_cuando
 
@@ -121,6 +124,27 @@ class ClienteSaaS:
     def crear_pedido(self, cuerpo: dict, clave: str) -> dict:
         """Con la misma clave y el mismo cuerpo, el SaaS devuelve el pedido original (no crea otro)."""
         return self._pedir("POST", "/orders", json=cuerpo, headers={"Idempotency-Key": clave}).json()
+
+    # Reservas de mesa (§26 / §32)
+    def disponibilidad_mesa(self, fecha: str, personas: int, hora: str | None = None) -> dict:
+        """{ date, partySize, durationMinutes, slots[{time, reservedAt, available}], openingRanges, message,
+        (con hora) available?, alternatives? }. Cuenta las mesas ocupadas ahora y las reservas que se solapan."""
+        params = {"date": fecha, "partySize": personas, **({"time": hora} if hora else {})}
+        return self._pedir("GET", "/reservations/availability", params=params).json()
+
+    def crear_reserva(self, cuerpo: dict, clave: str) -> dict:
+        return self._pedir("POST", "/reservations", json=cuerpo, headers={"Idempotency-Key": clave}).json()
+
+    def reservas_de(self, telefono: str) -> list[dict]:
+        r = self._pedir("GET", "/reservations", params={"phone": telefono}).json()
+        return r if isinstance(r, list) else r.get("content") or r.get("reservations") or []
+
+    def cancelar_reserva(self, codigo: str) -> dict:
+        return self._pedir("POST", f"/reservations/{codigo}/cancel").json()
+
+    def cambiar_reserva(self, codigo: str, cambios: dict) -> dict:
+        """{ reservedAt?, partySize?, notes? }: revalida como una nueva (sin contarse a sí misma) y conserva la mesa si puede."""
+        return self._pedir("PUT", f"/reservations/{codigo}", json=cambios).json()
 
 
 # ── Conversión de la carta del SaaS al formato de cartas/*.json ─────────────
@@ -293,8 +317,16 @@ def a_datos_carta(menu: dict, local: dict, zonas: list[dict]) -> tuple[dict, dic
         "carta": categorias,
         "extras": list(extras.values()),
     }
+    antelacion = local.get("reservationMinAdvanceMinutes")
+    reservas = {   # sin reservationsEnabled (backend antiguo) el agente no reserva
+        "activas": bool(local.get("reservationsEnabled")),
+        "antelacion": int(antelacion if antelacion is not None else config.RESERVA_ANTELACION_MIN),
+        "max_personas": local.get("reservationMaxPartySize"),
+        "max_dias": local.get("reservationMaxDaysAhead"),
+    }
     return datos, {"ciudad": local.get("city") or "", "zonas": zonas, "tipos_seccion": tipos_seccion,
-                   "pagos": [m for m in local.get("acceptedPaymentMethods") or ["CASH", "CARD"] if m in _PAGO_CARTA]}
+                   "pagos": [m for m in local.get("acceptedPaymentMethods") or ["CASH", "CARD"] if m in _PAGO_CARTA],
+                   "reservas": reservas}
 
 
 # ── Carta en vivo + comandas ────────────────────────────────────────────────
@@ -306,6 +338,28 @@ def _telefono(valor: str | None) -> str:
     elif cifras.startswith("34") and len(cifras) == 11:
         cifras = cifras[2:]
     return cifras
+
+
+def _min(hhmm: str) -> int:
+    h, m = hhmm.split(":")[:2]
+    return int(h) * 60 + int(m)
+
+
+def _tramos_horas(horas: list[str]) -> str:
+    """['20:00', '20:15', '20:30', '22:00'] → 'de 20:00 a 20:30 y a las 22:00' (para decirlo por teléfono)."""
+    tramos: list[list[str]] = []
+    for h in horas:
+        if tramos and _min(h) - _min(tramos[-1][-1]) <= 15:
+            tramos[-1].append(h)
+        else:
+            tramos.append([h])
+    partes = [f"de {t[0]} a {t[-1]}" if len(t) > 1 else f"a las {t[0]}" for t in tramos]
+    return partes[0] if len(partes) == 1 else f"{', '.join(partes[:-1])} y {partes[-1]}"
+
+
+def _horas_cercanas(horas: list[str], hhmm: str, n: int = 3) -> list[str]:
+    """Las n horas libres más cercanas a la pedida, en orden."""
+    return sorted(sorted(horas, key=lambda h: abs(_min(h) - _min(hhmm)))[:n], key=_min)
 
 
 _TTL_ESPERA_S = 20   # la cola de cocina cambia despacio: no se pregunta en cada frase
@@ -671,6 +725,140 @@ class CartaSaaS(Carta):
                     "aviso_tiempo": self._aviso_tiempo(pedido, r)}
 
     # ── Pedidos que no llegaron ──
+
+    # ── Reservas de mesa ───────────────────────────────────────────────────
+
+    @property
+    def permite_reservar(self) -> bool:
+        return bool((self._saas.get("reservas") or {}).get("activas"))
+
+    @property
+    def antelacion_reserva(self) -> int:
+        return int((self._saas.get("reservas") or {}).get("antelacion", config.RESERVA_ANTELACION_MIN))
+
+    def consultar_mesa(self, fecha: date, personas: int, hora: dtime | None = None) -> tuple[bool, str]:
+        """(hay mesa a esa hora, texto para el modelo). Sin hora: las horas libres del día. El SaaS cuenta las mesas
+        ocupadas ahora y las reservas que se solapan; la antelación mínima la configura el dueño."""
+        r = self._saas.get("reservas") or {}
+        if not r.get("activas"):
+            return False, "Este local no admite reservas de mesa ahora mismo. Díselo al cliente."
+        if r.get("max_personas") and personas > r["max_personas"]:
+            return False, (f"Se puede reservar como mucho para {r['max_personas']} personas. Para {personas} ofrécele pasar con "
+                           "una persona del local o que llame en horario de apertura.")
+        ahora = self._ahora()
+        cuando = datetime.combine(fecha, hora, tzinfo=ahora.tzinfo) if hora else None
+        minimo = ahora + timedelta(minutes=self.antelacion_reserva)
+        try:
+            disp = self._cliente.disponibilidad_mesa(fecha.isoformat(), personas, hora.strftime("%H:%M") if hora else None)
+        except ErrorSaaS as exc:
+            if exc.kind == "rechazado":
+                return False, f"No se puede reservar así: {exc.mensaje}. Díselo al cliente."
+            return False, ("Ahora mismo no puedo consultar las mesas (sin conexión con el sistema). Díselo al cliente y "
+                           "ofrécele pasar con una persona o llamar un poco más tarde. NO le digas que hay mesa.")
+        libres = [s["time"] for s in disp.get("slots") or [] if s.get("available")]
+        el_dia = texto_cuando(datetime.combine(fecha, dtime(0, 0), tzinfo=ahora.tzinfo), ahora).rsplit(" a las", 1)[0]
+        if cuando is None:
+            if not libres:
+                return False, (f"No queda mesa para {personas} personas {el_dia}. {disp.get('message') or ''} "
+                               "Ofrécele otro día.").replace("  ", " ")
+            return False, (f"Horas con mesa libre para {personas} personas {el_dia}: {_tramos_horas(libres)}. "
+                           "Pregúntale a qué hora la quiere y llama otra vez a consultar_mesa con esa hora.")
+        hhmm = hora.strftime("%H:%M")
+        libre = disp["requestedAvailable"] if isinstance(disp.get("requestedAvailable"), bool) else hhmm in libres
+        motivo = (disp.get("requestedMessage") or disp.get("message")
+                  or "a esa hora todas las mesas para ese número de personas están ocupadas o reservadas")
+        if cuando < minimo:
+            libre = False
+            motivo = (f"hay que reservar con al menos {self.antelacion_reserva} minutos de antelación "
+                      f"(lo más pronto, a partir de las {minimo.strftime('%H:%M')})")
+        if libre:
+            return True, (f"HAY MESA para {personas} personas {texto_cuando(cuando, ahora)}. Si no sabes su nombre, pídeselo. Dile el día, "
+                          "la hora y las personas y pregúntale si te confirma la reserva. Solo cuando diga que sí, llama a "
+                          "reservar_mesa con estos mismos datos.")
+        alternativas = [a if isinstance(a, str) else a.get("time") for a in disp.get("alternatives") or []]
+        alternativas = [a for a in alternativas if a] or _horas_cercanas(libres, hhmm)
+        return False, (f"No hay mesa para {personas} personas {texto_cuando(cuando, ahora)}: {motivo}. "
+                       + (f"Horas libres más cercanas ese día: {', '.join(alternativas)}. Ofrécele esas."
+                          if alternativas else "Ese día no queda ninguna hora libre: ofrécele otro día."))
+
+    def reservar_mesa(self, nombre: str, telefono: str, cuando: datetime, personas: int, notas: str,
+                      clave: str) -> tuple[dict | None, str]:
+        """(reserva, texto para el modelo). Con la misma clave el SaaS no crea otra (reintentar es seguro)."""
+        cuerpo = {"customerName": nombre, "customerPhone": _telefono(telefono),
+                  "reservedAt": cuando.replace(tzinfo=None).isoformat(timespec="seconds"), "partySize": personas}
+        if notas:
+            cuerpo["notes"] = notas[:500]
+        for intento in range(2):
+            try:
+                r = self._cliente.crear_reserva(cuerpo, clave)
+                break
+            except ErrorSaaS as exc:
+                if exc.kind == "dudoso" and intento == 0:
+                    continue
+                if exc.kind == "rechazado":
+                    return None, (f"NO se ha reservado: {exc.mensaje}. Díselo al cliente y, si quiere, busca otra hora con "
+                                  "consultar_mesa.")
+                return None, ("NO se ha podido guardar la reserva (sin conexión con el sistema). No le digas que está reservada: "
+                              "ofrécele pasar con una persona o llamar un poco más tarde.")
+        ahora = self._ahora()
+        reserva = {"codigo": r.get("code"), "mesa": r.get("tableName"), "estado": r.get("status"), "nombre": nombre,
+                   "personas": personas, "cuando": cuando.replace(tzinfo=None).isoformat(timespec="minutes")}
+        texto = f"Reserva guardada: {texto_cuando(cuando, ahora)}, {personas} personas, a nombre de {nombre}."
+        if reserva["estado"] == "PENDING":
+            texto += " Queda pendiente de que el local la confirme: díselo (si hubiera algún problema le llamarán)."
+        else:
+            texto += " Está confirmada."
+        if reserva["codigo"]:
+            texto += f" Código de reserva: {reserva['codigo']} (dáselo solo si lo pide, letra a letra)."
+        return reserva, texto
+
+    def reservas_de(self, telefono: str) -> tuple[list[dict], str]:
+        """(reservas futuras de ese teléfono en este local, texto para el modelo)."""
+        try:
+            lista = self._cliente.reservas_de(_telefono(telefono))
+        except ErrorSaaS:
+            return [], ("Ahora mismo no puedo consultar las reservas (sin conexión con el sistema). Ofrécele pasar con una "
+                        "persona o llamar más tarde.")
+        lista = [x for x in lista if x.get("status") in ("PENDING", "CONFIRMED")]
+        if not lista:
+            return [], "No hay ninguna reserva a nombre de este teléfono. Pregúntale si la hizo con otro número."
+        ahora = self._ahora()
+        lineas = [f"- código {x.get('code')}: {texto_cuando(datetime.fromisoformat(x['reservedAt']), ahora.replace(tzinfo=None))}, "
+                  f"{x.get('partySize')} personas, a nombre de {x.get('customerName')}"
+                  + (" (pendiente de confirmar)" if x.get("status") == "PENDING" else "") for x in lista]
+        return lista, "Reservas de este teléfono:\n" + "\n".join(lineas)
+
+    def cancelar_reserva(self, codigo: str) -> tuple[bool, str]:
+        try:
+            self._cliente.cancelar_reserva(codigo)
+        except ErrorSaaS as exc:
+            if exc.kind == "rechazado":
+                return False, f"No se ha podido anular: {exc.mensaje}. Díselo al cliente."
+            return False, ("No se ha podido anular (sin conexión con el sistema). No le digas que está anulada: ofrécele "
+                           "pasar con una persona o llamar más tarde.")
+        return True, "Reserva anulada. Díselo al cliente."
+
+    def cambiar_reserva(self, codigo: str, cuando: datetime | None, personas: int | None) -> tuple[dict | None, str]:
+        cambios = {}
+        if cuando:
+            cambios["reservedAt"] = cuando.replace(tzinfo=None).isoformat(timespec="seconds")
+        if personas:
+            cambios["partySize"] = personas
+        try:
+            r = self._cliente.cambiar_reserva(codigo, cambios)
+        except ErrorSaaS as exc:
+            if exc.kind == "rechazado":
+                return None, (f"NO se ha cambiado: {exc.mensaje}. Su reserva sigue como estaba. Díselo y, si quiere, busca "
+                              "otra hora con consultar_mesa.")
+            return None, ("No se ha podido cambiar (sin conexión con el sistema). Su reserva sigue como estaba: ofrécele pasar "
+                          "con una persona o llamar más tarde.")
+        ahora = self._ahora()
+        nueva = datetime.fromisoformat(r.get("reservedAt") or cambios.get("reservedAt"))
+        texto = (f"Reserva cambiada: {texto_cuando(nueva, ahora.replace(tzinfo=None))}, {r.get('partySize') or personas} personas.")
+        if r.get("status") == "PENDING":
+            texto += " Queda pendiente de que el local la confirme: díselo."
+        return {"codigo": codigo, "cuando": nueva.isoformat(timespec="minutes"), "personas": r.get("partySize"),
+                "estado": r.get("status")}, texto
 
     def _dir(self, estado: str) -> str:
         base = config.SAAS_PEDIDOS_DIR

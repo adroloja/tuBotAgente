@@ -71,7 +71,7 @@ class RegistroLlamada:
         })
 
     def guardar(self, resultado: str, pedido: dict | None = None) -> str | None:
-        """resultado: pedido_confirmado | sin_pedido | transferida | error. Devuelve la ruta (None si está desactivado)."""
+        """resultado: pedido_confirmado | reserva | sin_pedido | transferida | error. Devuelve la ruta (None si está desactivado)."""
         if not config.GUARDAR_LLAMADAS:
             return None
         self.datos["duracion_s"] = round((datetime.now() - self.inicio).total_seconds(), 1)

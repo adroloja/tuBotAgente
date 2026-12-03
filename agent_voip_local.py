@@ -695,6 +695,11 @@ async def _atender_llamada_local(ws, carta, colgar, transferir, llamada_nube: nu
 
     if llamada_nube.motivos:
         registro.datos["respaldo_nube"] = llamada_nube.resumen()
+    hechas, anuladas = getattr(agente, "reservas_hechas", []), getattr(agente, "reservas_anuladas", [])
+    if hechas or anuladas:
+        registro.datos["reservas"] = {"hechas": hechas, "anuladas": anuladas}
+        if resultado == "sin_pedido":
+            resultado = "reserva"
     ruta_registro = registro.guardar(resultado, datos)
     if ruta_registro:
         print(f"[voip-local] Registro de la llamada: {ruta_registro}")
